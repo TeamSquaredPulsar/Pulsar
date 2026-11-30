@@ -90,8 +90,6 @@ public class EnemyController : MonoBehaviour
     [SerializeField]
     private string currentBehavior;
 
-    // TODO: make this a boolean value with a coroutine to handle if you can fire or not
-    private float _timeBtwShots;
     private float _weaveOffset;
     private Vector3 _trackedAimDir;
     private float _rangeOffset;
@@ -190,7 +188,6 @@ public class EnemyController : MonoBehaviour
             throw new InvalidOperationException("Player not found");
         }
 
-        _timeBtwShots = enemyInfo.startTimeBtwShots;
         _weaveOffset = Random.value * MaxWeaveOffset;
         _rangeOffset = Random.Range(-enemyInfo.rangeVariance, enemyInfo.rangeVariance);
         _trackedAimDir = transform.up;
@@ -464,7 +461,6 @@ public class EnemyController : MonoBehaviour
         }
 
         shipManager.Fire();
-        _timeBtwShots = enemyInfo.startTimeBtwShots;
     }
 
     // Tools for the combat behaviours (Fighter, Bombard, Orbit).
