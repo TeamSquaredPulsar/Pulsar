@@ -26,7 +26,6 @@ public class EnemyController : MonoBehaviour
     private const float MaxWeaveOffset = 10f;
     private const float MinDistance = 0.001f;
     private const float TileHalfDiagonal = 0.7071f;
-    private const float TurnGain = 4f;
 
     // Two far-apart rows of the noise, so sideways and in-out drift
     // don't move in lockstep.
@@ -94,6 +93,8 @@ public class EnemyController : MonoBehaviour
     // TODO: make this a boolean value with a coroutine to handle if you can fire or not
     private float _timeBtwShots;
     private float _weaveOffset;
+    private Vector3 _trackedAimDir;
+    private float _rangeOffset;
 
     // The one Fighter/Bombard/Orbit this enemy kept, or null to fight the
     // old way (chase to stopping distance and hold).
@@ -191,19 +192,8 @@ public class EnemyController : MonoBehaviour
 
         _timeBtwShots = enemyInfo.startTimeBtwShots;
         _weaveOffset = Random.value * MaxWeaveOffset;
-    }
-
-    private void Update()
-    {
-        _timeBtwShots -= Time.deltaTime;
-        if (_behavior || _launchTimeLeft > 0f)
-        {
-            // The behaviour does its own shooting (TryFire) in FixedUpdate.
-            return;
-        }
-
-        GetPlayerDirection(out Vector3 dirToPlayer, out float distance);
-        HandleShooting(dirToPlayer, distance);
+        _rangeOffset = Random.Range(-enemyInfo.rangeVariance, enemyInfo.rangeVariance);
+        _trackedAimDir = transform.up;
     }
 
     // Movement runs on the physics clock so the tiles, which are joined
@@ -227,8 +217,17 @@ public class EnemyController : MonoBehaviour
         }
 
         GetPlayerDirection(out Vector3 dirToPlayer, out float distance);
+
+        //Separate enemy targeting from exact player position to make the enemy less snappy
+
+        float maxTargetingSpeed = enemyInfo.maxAimTrackSpeed * Mathf.Deg2Rad
+            * Time.fixedDeltaTime;
+        _trackedAimDir = Vector3.RotateTowards(_trackedAimDir,
+            dirToPlayer, maxTargetingSpeed, 0f);
+
         HandleMovement(dirToPlayer, distance);
-        HandleRotation(dirToPlayer);
+        HandleRotation(_trackedAimDir);
+        HandleShooting(dirToPlayer, distance);
     }
 
     private void OnEnable()
@@ -306,16 +305,16 @@ public class EnemyController : MonoBehaviour
     private void HandleMovement(Vector3 dirToPlayer, float distance)
     {
         Vector3 targetOffset = Vector3.zero;
+        float desiredStop = enemyInfo.stoppingDistance + _rangeOffset;
+        float desiredRetreat = enemyInfo.retreatDistance + _rangeOffset;
 
-        if (distance > enemyInfo.stoppingDistance)
+        if (distance > desiredStop)
         {
-            targetOffset
-                = dirToPlayer * (distance - enemyInfo.stoppingDistance);
+            targetOffset = dirToPlayer * (distance - desiredStop);
         }
-        else if (distance < enemyInfo.retreatDistance)
+        else if (distance < desiredRetreat)
         {
-            targetOffset
-                = -dirToPlayer * (enemyInfo.retreatDistance - distance);
+            targetOffset = -dirToPlayer * (desiredRetreat - distance);
         }
 
         if (enemyInfo.driftAmount > 0f)
@@ -431,27 +430,29 @@ public class EnemyController : MonoBehaviour
 
         float angleErr = Mathf.DeltaAngle(rb.rotation, targetAngle);
 
-        float maxAngAccel = shipManager.GetMaxAngleAccelDeg();
+        float maxAngleAccel = shipManager.GetMaxAngleAccelDeg();
+        float maxAngAccel = maxAngleAccel *
+                            enemyInfo.turnEfficiency;
         float angBrakeScale = maxAngAccel > 0.1f
             ? 10f / Mathf.Sqrt(maxAngAccel)
             : 1f;
 
-        float rotInput = _turnPID.CalculateVelocity(
-            turnPID, Time.fixedDeltaTime, angleErr,
-            rb.angularVelocity * angBrakeScale);
+        float rotInput = (rb.angularVelocity < maxAngleAccel)
+            ? _turnPID.CalculateVelocity(turnPID, Time.fixedDeltaTime,
+                angleErr, rb.angularVelocity * angBrakeScale)
+            : 0f;
 
-        shipManager.Rotate(rotInput);
+        shipManager.Rotate(rotInput * enemyInfo.turnEfficiency);
     }
 
     private void HandleShooting(Vector3 dirToPlayer, float distance)
     {
-        // (_timeBtwShots counts down in Update.)
-        if (_timeBtwShots > 0f)
+        if (distance > enemyInfo.shootingRange + _rangeOffset)
         {
             return;
         }
 
-        if (distance > enemyInfo.shootingRange)
+        if (!shipManager.CanFireAnyWeapon())
         {
             return;
         }
@@ -479,16 +480,16 @@ public class EnemyController : MonoBehaviour
     public bool IsAimedAt(Vector2 direction) =>
         Vector2.Angle(Forward, direction) <= enemyInfo.aimTolerance;
 
-    // Fires every gun if the cooldown is over and it's aimed. True if it fired.
+    // Fires every gun if a gun is ready (each gun's own cooldown, same check
+    // as HandleShooting) and it's aimed. True if it fired.
     public bool TryFire(Vector2 toTarget)
     {
-        if (_timeBtwShots > 0f || !IsAimedAt(toTarget))
+        if (!shipManager.CanFireAnyWeapon() || !IsAimedAt(toTarget))
         {
             return false;
         }
 
         shipManager.Fire();
-        _timeBtwShots = enemyInfo.startTimeBtwShots;
         return true;
     }
 
