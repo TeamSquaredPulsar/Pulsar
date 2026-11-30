@@ -37,7 +37,7 @@ public class StationWave
 /// them on for durationSeconds, then switches them off and waits until every
 /// enemy they sent is dead. After waveDelaySeconds the next wave starts.
 /// Stations from earlier waves stay in the world but never send enemies
-/// again (dormant): their guards keep circling.
+/// again (dormant).
 /// WaveManager only talks to IWaveEnemySource, so it doesn't depend on the
 /// station code.
 /// </summary>

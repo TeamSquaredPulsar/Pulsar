@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Pulsar.Hostile;
 using Pulsar.Ship;
-using Pulsar.Stations.Guards;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -10,9 +9,7 @@ namespace Pulsar.Stations
 {
 /// <summary>
 /// One script for every station. The station's StationProfile says what's
-/// different. When the station is enabled (its scene loads), it spawns each of
-/// the profile's Guard Prefabs once, spread evenly on a ring around itself.
-/// Guards only circle the station; killed guards don't come back.
+/// different.
 ///
 /// While WaveManager has it switched on (StartSpawning / StopSpawning), it
 /// also sends enemies at the player, topping them up under the profile's
@@ -20,9 +17,9 @@ namespace Pulsar.Stations
 /// only spawns one whose score fits the room left. The list of living enemies
 /// is the truth; the current pressure is always added up from it.
 ///
-/// Its guards don't follow the game's state: OnEnable spawns them, and OnDisable
-/// (which runs when its scene unloads) clears its guards and enemies. So it
-/// works the same in test scenes and in the real game.
+/// It doesn't follow the game's state: OnEnable gets it ready, and OnDisable
+/// (which runs when its scene unloads) clears its enemies. So it works the
+/// same in test scenes and in the real game.
 /// </summary>
 public class SpaceStation : MonoBehaviour, IWaveEnemySource
 {
@@ -30,12 +27,12 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private StationProfile profile;
 
     [Tooltip(
-        "How far out the guards spawn and patrol, as a multiple of the station's own radius.")]
+        "Enemies spawn this many station radii out from the centre (plus Enemy Spawn Gap).")]
     [SerializeField]
     private float ringScale = 1.8f;
 
     [Tooltip(
-        "How far outside the guard ring enemies appear, so they don't spawn in the guards' lane. Only for a station with no bay.")]
+        "Extra distance added past Ring Scale, so enemies don't spawn touching the station.")]
     [Min(0f)]
     [SerializeField]
     private float enemySpawnGap = 3f;
@@ -47,21 +44,8 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     [SerializeField]
     private float spawnClearance = 1f;
 
-    [Tooltip("Gap between the bay's opening and a new enemy's hull.")]
-    [Min(0f)]
-    [SerializeField]
-    private float bayGap = 0.25f;
-
-    [Tooltip("Seconds a new enemy flies straight out of the bay before its AI takes over.")]
-    [Min(0f)]
-    [SerializeField]
-    private float launchSeconds = 1f;
-
     // How many random spots a spawn tries before giving up until the next tick.
     private const int MaxSpawnAttempts = 8;
-
-    // This station's launch bays (none = enemies appear on the spawn ring).
-    private StationBay[] _bays = System.Array.Empty<StationBay>();
 
     // Reused for the "is this spot empty?" check (no allocations per spawn).
     private readonly List<Collider2D> _spotHits = new();
@@ -69,9 +53,6 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     [Header("Debug (read only)")]
     [SerializeField]
     private int currentPressure;
-
-    // The guards this station spawned that are still alive.
-    private readonly List<EnemyGuardAI> spawnedGuards = new();
 
     // The enemies this station sent that are still alive.
     private readonly List<EnemyController> spawnedEnemies = new();
@@ -107,37 +88,24 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         ResetStation();
     }
 
-    // Starts the station over with fresh guards. Enemies only come once
-    // WaveManager calls StartSpawning.
+    // Starts the station over. Enemies only come once WaveManager calls
+    // StartSpawning.
     public void BeginDefense()
     {
         ResetStation();
         if (!profile)
         {
             Debug.LogError(
-                $"{name} has no StationProfile, so it can't spawn guards.");
+                $"{name} has no StationProfile, so it can't send enemies.");
             return;
         }
 
         Radius = CalculateRadius();
-        _bays = GetComponentsInChildren<StationBay>();
-        SpawnGuards();
     }
 
-    // Removes this station's guards and enemies and stops it (OnDisable, and before a restart).
+    // Removes this station's enemies and stops it (OnDisable, and before a restart).
     public void ResetStation()
     {
-        foreach (EnemyGuardAI guard in spawnedGuards)
-        {
-            if (guard)
-            {
-                guard.Defeated -= HandleGuardDefeated;
-                Destroy(guard.gameObject);
-            }
-        }
-
-        spawnedGuards.Clear();
-
         StopSpawning();
         foreach (EnemyController enemy in spawnedEnemies)
         {
@@ -149,51 +117,6 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
         spawnedEnemies.Clear();
         currentPressure = 0;
-    }
-
-    // Each Guard Prefab spawns once, spread evenly around the ring, nose
-    // pointing along the ring the way it will patrol.
-    private void SpawnGuards()
-    {
-        EnemyGuardAI[] prefabs = profile.GuardPrefabs;
-        if (prefabs == null || prefabs.Length == 0)
-        {
-            Debug.LogWarning($"{name}'s profile has no Guard Prefabs, so it has no guards.");
-            return;
-        }
-
-        Vector2 centre = transform.position;
-        float ringRadius = Radius * ringScale;
-        float startAngle = Random.Range(0f, 360f);
-
-        for (int i = 0; i < prefabs.Length; i++)
-        {
-            if (!prefabs[i])
-            {
-                continue;
-            }
-
-            float angle = startAngle + i * 360f / prefabs.Length;
-            float radians = angle * Mathf.Deg2Rad;
-            Vector2 position = centre + new Vector2(Mathf.Cos(radians),
-                Mathf.Sin(radians)) * ringRadius;
-            // Nose along the ring: the ship's nose is its local up, so
-            // "angle" itself points it 90 degrees round from the centre.
-            EnemyGuardAI guard = Instantiate(prefabs[i], position,
-                Quaternion.Euler(0f, 0f, angle));
-            guard.name = $"{name} {prefabs[i].name}";
-            StationTintable.TintAll(guard.gameObject, profile.StationColour);
-            guard.Init(this, profile.GuardInfo, ringRadius, angle);
-            guard.Defeated += HandleGuardDefeated;
-            spawnedGuards.Add(guard);
-        }
-    }
-
-    // A killed guard just leaves the list; nothing respawns.
-    private void HandleGuardDefeated(EnemyGuardAI guard)
-    {
-        guard.Defeated -= HandleGuardDefeated;
-        spawnedGuards.Remove(guard);
     }
 
     // Starts sending enemies, topping them up under MaxPressure.
@@ -258,76 +181,25 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
         EnemyController chosen = fits[Random.Range(0, fits.Count)];
 
-        // Comes out of a launch bay, nose pointing out, and flies straight out
-        // for launchSeconds. A station with no bay uses the old spawn: just
-        // outside the guard ring at a random angle. Either way the spot has
-        // to be empty (two ships that appear inside each other get stuck);
-        // no empty spot = skip this tick, try next time.
-        Vector2 position;
-        Vector2 outward;
-        StationBay bay = null;
-        if (_bays.Length > 0)
+        // Appears on the spawn ring at a random angle, nose pointing out. The
+        // spot has to be empty (two ships that appear inside each other get
+        // stuck); no empty spot = skip this tick, try next time.
+        if (!TryFindSpawnSpot(chosen, out Vector2 position, out float angle))
         {
-            if (!TryFindBaySpot(chosen, out bay, out position))
-            {
-                return;
-            }
-
-            outward = bay.Direction;
+            return;
         }
-        else
-        {
-            if (!TryFindSpawnSpot(chosen, out position, out float angle))
-            {
-                return;
-            }
 
-            float radians = angle * Mathf.Deg2Rad;
-            outward = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
-        }
+        float radians = angle * Mathf.Deg2Rad;
+        Vector2 outward = new(Mathf.Cos(radians), Mathf.Sin(radians));
 
         Quaternion facing = Quaternion.Euler(0f, 0f,
             Mathf.Atan2(outward.y, outward.x) * Mathf.Rad2Deg - 90f);
 
         EnemyController enemy = Instantiate(chosen, position, facing);
         StationTintable.TintAll(enemy.gameObject, profile.StationColour);
-        if (bay)
-        {
-            enemy.Launch(outward, launchSeconds);
-        }
 
         spawnedEnemies.Add(enemy);
         RecalculatePressure();
-    }
-
-    // A bay (tried in random order) whose opening has nothing solid in front
-    // of it for the new enemy. False if every bay is blocked.
-    private bool TryFindBaySpot(EnemyController prefab, out StationBay bay, out Vector2 position)
-    {
-        float shipRadius = EnemyController.CalculateRadius(prefab.transform);
-        float checkRadius = shipRadius + spawnClearance;
-        ContactFilter2D solidOnly = new() { useTriggers = false };
-
-        int start = Random.Range(0, _bays.Length);
-        for (int i = 0; i < _bays.Length; i++)
-        {
-            bay = _bays[(start + i) % _bays.Length];
-            if (!bay)
-            {
-                continue;
-            }
-
-            position = bay.Mouth(shipRadius, bayGap);
-            Physics2D.OverlapCircle(position, checkRadius, solidOnly, _spotHits);
-            if (!HitsAShip(_spotHits))
-            {
-                return true;
-            }
-        }
-
-        bay = null;
-        position = default;
-        return false;
     }
 
     // A random spot on the spawn ring with nothing solid inside the new
