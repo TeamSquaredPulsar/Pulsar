@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1236c1e551165b48b0864561b6c2156, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pulsar.Ship::Health
   <MaxHealth>k__BackingField: 10
   currentHealth: 1
@@ -61,7 +61,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a67b0512fd43dd54694d67707c2d8809, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::CoreTile
   nameOverride: Core
   baseColor: {r: 1, g: 1, b: 1, a: 1}
@@ -80,14 +80,14 @@ MonoBehaviour:
   <DirectionalThrust>k__BackingField:
     _entries:
     - key: 0
-      value: 5
+      value: 2
     - key: 2
-      value: 5
+      value: 2
     - key: 1
-      value: 5
+      value: 2
     - key: 3
-      value: 5
-  <RotationForce>k__BackingField: 25
+      value: 2
+  <RotationForce>k__BackingField: 1
 --- !u!212 &497275641067805184
 SpriteRenderer:
   serializedVersion: 2
@@ -322,7 +322,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c426323d7dab4e7b8a0e9caf306b08bc, type: 3}
-  m_Name: 
+  m_Name:
   m_EditorClassIdentifier: Pulsar.Tiles::TileStatusLight
   lightRenderer: {fileID: 5833631232609566789}
   tileRenderer: {fileID: 497275641067805184}
