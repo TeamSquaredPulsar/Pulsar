@@ -55,6 +55,16 @@ MonoBehaviour:
   enemyInfo: {fileID: 11400000, guid: b1850a4012224911a68b5d55e4faec08, type: 2}
   shipManager: {fileID: 7200000004}
   rb: {fileID: 7200000006}
+  movePID:
+    kP: 1
+    kD: 1.2
+    kI: 0
+    IntegralWindup: 1
+  turnPID:
+    kP: 0.08
+    kD: 0.04
+    kI: 0.001
+    IntegralWindup: 1
 --- !u!114 &7200000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70,11 +80,10 @@ MonoBehaviour:
   compositeCollider: {fileID: 7200000007}
   rb: {fileID: 7200000006}
   thrusterManager: {fileID: 7200000005}
-  weapons: []
-  thrusters: []
+  impactEffectPrefab: {fileID: 6933643990070309434, guid: 7bed20b6b4651ae43bab60f1cb86135e, type: 3}
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
-  CollisionDmgMultiplier: 0.5
+  collisionDmgMultiplier: 0.5
 --- !u!114 &7200000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,9 +97,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThrusterManager
   rb: {fileID: 7200000006}
-  coreThrust: 2
-  rotationalThrust: 2
-  rotationScaler: 1
 --- !u!50 &7200000006
 Rigidbody2D:
   serializedVersion: 5
