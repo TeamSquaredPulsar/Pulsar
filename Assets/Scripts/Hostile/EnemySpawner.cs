@@ -172,6 +172,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy(GameObject enemyPrefab)
     {
+        Debug.Log("Spawning enemy");
         float newRadius
             = EnemyController.CalculateRadius(enemyPrefab.transform);
         GameObject go = Instantiate(enemyPrefab, FindSpawnPosition(newRadius),
