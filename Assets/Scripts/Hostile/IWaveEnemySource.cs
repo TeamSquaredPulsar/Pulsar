@@ -16,5 +16,9 @@ public interface IWaveEnemySource
 
     // Stop sending new enemies. The ones already out keep fighting.
     void StopSpawning();
+
+    // True once the source itself has been destroyed (a station whose core
+    // died). Its enemies keep fighting and still count in AliveEnemies.
+    bool IsDestroyed { get; }
 }
 }

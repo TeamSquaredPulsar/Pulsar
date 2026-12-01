@@ -59,12 +59,18 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
     private Coroutine _spawnRoutine;
 
+    // The station is a ship: when its core dies it stops sending enemies,
+    // but the enemies it already sent keep fighting.
+    private ShipManager _ship;
+    private bool _destroyed;
+
     public StationProfile Profile => profile;
 
     // How far the station's furthest tile reaches (measured when it starts defending).
     public float Radius { get; private set; }
     public int CurrentPressure => currentPressure;
     public bool IsSpawning => _spawnRoutine != null;
+    public bool IsDestroyed => _destroyed;
 
     // Enemies this station sent that are still alive (WaveManager waits for 0).
     public int AliveEnemies
@@ -79,13 +85,40 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private void OnEnable()
     {
         EnemyController.EnemyDefeatedEvent += HandleEnemyDefeated;
+        if (TryGetComponent(out _ship))
+        {
+            _ship.ShipDestroyedEvent += HandleStationDestroyed;
+        }
+
         BeginDefense();
     }
 
     private void OnDisable()
     {
         EnemyController.EnemyDefeatedEvent -= HandleEnemyDefeated;
-        ResetStation();
+        if (_ship)
+        {
+            _ship.ShipDestroyedEvent -= HandleStationDestroyed;
+        }
+
+        // A station that was shot down leaves its enemies fighting. Any other
+        // switch-off (the scene unloading, a restart) clears them.
+        if (_destroyed)
+        {
+            StopSpawning();
+        }
+        else
+        {
+            ResetStation();
+        }
+    }
+
+    // The station's core died: no more enemies from it. (ShipManager destroys
+    // the station's GameObject right after this.)
+    private void HandleStationDestroyed(ShipManager ship)
+    {
+        _destroyed = true;
+        StopSpawning();
     }
 
     // Starts the station over. Enemies only come once WaveManager calls
@@ -101,6 +134,8 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         }
 
         Radius = CalculateRadius();
+        // The station's own station tiles take its colour too.
+        StationTintable.TintAll(gameObject, profile.StationColour);
     }
 
     // Removes this station's enemies and stops it (OnDisable, and before a restart).
@@ -122,7 +157,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     // Starts sending enemies, topping them up under MaxPressure.
     public void StartSpawning()
     {
-        if (_spawnRoutine != null || !profile)
+        if (_spawnRoutine != null || !profile || _destroyed)
         {
             return;
         }

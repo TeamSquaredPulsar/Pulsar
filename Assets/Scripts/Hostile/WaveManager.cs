@@ -34,8 +34,8 @@ public class StationWave
 
 /// <summary>
 /// Runs the station waves. Each wave puts its stations in the world, switches
-/// them on for durationSeconds, then switches them off and waits until every
-/// enemy they sent is dead. After waveDelaySeconds the next wave starts.
+/// them on for durationSeconds (or until every one of them is destroyed),
+/// then switches them off and waits until every enemy they sent is dead. After waveDelaySeconds the next wave starts.
 /// Stations from earlier waves stay in the world but never send enemies
 /// again (dormant).
 /// WaveManager only talks to IWaveEnemySource, so it doesn't depend on the
@@ -218,7 +218,11 @@ public class WaveManager : MonoBehaviour
         _currentWaveName = wave.waveName;
         _phase = WavePhase.Spawning;
         _phaseEndsAt = Time.time + wave.durationSeconds;
-        yield return new WaitForSeconds(wave.durationSeconds);
+
+        // Spawning ends when the timer runs out, or early once every station
+        // in this wave has been destroyed.
+        yield return new WaitUntil(() =>
+            Time.time >= _phaseEndsAt || AllSourcesDestroyed());
 
         foreach (IWaveEnemySource source in _activeSources)
         {
@@ -244,6 +248,24 @@ public class WaveManager : MonoBehaviour
         _activeSources.Clear();
         _runningWave = null;
         HandleWaveComplete();
+    }
+
+    private bool AllSourcesDestroyed()
+    {
+        if (_activeSources.Count == 0)
+        {
+            return false;
+        }
+
+        foreach (IWaveEnemySource source in _activeSources)
+        {
+            if (!source.IsDestroyed)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private int CountAliveEnemies()
