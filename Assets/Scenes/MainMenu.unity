@@ -119,6 +119,11 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!4 &98586766 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5534935226238068877, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
+  m_PrefabInstance: {fileID: 1358570537}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &248850396
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -186,7 +191,7 @@ PrefabInstance:
     - target: {fileID: 7903410290157337451, guid: 23b839cb7fca3b247ba1200fcaa33286, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 98586766}
     - target: {fileID: 8255171805618094538, guid: 23b839cb7fca3b247ba1200fcaa33286, type: 3}
       propertyPath: m_Name
       value: CameraGroup
@@ -680,9 +685,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1358570538}
+  - {fileID: 1788209411}
+  - {fileID: 98586766}
   - {fileID: 614465910}
-  - {fileID: 1494433382}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1358570537
@@ -753,30 +758,15 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 7463699354884198106, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
-      propertyPath: thrusterManager
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 8188435154698411991, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
       propertyPath: m_Name
       value: BasicEnemy
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8099542823873153899, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
-    - {fileID: 8753332341199478848, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
-    - {fileID: 7224637199545617941, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
-    - {fileID: 5123560400209960732, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
-    - {fileID: 8810405861384736896, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
-    - {fileID: 7463699354884198106, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
---- !u!4 &1358570538 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7676564247942107170, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
-  m_PrefabInstance: {fileID: 1358570537}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1494433381
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -788,10 +778,6 @@ PrefabInstance:
     - target: {fileID: 650936910112136055, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
       propertyPath: m_Enabled
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 925642852273989636, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
-      propertyPath: thrusterManager
-      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 939562278696158235, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
       propertyPath: m_Name
@@ -853,20 +839,14 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 1957855315273903541, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
-    - {fileID: 1312514667631265438, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
-    - {fileID: 1085359816122673355, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
-    - {fileID: 3194850146676455874, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
-    - {fileID: 1227284990591481438, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
-    - {fileID: 925642852273989636, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
---- !u!4 &1494433382 stripped
+--- !u!4 &1788209411 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 127308891498837756, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
+  m_CorrespondingSourceObject: {fileID: 8980317795236290852, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
   m_PrefabInstance: {fileID: 1494433381}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807

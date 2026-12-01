@@ -207,7 +207,6 @@ public class EnemyController : MonoBehaviour
 
         if (_behavior)
         {
-            Debug.Log("Doing Behaviour");
             _behavior.Tick(this, PlayerController.PlayerPosition,
                 Time.fixedDeltaTime);
             currentBehavior = _behavior.CurrentStateName;
@@ -288,7 +287,6 @@ public class EnemyController : MonoBehaviour
     // How far the ship's furthest tile corner reaches from the ship's center.
     public static float CalculateRadius(Transform ship)
     {
-        Debug.Log("Calculting  radius");
         float radius = 0f;
         foreach (Tile tile in ship.GetComponentsInChildren<Tile>())
         {
