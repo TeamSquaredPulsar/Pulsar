@@ -80,7 +80,7 @@ public class ShipManager : MonoBehaviour, IDamageable
             tile.TakeDamage(damage);
             ContactPoint2D contact = other.GetContact(contactPointIndex);
             Instantiate(impactEffectPrefab, contact.point,
-                Quaternion.LookRotation(Vector3.forward, contact.normal));
+                Quaternion.identity, transform);
         }
         else if (other.gameObject.TryGetComponent(
                      out ExplosiveProjectile explosiveProjectile))
@@ -191,6 +191,7 @@ public class ShipManager : MonoBehaviour, IDamageable
                 return true;
             }
         }
+
         return false;
     }
 
