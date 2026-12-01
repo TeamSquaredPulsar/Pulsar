@@ -93,6 +93,19 @@ public partial class EnemyController : MonoBehaviour
 
     private EnemyMovement _movement;
 
+    private int _lastChildCount = -1;
+
+    public float HullClearance => Radius + PlayerRadius;
+
+    public float EffectiveRetreatDistance =>
+        enemyInfo.retreatDistance + HullClearance;
+
+    public float EffectiveStoppingDistance =>
+        Mathf.Max(EffectiveRetreatDistance, enemyInfo.stoppingDistance + _rangeOffset + HullClearance);
+
+    public float EffectiveShootingRange =>
+        Mathf.Max(EffectiveRetreatDistance + 0.5f, enemyInfo.shootingRange + _rangeOffset + HullClearance);
+
     public float Radius { get; private set; }
 
     // Read-only, so a station can check a prefab's PressureScore before spawning it.
@@ -112,7 +125,10 @@ public partial class EnemyController : MonoBehaviour
             rb = GetComponent<Rigidbody2D>();
         }
 
-        Radius = CalculateRadius(transform);
+        if (transform.childCount != _lastChildCount)
+        {
+            RefreshRadius();
+        }
 
         _movement = new EnemyMovement(this);
 
@@ -165,6 +181,12 @@ public partial class EnemyController : MonoBehaviour
         _movement.InitWeaveOffset();
         _rangeOffset = Random.Range(-enemyInfo.rangeVariance, enemyInfo.rangeVariance);
         _trackedAimDir = transform.up;
+    }
+
+    public void RefreshRadius()
+    {
+        Radius = CalculateRadius(transform);
+        _lastChildCount = transform.childCount;
     }
 
     // Movement runs on the physics clock so the tiles, which are joined
@@ -265,23 +287,32 @@ public partial class EnemyController : MonoBehaviour
 
     private void HandleShooting(Vector3 dirToPlayer, float distance)
     {
-        if (distance > enemyInfo.shootingRange + _rangeOffset)
+        if (!InRange(distance) || !shipManager.CanFireAnyWeapon())
         {
             return;
         }
 
-        if (!shipManager.CanFireAnyWeapon())
-        {
-            return;
-        }
-
-        float angleToPlayer = Vector3.Angle(transform.up, dirToPlayer);
-        if (angleToPlayer > enemyInfo.aimTolerance)
+        if (Vector3.Angle(transform.up, dirToPlayer) > enemyInfo.aimTolerance)
         {
             return;
         }
 
         shipManager.Fire();
+    }
+
+    public bool InRange(float distance) =>
+        distance <= EffectiveShootingRange;
+
+    // Fires every gun if a gun is ready
+    public bool TryFire(Vector2 toTarget)
+    {
+        if (!InRange(toTarget.magnitude) || !shipManager.CanFireAnyWeapon() || !IsAimedAt(toTarget))
+        {
+            return false;
+        }
+
+        shipManager.Fire();
+        return true;
     }
 
     // Tools for the combat behaviours (Fighter, Bombard, Orbit).
@@ -291,24 +322,9 @@ public partial class EnemyController : MonoBehaviour
             ? v.normalized
             : Vector2.zero;
 
-    public bool InRange(float distance) =>
-        distance <= enemyInfo.shootingRange + _rangeOffset;
-
     public bool IsAimedAt(Vector2 direction) =>
         Vector2.Angle(Forward, direction) <= enemyInfo.aimTolerance;
 
-    // Fires every gun if a gun is ready (each gun's own cooldown, same check
-    // as HandleShooting) and it's aimed. True if it fired.
-    public bool TryFire(Vector2 toTarget)
-    {
-        if (!shipManager.CanFireAnyWeapon() || !IsAimedAt(toTarget))
-        {
-            return false;
-        }
-
-        shipManager.Fire();
-        return true;
-    }
     // Thrust toward a world direction (length 0..1 = throttle), plus the
     // push away from nearby enemies so they don't stack on top of each other.
     public void Steer(Vector2 worldDirection, Vector2 aimDirection) =>
@@ -319,7 +335,7 @@ public partial class EnemyController : MonoBehaviour
 
     // Approach to stopping distance, back off if too close, otherwise hold.
     public void KeepDistance(Vector2 toTarget, float distance) =>
-        _movement.KeepDistance(toTarget, distance, enemyInfo.stoppingDistance + _rangeOffset);
+        _movement.KeepDistance(toTarget, distance, EffectiveStoppingDistance);
 
     // Turns the nose toward a direction with the same PID turning as the
     // old chase (HandleRotation).

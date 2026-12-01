@@ -9,108 +9,152 @@ namespace Pulsar.Hostile.Behaviors
 /// close and keeps circling.
 /// </summary>
 public class OrbitBehavior : EnemyCombatBehavior
-{
-    private enum State
     {
-        Move,
-        InRange,
-        Fire,
-        Reposition,
-    }
-
-    [Tooltip("How far around the player it slides after each shot, in degrees.")]
-    [Range(0f, 180f)]
-    [SerializeField]
-    private float repositionDegrees = 60f;
-
-    [Tooltip("Counts as repositioned once it's this close to the new spot.")]
-    [Min(0.1f)]
-    [SerializeField]
-    private float arriveDistance = 1.5f;
-
-    [Tooltip("Gives up on reaching the spot after this many seconds.")]
-    [Min(0.1f)]
-    [SerializeField]
-    private float maxRepositionSeconds = 3f;
-
-    private State _state = State.Move;
-    private float _spotAngle;
-    private float _spotDistance;
-    private float _repositionTimer;
-
-    public override string CurrentStateName => $"Orbit: {_state}";
-
-    public override void ResetCycle() => _state = State.Move;
-
-    public override void Tick(EnemyController enemy, Vector2 target, float deltaTime)
-    {
-        Vector2 toTarget = target - enemy.Position;
-        float distance = toTarget.magnitude;
-        enemy.Face(toTarget);
-
-        switch (_state)
+        private enum State
         {
-            case State.Move:
-                enemy.KeepDistance(toTarget, distance);
-                if (enemy.InRange(distance))
-                {
-                    _state = State.InRange;
-                }
+            Move,
+            InRange,
+            Fire,
+            Reposition,
+        }
 
-                break;
+        [Tooltip("How far around the player it slides after each shot, in degrees.")]
+        [Range(0f, 180f)]
+        [SerializeField]
+        private float repositionDegrees = 60f;
 
-            case State.InRange:
-                // Stays in this loop: if the player slipped out of range, close in again here.
-                enemy.KeepDistance(toTarget, distance);
-                if (enemy.InRange(distance))
-                {
-                    _state = State.Fire;
-                }
+        [Tooltip("Counts as repositioned once it's this close to the new spot.")]
+        [Min(0.1f)]
+        [SerializeField]
+        private float arriveDistance = 1.5f;
 
-                break;
+        [Tooltip("Gives up on reaching the spot after this many seconds.")]
+        [Min(0.1f)]
+        [SerializeField]
+        private float maxRepositionSeconds = 3f;
 
-            case State.Fire:
-                enemy.KeepDistance(toTarget, distance);
-                if (enemy.TryFire(toTarget))
-                {
-                    StartReposition(enemy, toTarget, distance);
-                }
-                else if (!enemy.InRange(distance))
-                {
-                    _state = State.InRange;
-                }
+        [Tooltip("Aborts orbiting and chases if the player exceeds effective range by this factor.")]
+        [Min(1f)]
+        [SerializeField]
+        private float leaveRangeFactor = 1.25f;
 
-                break;
+        private const float MaxArcStepDegrees = 35f;
 
-            case State.Reposition:
-                // The spot is measured from the player, so it follows them if they move.
-                float radians = _spotAngle * Mathf.Deg2Rad;
-                Vector2 spot = target +
-                               new Vector2(Mathf.Cos(radians), Mathf.Sin(radians)) *
-                               _spotDistance;
-                Vector2 toSpot = spot - enemy.Position;
-                enemy.Steer(EnemyController.Direction(toSpot));
-                _repositionTimer -= deltaTime;
-                if (toSpot.magnitude <= arriveDistance || _repositionTimer <= 0f)
-                {
-                    _state = State.InRange;
-                }
+        private State _state = State.Move;
+        private float _spotAngle;
+        private float _spotDistance;
+        private float _repositionTimer;
+        private float _orbitDirection = 1f;
 
-                break;
+        public override string CurrentStateName => $"Orbit: {_state}";
+
+        public override void ResetCycle()
+        {
+            _state = State.Move;
+            _orbitDirection = Random.value < 0.5f ? -1f : 1f;
+        }
+
+        public override void Tick(EnemyController enemy, Vector2 target, float deltaTime)
+        {
+            Vector2 toTarget = target - enemy.Position;
+            float distance = toTarget.magnitude;
+            Vector2 aimDir = distance > 0.001f ? toTarget / distance : enemy.Forward;
+
+            switch (_state)
+            {
+                case State.Move:
+                    enemy.Face(aimDir);
+                    enemy.KeepDistance(toTarget, distance);
+                    if (enemy.InRange(distance))
+                    {
+                        _state = State.InRange;
+                    }
+
+                    break;
+
+                case State.InRange:
+                    enemy.Face(aimDir);
+                    enemy.KeepDistance(toTarget, distance);
+                    if (enemy.InRange(distance))
+                    {
+                        _state = State.Fire;
+                    }
+
+                    break;
+
+                case State.Fire:
+                    enemy.Face(aimDir);
+                    enemy.KeepDistance(toTarget, distance);
+                    if (!enemy.InRange(distance))
+                    {
+                        _state = State.InRange;
+                        break;
+                    }
+
+                    if (enemy.TryFire(toTarget))
+                    {
+                        StartReposition(enemy, toTarget, distance);
+                    }
+
+                    break;
+
+                case State.Reposition:
+                    if (distance > enemy.EffectiveShootingRange * leaveRangeFactor)
+                    {
+                        _state = State.Move;
+                        break;
+                    }
+
+                    Vector2 fromTarget = enemy.Position - target;
+                    float currentAngle = fromTarget.sqrMagnitude > 0.0001f
+                        ? Mathf.Atan2(fromTarget.y, fromTarget.x) * Mathf.Rad2Deg
+                        : _spotAngle;
+
+                    float deltaAngle = Mathf.DeltaAngle(currentAngle, _spotAngle);
+                    float stepAngle = Mathf.Clamp(deltaAngle, -MaxArcStepDegrees, MaxArcStepDegrees);
+                    float carrotRad = (currentAngle + stepAngle) * Mathf.Deg2Rad;
+                    Vector2 carrotPos = target +
+                                        new Vector2(Mathf.Cos(carrotRad), Mathf.Sin(carrotRad)) *
+                                        _spotDistance;
+
+                    float spotRad = _spotAngle * Mathf.Deg2Rad;
+                    Vector2 finalSpot = target +
+                                        new Vector2(Mathf.Cos(spotRad), Mathf.Sin(spotRad)) *
+                                        _spotDistance;
+
+                    Vector2 toFinalSpot = finalSpot - enemy.Position;
+                    float remainingDist = toFinalSpot.magnitude;
+
+                    _repositionTimer -= deltaTime;
+                    if (remainingDist <= arriveDistance || _repositionTimer <= 0f)
+                    {
+                        enemy.Steer(Vector2.zero, aimDir);
+                        _state = State.InRange;
+                        break;
+                    }
+
+                    float throttle = Mathf.Clamp(remainingDist / (arriveDistance * 1.5f), 0.25f, 1f);
+                    Vector2 moveDir = EnemyController.Direction(carrotPos - enemy.Position) * throttle;
+                    enemy.Steer(moveDir, aimDir);
+                    break;
+            }
+        }
+
+        private void StartReposition(EnemyController enemy, Vector2 toTarget, float distance)
+        {
+            Vector2 fromTarget = -toTarget;
+            float currentAngle = fromTarget.sqrMagnitude > 0.0001f
+                ? Mathf.Atan2(fromTarget.y, fromTarget.x) * Mathf.Rad2Deg
+                : Random.Range(0f, 360f);
+
+            _spotAngle = currentAngle + repositionDegrees * _orbitDirection;
+
+            float minOrbitDistance = enemy.EffectiveRetreatDistance;
+            float maxOrbitDistance = Mathf.Max(minOrbitDistance, enemy.EffectiveShootingRange * 0.9f);
+            _spotDistance = Mathf.Clamp(distance, minOrbitDistance, maxOrbitDistance);
+
+            _repositionTimer = maxRepositionSeconds;
+            _state = State.Reposition;
         }
     }
-
-    private void StartReposition(EnemyController enemy, Vector2 toTarget, float distance)
-    {
-        // Angle of this enemy as seen from the player, then swing it around.
-        Vector2 fromTarget = -toTarget;
-        float currentAngle = Mathf.Atan2(fromTarget.y, fromTarget.x) * Mathf.Rad2Deg;
-        float side = Random.value < 0.5f ? -1f : 1f;
-        _spotAngle = currentAngle + repositionDegrees * side;
-        _spotDistance = Mathf.Clamp(distance, enemy.Info.retreatDistance,
-            enemy.Info.shootingRange * 0.9f);
-        _repositionTimer = maxRepositionSeconds;
-        _state = State.Reposition;
-    }
-}
 }
