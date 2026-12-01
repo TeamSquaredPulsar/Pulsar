@@ -96,6 +96,8 @@ public partial class EnemyController : MonoBehaviour
 
     public Vector2 Position => rb.position;
     public Vector2 Forward => transform.up;
+    public Vector2 Velocity => rb.linearVelocity;
+    public float RangeOffset => _rangeOffset;
 
     private void Awake()
     {
@@ -258,11 +260,6 @@ public partial class EnemyController : MonoBehaviour
         return radius;
     }
 
-    public void MoveTo(Vector2 worldPos)
-    {
-        _movement.MoveTo(worldPos);
-    }
-
     private void FlyTowardPoint()
     {
 
@@ -299,6 +296,8 @@ public partial class EnemyController : MonoBehaviour
     public bool InRange(float distance) =>
         distance <= enemyInfo.shootingRange;
 
+    public bool CanFireAnyWeapon() => shipManager.CanFireAnyWeapon();
+
     public bool IsAimedAt(Vector2 direction) =>
         Vector2.Angle(Forward, direction) <= enemyInfo.aimTolerance;
 
@@ -315,18 +314,26 @@ public partial class EnemyController : MonoBehaviour
         return true;
     }
 
+    public void MoveTo(Vector2 worldPos, Vector2 aimDirection) =>
+        _movement.MoveTo(worldPos, aimDirection);
+
+    public void MoveTo(Vector2 worldPos) =>
+        _movement.MoveTo(worldPos, Direction(worldPos - Position));
+
     // Thrust toward a world direction (length 0..1 = throttle), plus the
     // push away from nearby enemies so they don't stack on top of each other.
-    public void Steer(Vector2 worldDirection)
-    {
-        _movement.Steer(worldDirection);
-    }
+    public void Steer(Vector2 worldDirection, Vector2 aimDirection) =>
+        _movement.Steer(worldDirection, aimDirection);
+
+    public void Steer(Vector2 worldDirection) =>
+        _movement.Steer(worldDirection, worldDirection);
 
     // Approach to stopping distance, back off if too close, otherwise hold.
-    public void KeepDistance(Vector2 toTarget, float distance)
-    {
-        _movement.KeepDistance(toTarget, distance);
-    }
+    public void KeepDistance(Vector2 toTarget, float distance, float desiredRange) =>
+        _movement.KeepDistance(toTarget, distance, desiredRange);
+
+    public void KeepDistance(Vector2 toTarget, float distance) =>
+        _movement.KeepDistance(toTarget, distance, enemyInfo.stoppingDistance + _rangeOffset);
 
     // Turns the nose toward a direction with the same PID turning as the
     // old chase (HandleRotation).

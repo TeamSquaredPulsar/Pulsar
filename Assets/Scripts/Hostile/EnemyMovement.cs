@@ -15,6 +15,9 @@ public partial class EnemyController
         // don't move in lockstep.
         private const float SidewaysNoiseRow = 0f;
         private const float InOutNoiseRow = 57.3f;
+        // Deadzone so rear-thruster ships don't spin 180° over tiny position errors.
+        private const float ArrivalPositionDeadzone = 0.35f;
+        private const float ArrivalSpeedDeadzone = 0.35f;
 
         private readonly EnemyController _controller;
 
@@ -63,8 +66,7 @@ public partial class EnemyController
             if (_launchTimeLeft > 0f)
             {
                 _launchTimeLeft -= Time.fixedDeltaTime;
-                Face(_launchDirection);
-                Steer(_launchDirection);
+                Steer(_launchDirection, _launchDirection);
                 return true;
             }
 
@@ -148,14 +150,32 @@ public partial class EnemyController
             _controller.shipManager.Move(new Vector2(inputX, inputY));
         }
 
-        public void MoveTo(Vector2 worldPos)
+        public void MoveTo(Vector2 worldPos, Vector2 aimDirection)
         {
+            Vector2 toPos = worldPos - _controller.Position;
+            Vector2 separation = CalculateSeparation() *
+                                 _controller.enemyInfo.separationStrength;
 
-        }
+            if (toPos.magnitude <= ArrivalPositionDeadzone &&
+                _controller.rb.linearVelocity.magnitude <= ArrivalSpeedDeadzone &&
+                separation.sqrMagnitude < MinDistance * MinDistance)
+            {
+                Vector2 avoid = AvoidObstacles(Vector2.zero);
+                if (avoid.sqrMagnitude < MinDistance * MinDistance)
+                {
+                    _controller.shipManager.Move(Vector2.zero);
+                    Face(aimDirection);
+                    return;
+                }
+            }
 
-        private void FlyTowardPoint()
-        {
+            Vector2 targetOffset = toPos + separation;
+            float offsetLength = targetOffset.magnitude;
+            Vector2 avoidedDir = AvoidObstacles(Direction(targetOffset));
+            targetOffset = avoidedDir * Mathf.Max(offsetLength, 1f);
 
+            Vector2 localThrust = ComputePIDThrust(targetOffset);
+            ApplyThrustAndRotation(localThrust, aimDirection);
         }
 
         // Smooth, rhythm-free wandering so enemies feel piloted, not on rails.
@@ -236,42 +256,128 @@ public partial class EnemyController
                 ? 10f / Mathf.Sqrt(maxAngAccel)
                 : 1f;
 
-            float rotInput = (_controller.rb.angularVelocity < maxAngleAccel)
-                ? _turnPID.CalculateVelocity(_controller.turnPID, Time.fixedDeltaTime,
-                    angleErr, _controller.rb.angularVelocity * angBrakeScale)
-                : 0f;
+            float rotInput = Mathf.Clamp(
+                _turnPID.CalculateVelocity(_controller.turnPID, Time.fixedDeltaTime,
+                    angleErr, _controller.rb.angularVelocity * angBrakeScale),
+                -1f, 1f);
 
             _controller.shipManager.Rotate(rotInput * _controller.enemyInfo.turnEfficiency);
         }
 
         // Thrust toward a world direction (length 0..1 = throttle), plus the
         // push away from nearby enemies so they don't stack on top of each other.
-        public void Steer(Vector2 worldDirection)
+        public void Steer(Vector2 worldDirection, Vector2 aimDirection)
         {
-            Vector2 separation = CalculateSeparation();
-            Vector2 desired = Vector2.ClampMagnitude(
-                worldDirection + separation * _controller.enemyInfo.separationStrength, 1f);
+            Vector2 separation = CalculateSeparation() * _controller.enemyInfo.separationStrength;
+            Vector2 desired = Vector2.ClampMagnitude(worldDirection + separation, 1f);
             desired = AvoidObstacles(desired);
-            Vector2 local = _controller.transform.InverseTransformDirection(desired);
-            _controller.shipManager.Move(local);
+
+            Vector2 localThrust = _controller.transform.InverseTransformDirection(desired);
+            ApplyThrustAndRotation(localThrust, aimDirection);
         }
 
         // Approach to stopping distance, back off if too close, otherwise hold.
-        public void KeepDistance(Vector2 toTarget, float distance)
+        public void KeepDistance(Vector2 toTarget, float distance, float desiredRange)
         {
-            Vector2 direction = Direction(toTarget);
-            if (distance > _controller.enemyInfo.stoppingDistance)
+            Vector2 dir = Direction(toTarget);
+            if (dir == Vector2.zero)
             {
-                Steer(direction);
+                Steer(Vector2.zero, _controller.Forward);
+                return;
             }
-            else if (distance < _controller.enemyInfo.retreatDistance)
+
+            float retreat = _controller.enemyInfo.retreatDistance;
+            float targetDist = Mathf.Max(desiredRange, retreat + 0.5f);
+
+            if (distance > targetDist)
             {
-                Steer(-direction);
+                Vector2 holdPoint = _controller.Position + dir * (distance - targetDist);
+                MoveTo(holdPoint, dir);
+            }
+            else if (distance < retreat)
+            {
+                Vector2 retreatPoint = _controller.Position - dir * (retreat + 1f - distance);
+                MoveTo(retreatPoint, dir);
             }
             else
             {
-                Steer(Vector2.zero);
+                MoveTo(_controller.Position, dir);
             }
+        }
+
+        public void ApplyThrustAndRotation(
+            Vector2 localThrust,
+            Vector2 aimDirection)
+        {
+            Vector2 clampedLocal = Vector2.ClampMagnitude(localThrust, 1f);
+            float thrustMag = clampedLocal.magnitude;
+
+            Vector2 faceDir = aimDirection.sqrMagnitude > MinDistance * MinDistance
+                ? aimDirection.normalized : aimDirection;
+
+            if (thrustMag > 0.05f)
+            {
+                Vector2 localDir = clampedLocal / thrustMag;
+                Vector2 availAccel = _controller.shipManager.GetMaxLocalAccel(localDir);
+                float forwardAccel = _controller.shipManager
+                    .GetMaxLocalAccel(Vector2.up).y;
+
+                float directionAccel = Mathf.Abs(localDir.x) * availAccel.x +
+                                       Mathf.Abs(localDir.y) * availAccel.y;
+
+                //if its faster to rotate or not
+                if (forwardAccel > MinDistance &&
+                    directionAccel < forwardAccel * .45f)
+                {
+                    Vector2 worldThrustDir =
+                        ((Vector2)_controller.transform
+                            .TransformDirection(localDir)).normalized;
+
+                    //Blend to the thrust direction
+                    float turnBlend = Mathf.Clamp01((thrustMag - 0.05f) / 0.35f);
+                    faceDir = Vector2.Lerp(faceDir, worldThrustDir, turnBlend).normalized;
+
+                    //Throttle back while rotating to prevent unintentional thrust
+                    float align = Mathf.Clamp01(Vector2.Dot(_controller.Forward, worldThrustDir));
+                    clampedLocal *= align;
+                }
+            }
+
+            _controller.shipManager.Move(clampedLocal);
+            Face(faceDir);
+        }
+
+        //So all functions that try to move actually pass in PID paramaters
+        private Vector2 ComputePIDThrust(Vector3 targetOffsetWorld)
+        {
+            Vector2 localPosErr =
+                _controller.transform.InverseTransformDirection(targetOffsetWorld);
+            Vector2 localVel =
+                _controller.transform.InverseTransformDirection(_controller.rb.linearVelocity);
+
+            Vector2 curBrakeDir = new(-Mathf.Sign(localVel.x), -Mathf.Sign(localVel.y));
+            Vector2 maxBrake = _controller.shipManager.GetMaxLocalAccel(curBrakeDir);
+            float forwardAccel = _controller.shipManager.GetMaxLocalAccel(Vector2.up).y;
+
+            float effectiveBrakeX = maxBrake.x > MinDistance ? maxBrake.x : forwardAccel;
+            float effectiveBrakeY = maxBrake.y > MinDistance ? maxBrake.y : forwardAccel;
+
+            float brakeScaleX = effectiveBrakeX > MinDistance
+                ? 1f / Mathf.Sqrt(effectiveBrakeX)
+                : 1f;
+            float brakeScaleY = effectiveBrakeY > MinDistance
+                ? 1f / Mathf.Sqrt(effectiveBrakeY)
+                : 1f;
+
+            float dt = Time.fixedDeltaTime;
+            float inputX = _moveXPID.CalculateVelocity(
+                _controller.movePID, dt, localPosErr.x,
+                localVel.x * brakeScaleX);
+            float inputY = _moveYPID.CalculateVelocity(
+                _controller.movePID, dt, localPosErr.y,
+                localVel.y * brakeScaleY);
+
+            return new Vector2(inputX, inputY);
         }
 
         // Turns the nose toward a direction with the same PID turning as the
@@ -448,7 +554,12 @@ public partial class EnemyController
                 return false;
             }
 
-            return !other.GetComponentInParent<PlayerController>();
+            if (other.GetComponentInParent<PlayerController>())
+            {
+                return false;
+            }
+
+            return !other.GetComponentInParent<EnemyController>();
         }
 
         // Select an enemy in the Scene view to see its look-ahead.
