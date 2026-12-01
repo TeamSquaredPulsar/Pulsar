@@ -119,6 +119,26 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &61260942 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4327486682364171131, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+  m_PrefabInstance: {fileID: 1488526957}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &112376370 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 815231207927880033, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+  m_PrefabInstance: {fileID: 1488526957}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &199503322 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6538030348098905543, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+  m_PrefabInstance: {fileID: 1488526957}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1201768797 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2908181680830702568, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+  m_PrefabInstance: {fileID: 1488526957}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1488526957
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -151,6 +171,38 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: uiStates._entries.Array.data[1].value.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: uiStates._entries.Array.data[2].value.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: 'uiStates._entries.Array.data[0].value.Array.data[0]'
+      value: 
+      objectReference: {fileID: 199503322}
+    - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: 'uiStates._entries.Array.data[1].value.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1981745918}
+    - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: 'uiStates._entries.Array.data[1].value.Array.data[1]'
+      value: 
+      objectReference: {fileID: 61260942}
+    - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: 'uiStates._entries.Array.data[2].value.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1201768797}
+    - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: 'uiStates._entries.Array.data[2].value.Array.data[1]'
+      value: 
+      objectReference: {fileID: 61260942}
+    - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: 'uiStates._entries.Array.data[3].value.Array.data[0]'
+      value: 
+      objectReference: {fileID: 112376370}
     - target: {fileID: 5658985078128867206, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
       propertyPath: m_SizeDelta.y
       value: 0
@@ -442,6 +494,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1981745918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3923920401359964688, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+  m_PrefabInstance: {fileID: 1488526957}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2082807126
 GameObject:
   m_ObjectHideFlags: 0

@@ -4644,7 +4644,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4013623930260606884}
-  - {fileID: 5658985078128867206}
   - {fileID: 1694705462566832719}
   m_Father: {fileID: 7544379148605787905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -5152,14 +5151,14 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4327486682364171131}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8832759784473247567}
   - {fileID: 829107251625507463}
-  m_Father: {fileID: 8449850385856058504}
+  m_Father: {fileID: 7544379148605787905}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
@@ -11467,6 +11466,7 @@ RectTransform:
   - {fileID: 8449850385856058504}
   - {fileID: 6732559765535633691}
   - {fileID: 1646903102282362956}
+  - {fileID: 5658985078128867206}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -11489,13 +11489,17 @@ MonoBehaviour:
   uiStates:
     _entries:
     - key: 0
-      value: {fileID: 6538030348098905543}
+      value:
+      - {fileID: 0}
     - key: 4
-      value: {fileID: 3923920401359964688}
+      value:
+      - {fileID: 0}
     - key: 2
-      value: {fileID: 2908181680830702568}
+      value:
+      - {fileID: 0}
     - key: 1
-      value: {fileID: 815231207927880033}
+      value:
+      - {fileID: 0}
   uiCanvas: {fileID: 2863871696452750349}
 --- !u!223 &2863871696452750349
 Canvas:
