@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using Pulsar.DataClasses;
 using Pulsar.Interfaces;
@@ -56,6 +57,8 @@ public class BuildManager : MonoBehaviour
         ghostPreview.Hide();
         radialMenu.Hide();
     }
+
+    public event Action OnDetachTile;
 
     private void OnEnable()
     {
@@ -121,6 +124,7 @@ public class BuildManager : MonoBehaviour
 
         tile.Unhighlight();
         _player.DetatchTile(tile);
+        OnDetachTile?.Invoke();
         _detatchTileCoroutine = null;
         _selectedTile = null;
     }
