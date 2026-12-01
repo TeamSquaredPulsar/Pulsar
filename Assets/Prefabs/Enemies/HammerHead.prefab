@@ -46,6 +46,8 @@ GameObject:
   - component: {fileID: 8617872407729157336}
   - component: {fileID: 2776980645195997529}
   - component: {fileID: 2214052083980208980}
+  - component: {fileID: 732930372901261788}
+  - component: {fileID: 4077733730003807744}
   m_Layer: 0
   m_Name: HammerHead
   m_TagString: Enemy
@@ -91,6 +93,22 @@ MonoBehaviour:
   enemyInfo: {fileID: 11400000, guid: 5e1657929b5b4d998ca60905e22a3b08, type: 2}
   shipManager: {fileID: 8839766604302627257}
   rb: {fileID: 2776980645195997529}
+  movePID:
+    kP: 1
+    kD: 1.2
+    kI: 0
+    IntegralWindup: 1
+  turnPID:
+    kP: 0.08
+    kD: 0.04
+    kI: 0.001
+    IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &8839766604302627257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -212,6 +230,35 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 8188435154698411991}
+--- !u!114 &732930372901261788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8188435154698411991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 363977278bbe0ec1be668bdb7e06063f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.OrbitBehavior
+  repositionDegrees: 60
+  arriveDistance: 1.5
+  maxRepositionSeconds: 3
+  leaveRangeFactor: 1.25
+--- !u!114 &4077733730003807744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8188435154698411991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37b20f7aaa1cd95a9d0dbfb49b6e72e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.BombardBehavior
+  leaveRangeFactor: 1.15
 --- !u!1 &8853298268631309733
 GameObject:
   m_ObjectHideFlags: 0

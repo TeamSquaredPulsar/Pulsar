@@ -83,6 +83,7 @@ GameObject:
   - component: {fileID: 2500808024777420814}
   - component: {fileID: 8030142383527328640}
   - component: {fileID: 4342974433967827816}
+  - component: {fileID: 8587765460130356581}
   m_Layer: 0
   m_Name: Fortress
   m_TagString: Enemy
@@ -124,6 +125,22 @@ MonoBehaviour:
   enemyInfo: {fileID: 11400000, guid: f192e30a3bff44de8b52017506c2f533, type: 2}
   shipManager: {fileID: 4588543879812728742}
   rb: {fileID: 8030142383527328640}
+  movePID:
+    kP: 1
+    kD: 1.2
+    kI: 0
+    IntegralWindup: 1
+  turnPID:
+    kP: 0.08
+    kD: 0.04
+    kI: 0.001
+    IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &4588543879812728742
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -139,11 +156,9 @@ MonoBehaviour:
   compositeCollider: {fileID: 4342974433967827816}
   rb: {fileID: 8030142383527328640}
   thrusterManager: {fileID: 2500808024777420814}
-  weapons: []
-  thrusters: []
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
-  CollisionDmgMultiplier: 0.5
+  collisionDmgMultiplier: 0.5
 --- !u!114 &2500808024777420814
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -157,9 +172,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThrusterManager
   rb: {fileID: 8030142383527328640}
-  coreThrust: 2
-  rotationalThrust: 2
-  rotationScaler: 1
 --- !u!50 &8030142383527328640
 Rigidbody2D:
   serializedVersion: 5
@@ -232,6 +244,19 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 5225403383299695173}
+--- !u!114 &8587765460130356581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5225403383299695173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37b20f7aaa1cd95a9d0dbfb49b6e72e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.BombardBehavior
+  leaveRangeFactor: 1.15
 --- !u!1 &8098099978616264380
 GameObject:
   m_ObjectHideFlags: 0
