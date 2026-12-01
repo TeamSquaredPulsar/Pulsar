@@ -72,7 +72,8 @@ public class TutorialController : MonoBehaviour
         completionPanel.gameObject.SetActive(false);
         foreach (GameObject step in steps)
         {
-            foreach (TMP_Text label in step.GetComponentsInChildren<TMP_Text>(true))
+            foreach (TMP_Text label in step.GetComponentsInChildren<TMP_Text>(
+                         true))
             {
                 if (label.text.Contains('{'))
                 {
@@ -105,9 +106,11 @@ public class TutorialController : MonoBehaviour
             {
                 string controllerToken = $"{{Controller.{action.name}}}";
                 string keyboardMouseToken = $"{{KeyboardMouse.{action.name}}}";
-                if (prompt.Contains(controllerToken) || prompt.Contains(keyboardMouseToken))
+                if (prompt.Contains(controllerToken) ||
+                    prompt.Contains(keyboardMouseToken))
                 {
-                    (string controller, string keyboardMouse) = GetPromptBindings(action);
+                    (string controller, string keyboardMouse)
+                        = GetPromptBindings(action);
                     prompt = prompt.Replace(controllerToken, controller)
                         .Replace(keyboardMouseToken, keyboardMouse);
                 }
@@ -117,7 +120,8 @@ public class TutorialController : MonoBehaviour
         }
     }
 
-    private static (string controller, string keyboardMouse) GetPromptBindings(InputAction action)
+    private static (string controller, string keyboardMouse) GetPromptBindings(
+        InputAction action)
     {
         List<string> controller = new();
         List<string> keyboardMouse = new();
@@ -135,15 +139,20 @@ public class TutorialController : MonoBehaviour
             string label = action.GetBindingDisplayString(i);
             if (!string.IsNullOrEmpty(label))
             {
-                List<string> labels = InputControlPath.TryGetDeviceLayout(path) == nameof(Gamepad)
-                    ? controller
-                    : keyboardMouse;
+                List<string> labels
+                    = InputControlPath.TryGetDeviceLayout(path) ==
+                      nameof(Gamepad)
+                        ? controller
+                        : keyboardMouse;
                 labels.Add(label);
             }
         }
 
-        return (controller.Count == 0 ? "Unbound" : string.Join(" / ", controller),
-            keyboardMouse.Count == 0 ? "Unbound" : string.Join(" / ", keyboardMouse));
+        return (
+            controller.Count == 0 ? "Unbound" : string.Join(" / ", controller),
+            keyboardMouse.Count == 0
+                ? "Unbound"
+                : string.Join(" / ", keyboardMouse));
     }
 
     private void Start()

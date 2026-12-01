@@ -8,13 +8,10 @@ namespace Pulsar.Hostile.Behaviors
 /// </summary>
 public class BombardBehavior : EnemyCombatBehavior
 {
-    private enum State
-    {
-        Move,
-        Fire,
-    }
+    private enum State { Move, Fire, }
 
-    [Tooltip("Leaves the Fire state when the player gets this many times the effective shooting range away.")]
+    [Tooltip(
+        "Leaves the Fire state when the player gets this many times the effective shooting range away.")]
     [Min(1f)]
     [SerializeField]
     private float leaveRangeFactor = 1.15f;
@@ -25,11 +22,15 @@ public class BombardBehavior : EnemyCombatBehavior
 
     public override void ResetCycle() => _state = State.Move;
 
-    public override void Tick(EnemyController enemy, Vector2 target, float deltaTime)
+    public override void Tick(
+        EnemyController enemy,
+        Vector2 target,
+        float deltaTime)
     {
         Vector2 toTarget = target - enemy.Position;
         float distance = toTarget.magnitude;
-        Vector2 aimDir = distance > 0.001f ? toTarget / distance : enemy.Forward;
+        Vector2 aimDir
+            = distance > 0.001f ? toTarget / distance : enemy.Forward;
 
         switch (_state)
         {

@@ -16,6 +16,9 @@ public abstract class EnemyCombatBehavior : MonoBehaviour
     // Start the cycle over from its first state (Move).
     public abstract void ResetCycle();
 
-    public abstract void Tick(EnemyController enemy, Vector2 target, float deltaTime);
+    public abstract void Tick(
+        EnemyController enemy,
+        Vector2 target,
+        float deltaTime);
 }
 }

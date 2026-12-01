@@ -84,8 +84,10 @@ public partial class EnemyController : MonoBehaviour
     private float _rangeOffset;
 
     private Transform _playerTransform;
+
     public float PlayerRadius => _playerTransform
-        ? CalculateRadius(_playerTransform) : 2f;
+        ? CalculateRadius(_playerTransform)
+        : 2f;
 
     // The one Fighter/Bombard/Orbit this enemy kept, or null to fight the
     // old way (chase to stopping distance and hold).
@@ -101,10 +103,12 @@ public partial class EnemyController : MonoBehaviour
         enemyInfo.retreatDistance + HullClearance;
 
     public float EffectiveStoppingDistance =>
-        Mathf.Max(EffectiveRetreatDistance, enemyInfo.stoppingDistance + _rangeOffset + HullClearance);
+        Mathf.Max(EffectiveRetreatDistance,
+            enemyInfo.stoppingDistance + _rangeOffset + HullClearance);
 
     public float EffectiveShootingRange =>
-        Mathf.Max(EffectiveRetreatDistance + 0.5f, enemyInfo.shootingRange + _rangeOffset + HullClearance);
+        Mathf.Max(EffectiveRetreatDistance + 0.5f,
+            enemyInfo.shootingRange + _rangeOffset + HullClearance);
 
     public float Radius { get; private set; }
 
@@ -179,7 +183,8 @@ public partial class EnemyController : MonoBehaviour
 
         _playerTransform = playerObj.transform;
         _movement.InitWeaveOffset();
-        _rangeOffset = Random.Range(-enemyInfo.rangeVariance, enemyInfo.rangeVariance);
+        _rangeOffset = Random.Range(-enemyInfo.rangeVariance,
+            enemyInfo.rangeVariance);
         _trackedAimDir = transform.up;
     }
 
@@ -306,7 +311,8 @@ public partial class EnemyController : MonoBehaviour
     // Fires every gun if a gun is ready
     public bool TryFire(Vector2 toTarget)
     {
-        if (!InRange(toTarget.magnitude) || !shipManager.CanFireAnyWeapon() || !IsAimedAt(toTarget))
+        if (!InRange(toTarget.magnitude) || !shipManager.CanFireAnyWeapon() ||
+            !IsAimedAt(toTarget))
         {
             return false;
         }

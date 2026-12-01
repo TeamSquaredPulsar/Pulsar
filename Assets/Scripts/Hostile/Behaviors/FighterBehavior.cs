@@ -41,7 +41,8 @@ public class FighterBehavior : EnemyCombatBehavior
     [SerializeField]
     private float maxLoopSeconds = 6f;
 
-    [Tooltip("Throttle used while looping (0..1). Lower = tighter figure-8 turn radius.")]
+    [Tooltip(
+        "Throttle used while looping (0..1). Lower = tighter figure-8 turn radius.")]
     [Range(0.2f, 1f)]
     [SerializeField]
     private float loopThrottle = 0.65f;
@@ -84,7 +85,8 @@ public class FighterBehavior : EnemyCombatBehavior
                 if (enemy.InRange(distance))
                 {
                     enemy.TryFire(toTarget);
-                    _minDistanceThisRun = Mathf.Min(_minDistanceThisRun, distance);
+                    _minDistanceThisRun
+                        = Mathf.Min(_minDistanceThisRun, distance);
                 }
 
                 bool passedClosestPoint =
@@ -100,11 +102,15 @@ public class FighterBehavior : EnemyCombatBehavior
                 if (distance <= breakOffDistance || passedClosestPoint)
                 {
                     float bankSide = -_loopSide;
-                    Vector2 sidePerp = new Vector2(-direction.y, direction.x) * bankSide;
+                    Vector2 sidePerp = new Vector2(-direction.y, direction.x) *
+                                       bankSide;
 
-                    float sinAngle = Mathf.Clamp(clearanceRadius / Mathf.Max(distance, 0.1f), 0.76f, 0.98f);
+                    float sinAngle = Mathf.Clamp(
+                        clearanceRadius / Mathf.Max(distance, 0.1f), 0.76f,
+                        0.98f);
                     float cosAngle = Mathf.Sqrt(1f - sinAngle * sinAngle);
-                    _heading = (direction * cosAngle + sidePerp * sinAngle).normalized;
+                    _heading = (direction * cosAngle + sidePerp * sinAngle)
+                        .normalized;
 
                     _state = State.Pass;
                 }
@@ -117,7 +123,8 @@ public class FighterBehavior : EnemyCombatBehavior
                     && Vector2.Dot(enemy.Velocity, direction) > 0f)
                 {
                     float bankSide = -_loopSide;
-                    Vector2 sidePerp = new Vector2(-direction.y, direction.x) * bankSide;
+                    Vector2 sidePerp = new Vector2(-direction.y, direction.x) *
+                                       bankSide;
                     passDir = (sidePerp * 0.9f + direction * 0.2f).normalized;
                     _heading = passDir;
                 }
@@ -137,25 +144,32 @@ public class FighterBehavior : EnemyCombatBehavior
                 if (direction.sqrMagnitude > 0f)
                 {
                     float maxStep = loopDegreesPerSecond * deltaTime;
-                    float signedRemaining = Vector2.SignedAngle(_heading, direction);
+                    float signedRemaining
+                        = Vector2.SignedAngle(_heading, direction);
 
                     bool withinStep = Mathf.Abs(signedRemaining) <= maxStep;
                     bool crossedTarget =
-                        (_loopSide > 0f && _prevSignedRemaining > 0f && signedRemaining <= 0f && signedRemaining > -90f) ||
-                        (_loopSide < 0f && _prevSignedRemaining < 0f && signedRemaining >= 0f && signedRemaining < 90f);
+                        (_loopSide > 0f && _prevSignedRemaining > 0f &&
+                         signedRemaining <= 0f && signedRemaining > -90f) ||
+                        (_loopSide < 0f && _prevSignedRemaining < 0f &&
+                         signedRemaining >= 0f && signedRemaining < 90f);
 
                     _heading = (withinStep || crossedTarget)
                         ? direction
-                        : Rotate(_heading, loopDegreesPerSecond * _loopSide * deltaTime);
+                        : Rotate(_heading,
+                            loopDegreesPerSecond * _loopSide * deltaTime);
 
-                    _prevSignedRemaining = Vector2.SignedAngle(_heading, direction);
+                    _prevSignedRemaining
+                        = Vector2.SignedAngle(_heading, direction);
                 }
 
                 enemy.Steer(_heading * loopThrottle, _heading);
                 _loopTimer -= deltaTime;
 
-                bool headingAligned = Vector2.Angle(_heading, toTarget) <= lineUpDegrees;
-                bool shipAligned = Vector2.Angle(enemy.Forward, toTarget) <= lineUpDegrees;
+                bool headingAligned
+                    = Vector2.Angle(_heading, toTarget) <= lineUpDegrees;
+                bool shipAligned = Vector2.Angle(enemy.Forward, toTarget) <=
+                                   lineUpDegrees;
 
                 if ((headingAligned && shipAligned) || _loopTimer <= 0f)
                 {

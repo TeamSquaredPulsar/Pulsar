@@ -24,6 +24,7 @@ public class EnemyInfo : ScriptableObject
 
     [Header("Combat")]
     public float shootingRange = 8f;
+
     public float rangeVariance = 3f;
     public float aimTolerance = 15f;
     public float maxAimTrackSpeed = 110f;
@@ -35,7 +36,8 @@ public class EnemyInfo : ScriptableObject
     public float separationStrength = 6f;
 
     [Header("Scoring & Pressure")]
-    [Tooltip("Points for killing this enemy, and how much pressure it puts on its station's maxPressure.")]
+    [Tooltip(
+        "Points for killing this enemy, and how much pressure it puts on its station's maxPressure.")]
     [Min(1)]
     [FormerlySerializedAs("PointsOnKill")]
     public int PressureScore = 10;
