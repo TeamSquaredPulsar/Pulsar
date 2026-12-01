@@ -41,9 +41,14 @@ public class FighterBehavior : EnemyCombatBehavior
     [SerializeField]
     private float maxLoopSeconds = 6f;
 
-    // The direction it's flying during Pass and Loop.
+    [Tooltip("Throttle used while looping (0..1). Lower = tighter figure-8 turn radius.")]
+    [Range(0.2f, 1f)]
+    [SerializeField]
+    private float loopThrottle = 0.65f;
+
     private Vector2 _heading;
-    private float _lastDistance = float.MaxValue;
+    private float _minDistanceThisRun = float.MaxValue;
+    private float _prevSignedRemaining;
 
     // +1 turns left, -1 turns right. Flips at the start of every loop.
     private float _loopSide = 1f;
@@ -56,7 +61,7 @@ public class FighterBehavior : EnemyCombatBehavior
     public override void ResetCycle()
     {
         _state = State.AttackRun;
-        _lastDistance = float.MaxValue;
+        _minDistanceThisRun = float.MaxValue;
     }
 
     public override void Tick(
@@ -67,35 +72,59 @@ public class FighterBehavior : EnemyCombatBehavior
         Vector2 toTarget = target - enemy.Position;
         float distance = toTarget.magnitude;
         Vector2 direction = EnemyController.Direction(toTarget);
+        float maxRange = enemy.Info.shootingRange + enemy.RangeOffset;
+        float clearanceRadius = passDistance + enemy.Radius +
+                                enemy.PlayerRadius + enemy.Info.shootingRange;
 
         switch (_state)
         {
             case State.AttackRun:
-                enemy.Face(toTarget);
-                enemy.Steer(direction);
+                enemy.Steer(direction, direction);
+
                 if (enemy.InRange(distance))
                 {
                     enemy.TryFire(toTarget);
+                    _minDistanceThisRun = Mathf.Min(_minDistanceThisRun, distance);
                 }
 
-                // Close enough, or it's in range but already moving away
-                // (it went past to one side): fly on through.
-                bool missed = enemy.InRange(distance) &&
-                              distance > _lastDistance;
-                if (distance <= passDistance || missed)
+                bool passedClosestPoint =
+                    _minDistanceThisRun <= maxRange &&
+                    distance > _minDistanceThisRun + 0.5f;
+
+                float closingSpeed = Mathf.Max(0f,
+                    Vector2.Dot(enemy.Velocity, direction));
+                float breakOffDistance = Mathf.Min(
+                    clearanceRadius + closingSpeed * 0.35f,
+                    maxRange * 0.85f);
+
+                if (distance <= breakOffDistance || passedClosestPoint)
                 {
-                    _heading = direction.sqrMagnitude > 0f
-                        ? direction
-                        : enemy.Forward;
+                    float bankSide = -_loopSide;
+                    Vector2 sidePerp = new Vector2(-direction.y, direction.x) * bankSide;
+
+                    float sinAngle = Mathf.Clamp(clearanceRadius / Mathf.Max(distance, 0.1f), 0.76f, 0.98f);
+                    float cosAngle = Mathf.Sqrt(1f - sinAngle * sinAngle);
+                    _heading = (direction * cosAngle + sidePerp * sinAngle).normalized;
+
                     _state = State.Pass;
                 }
 
                 break;
 
             case State.Pass:
-                enemy.Face(_heading);
-                enemy.Steer(_heading);
-                if (distance >= enemy.Info.shootingRange * breakAwayFactor)
+                Vector2 passDir = _heading;
+                if (distance < clearanceRadius * 1.15f
+                    && Vector2.Dot(enemy.Velocity, direction) > 0f)
+                {
+                    float bankSide = -_loopSide;
+                    Vector2 sidePerp = new Vector2(-direction.y, direction.x) * bankSide;
+                    passDir = (sidePerp * 0.9f + direction * 0.2f).normalized;
+                    _heading = passDir;
+                }
+
+                enemy.Steer(passDir, passDir);
+
+                if (distance >= maxRange * breakAwayFactor)
                 {
                     _loopSide = -_loopSide;
                     _loopTimer = maxLoopSeconds;
@@ -105,23 +134,37 @@ public class FighterBehavior : EnemyCombatBehavior
                 break;
 
             case State.Loop:
-                _heading = Rotate(_heading,
-                    loopDegreesPerSecond * _loopSide * deltaTime);
-                enemy.Face(_heading);
-                enemy.Steer(_heading);
+                if (direction.sqrMagnitude > 0f)
+                {
+                    float maxStep = loopDegreesPerSecond * deltaTime;
+                    float signedRemaining = Vector2.SignedAngle(_heading, direction);
+
+                    bool withinStep = Mathf.Abs(signedRemaining) <= maxStep;
+                    bool crossedTarget =
+                        (_loopSide > 0f && _prevSignedRemaining > 0f && signedRemaining <= 0f && signedRemaining > -90f) ||
+                        (_loopSide < 0f && _prevSignedRemaining < 0f && signedRemaining >= 0f && signedRemaining < 90f);
+
+                    _heading = (withinStep || crossedTarget)
+                        ? direction
+                        : Rotate(_heading, loopDegreesPerSecond * _loopSide * deltaTime);
+
+                    _prevSignedRemaining = Vector2.SignedAngle(_heading, direction);
+                }
+
+                enemy.Steer(_heading * loopThrottle, _heading);
                 _loopTimer -= deltaTime;
-                if (Vector2.Angle(_heading, toTarget) <= lineUpDegrees ||
-                    _loopTimer <= 0f)
+
+                bool headingAligned = Vector2.Angle(_heading, toTarget) <= lineUpDegrees;
+                bool shipAligned = Vector2.Angle(enemy.Forward, toTarget) <= lineUpDegrees;
+
+                if ((headingAligned && shipAligned) || _loopTimer <= 0f)
                 {
                     _state = State.AttackRun;
-                    _lastDistance = float.MaxValue;
-                    return;
+                    _minDistanceThisRun = float.MaxValue;
                 }
 
                 break;
         }
-
-        _lastDistance = distance;
     }
 
     private static Vector2 Rotate(Vector2 v, float degrees) =>

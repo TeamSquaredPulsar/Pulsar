@@ -83,6 +83,10 @@ public partial class EnemyController : MonoBehaviour
     private Vector3 _trackedAimDir;
     private float _rangeOffset;
 
+    private Transform _playerTransform;
+    public float PlayerRadius => _playerTransform
+        ? CalculateRadius(_playerTransform) : 2f;
+
     // The one Fighter/Bombard/Orbit this enemy kept, or null to fight the
     // old way (chase to stopping distance and hold).
     private EnemyCombatBehavior _behavior;
@@ -151,14 +155,13 @@ public partial class EnemyController : MonoBehaviour
 
     private void Start()
     {
-        // TODO: Change this to use dependency injection.
-        // In the future we could have a manager class that can get us a static player reference.
         GameObject playerObj = GameObject.FindWithTag("Player");
         if (playerObj == null)
         {
             throw new InvalidOperationException("Player not found");
         }
 
+        _playerTransform = playerObj.transform;
         _movement.InitWeaveOffset();
         _rangeOffset = Random.Range(-enemyInfo.rangeVariance, enemyInfo.rangeVariance);
         _trackedAimDir = transform.up;
@@ -260,11 +263,6 @@ public partial class EnemyController : MonoBehaviour
         return radius;
     }
 
-    private void FlyTowardPoint()
-    {
-
-    }
-
     private void HandleShooting(Vector3 dirToPlayer, float distance)
     {
         if (distance > enemyInfo.shootingRange + _rangeOffset)
@@ -294,9 +292,7 @@ public partial class EnemyController : MonoBehaviour
             : Vector2.zero;
 
     public bool InRange(float distance) =>
-        distance <= enemyInfo.shootingRange;
-
-    public bool CanFireAnyWeapon() => shipManager.CanFireAnyWeapon();
+        distance <= enemyInfo.shootingRange + _rangeOffset;
 
     public bool IsAimedAt(Vector2 direction) =>
         Vector2.Angle(Forward, direction) <= enemyInfo.aimTolerance;
@@ -313,13 +309,6 @@ public partial class EnemyController : MonoBehaviour
         shipManager.Fire();
         return true;
     }
-
-    public void MoveTo(Vector2 worldPos, Vector2 aimDirection) =>
-        _movement.MoveTo(worldPos, aimDirection);
-
-    public void MoveTo(Vector2 worldPos) =>
-        _movement.MoveTo(worldPos, Direction(worldPos - Position));
-
     // Thrust toward a world direction (length 0..1 = throttle), plus the
     // push away from nearby enemies so they don't stack on top of each other.
     public void Steer(Vector2 worldDirection, Vector2 aimDirection) =>
@@ -329,9 +318,6 @@ public partial class EnemyController : MonoBehaviour
         _movement.Steer(worldDirection, worldDirection);
 
     // Approach to stopping distance, back off if too close, otherwise hold.
-    public void KeepDistance(Vector2 toTarget, float distance, float desiredRange) =>
-        _movement.KeepDistance(toTarget, distance, desiredRange);
-
     public void KeepDistance(Vector2 toTarget, float distance) =>
         _movement.KeepDistance(toTarget, distance, enemyInfo.stoppingDistance + _rangeOffset);
 
