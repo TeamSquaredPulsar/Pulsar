@@ -38,17 +38,16 @@ public class UIManager : Singleton<UIManager>
 
     private void SetUIMode(GameState state)
     {
-        foreach (KeyValuePair<GameState, List<GameObject>> UiElements in
-                 uiStates)
+        uiStates.TryGetValue(state, out List<GameObject> activeElements);
+        HashSet<GameObject> updatedElements = new HashSet<GameObject>();
+
+        foreach (List<GameObject> elements in uiStates.Values)
         {
-            foreach (GameObject element in UiElements.Value)
+            foreach (GameObject element in elements)
             {
-                element.gameObject.SetActive(UiElements.Key == state);
-                if (state == GameState.Playing)
+                if (element && updatedElements.Add(element))
                 {
-                    Debug.Log("Element name: " + element.name +
-                              ". Is active?: " +
-                              element.active + ". State: " + UiElements.Key);
+                    element.SetActive(activeElements?.Contains(element) == true);
                 }
             }
         }
