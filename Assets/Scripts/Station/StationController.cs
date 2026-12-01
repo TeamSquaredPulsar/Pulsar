@@ -7,7 +7,7 @@ using UnityEngine;
 namespace Pulsar.Stations
 {
 /// <summary>
-/// A station's self-defence. The station is a ship that never moves or turns,
+/// The station is a ship that never moves or turns,
 /// so each hull gun covers its own side: a gun fires on its own when the
 /// player is within range and inside its line of fire (aimTolerance degrees
 /// either side of where the barrel points). Pintle turrets aim and fire by
@@ -42,30 +42,6 @@ public class StationController : MonoBehaviour
         }
     }
 
-    private void OnEnable()
-    {
-        ship.ShipGridUpdate += RefreshGuns;
-        RefreshGuns();
-    }
-
-    private void OnDisable()
-    {
-        ship.ShipGridUpdate -= RefreshGuns;
-    }
-
-    // The hull guns still attached to the station.
-    private void RefreshGuns()
-    {
-        _guns.Clear();
-        foreach (Tile tile in ship.Cells.Values)
-        {
-            if (tile is ManualWeapon gun)
-            {
-                _guns.Add(gun);
-            }
-        }
-    }
-
     private void FixedUpdate()
     {
         Vector2 player = PlayerController.PlayerPosition;
@@ -89,6 +65,17 @@ public class StationController : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        ship.ShipGridUpdate += RefreshGuns;
+        RefreshGuns();
+    }
+
+    private void OnDisable()
+    {
+        ship.ShipGridUpdate -= RefreshGuns;
+    }
+
     // Select a station in the Scene view to see each gun's line of fire.
     private void OnDrawGizmosSelected()
     {
@@ -97,8 +84,23 @@ public class StationController : MonoBehaviour
         {
             Vector3 origin = gun.transform.position;
             Vector3 up = gun.transform.up;
-            Gizmos.DrawLine(origin, origin + Quaternion.Euler(0f, 0f, aimTolerance) * up * range);
-            Gizmos.DrawLine(origin, origin + Quaternion.Euler(0f, 0f, -aimTolerance) * up * range);
+            Gizmos.DrawLine(origin,
+                origin + Quaternion.Euler(0f, 0f, aimTolerance) * up * range);
+            Gizmos.DrawLine(origin,
+                origin + Quaternion.Euler(0f, 0f, -aimTolerance) * up * range);
+        }
+    }
+
+    // The hull guns still attached to the station.
+    private void RefreshGuns()
+    {
+        _guns.Clear();
+        foreach (Tile tile in ship.Cells.Values)
+        {
+            if (tile is ManualWeapon gun)
+            {
+                _guns.Add(gun);
+            }
         }
     }
 }
