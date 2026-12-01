@@ -43,7 +43,10 @@ public class UIManager : Singleton<UIManager>
         {
             foreach (GameObject element in UiElements.Value)
             {
+                Debug.Log("State: " + element);
                 element.gameObject.SetActive(UiElements.Key == state);
+                Debug.Log("Name: " + element.name + ". Is active?: " +
+                          element.active);
             }
         }
     }
