@@ -14,7 +14,7 @@ public class BombardBehavior : EnemyCombatBehavior
         Fire,
     }
 
-    [Tooltip("Leaves the Fire state when the player gets this many times the shooting range away.")]
+    [Tooltip("Leaves the Fire state when the player gets this many times the effective shooting range away.")]
     [Min(1f)]
     [SerializeField]
     private float leaveRangeFactor = 1.15f;
@@ -29,12 +29,12 @@ public class BombardBehavior : EnemyCombatBehavior
     {
         Vector2 toTarget = target - enemy.Position;
         float distance = toTarget.magnitude;
-        enemy.Face(toTarget);
+        Vector2 aimDir = distance > 0.001f ? toTarget / distance : enemy.Forward;
 
         switch (_state)
         {
             case State.Move:
-                enemy.Steer(EnemyController.Direction(toTarget));
+                enemy.Steer(aimDir, aimDir);
                 if (enemy.InRange(distance))
                 {
                     _state = State.Fire;
@@ -43,18 +43,18 @@ public class BombardBehavior : EnemyCombatBehavior
                 break;
 
             case State.Fire:
-                // Hold position (only backs off if the player rams it).
-                if (distance < enemy.Info.retreatDistance)
+                // Hold position or reverse-thrust while keeping weapons aimed at the player.
+                if (distance < enemy.EffectiveRetreatDistance)
                 {
-                    enemy.Steer(-EnemyController.Direction(toTarget));
+                    enemy.Steer(-aimDir, aimDir);
                 }
                 else
                 {
-                    enemy.Steer(Vector2.zero);
+                    enemy.Steer(Vector2.zero, aimDir);
                 }
 
                 enemy.TryFire(toTarget);
-                if (distance > enemy.Info.shootingRange * leaveRangeFactor)
+                if (distance > enemy.EffectiveShootingRange * leaveRangeFactor)
                 {
                     _state = State.Move;
                 }

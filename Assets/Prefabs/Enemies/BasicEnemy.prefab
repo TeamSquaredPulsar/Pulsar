@@ -46,7 +46,7 @@ GameObject:
   - component: {fileID: 8617872407729157336}
   - component: {fileID: 2776980645195997529}
   - component: {fileID: 2214052083980208980}
-  - component: {fileID: 3396218980919041074}
+  - component: {fileID: 7441018580698749124}
   m_Layer: 0
   m_Name: BasicEnemy
   m_TagString: Enemy
@@ -234,7 +234,7 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 8188435154698411991}
---- !u!114 &3396218980919041074
+--- !u!114 &7441018580698749124
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -243,13 +243,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 8188435154698411991}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 363977278bbe0ec1be668bdb7e06063f, type: 3}
+  m_Script: {fileID: 11500000, guid: 37b20f7aaa1cd95a9d0dbfb49b6e72e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.OrbitBehavior
-  repositionDegrees: 60
-  arriveDistance: 1.5
-  maxRepositionSeconds: 3
-  leaveRangeFactor: 1.25
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.BombardBehavior
+  leaveRangeFactor: 1.15
 --- !u!1 &8853298268631309733
 GameObject:
   m_ObjectHideFlags: 0
