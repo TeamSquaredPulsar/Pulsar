@@ -73,6 +73,9 @@ public class ExplosiveProjectile : Projectile
         rb.linearVelocity += forward * boost;
     }
 
+    protected override Quaternion
+        GetHitEffectRotation(ContactPoint2D contact) => Quaternion.identity;
+
     protected override void PlayAudioEffect()
     {
         _emitter.Stop();
