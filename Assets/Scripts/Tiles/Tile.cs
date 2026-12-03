@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using NaughtyAttributes;
 using Pulsar.DataClasses;
@@ -22,6 +23,9 @@ public abstract class Tile : MonoBehaviour
     private const int k_FloatingSortingOrder = 10;
 
     [Header("Basic Info")]
+    [SerializeField]
+    private string nameOverride;
+
     [SerializeField]
     private Color baseColor = Color.white;
 
@@ -64,7 +68,16 @@ public abstract class Tile : MonoBehaviour
 
     public Sprite Sprite => spriteRenderer.sprite;
 
-    public float Mass => _rbInfo.Mass; //It can return mass even when destroyed
+    public float Mass => _rbInfo.Mass;
+
+    public Color BaseColor => baseColor;
+
+    public string DisplayName =>
+        !string.IsNullOrEmpty(nameOverride)
+            ? nameOverride
+            : name;
+
+    private float MaxHp => health.MaxHealth;
 
     protected virtual void Awake()
     {
@@ -105,8 +118,8 @@ public abstract class Tile : MonoBehaviour
     }
 
     /// <summary>
-    /// Overridable function so different tiles can play different audio when
-    /// their health state changes, if they want.
+    ///     Overridable function so different tiles can play different audio when
+    ///     their health state changes, if they want.
     /// </summary>
     protected virtual void PlayHealthStateAudio()
     {
@@ -132,10 +145,10 @@ public abstract class Tile : MonoBehaviour
     }
 
     /// <summary>
-    /// To ask whether the rotated tile can connect from dir
-    ///  example: tile is true:0 false:1 false:2 false:3 (allow connections from top only)
-    ///  tile.Rotation = 1 -> tile now allows connections from left
-    ///  pass EdgeConnectable(3) -> (3+1)%4==0 -> true => can connect
+    ///     To ask whether the rotated tile can connect from dir
+    ///     example: tile is true:0 false:1 false:2 false:3 (allow connections from top only)
+    ///     tile.Rotation = 1 -> tile now allows connections from left
+    ///     pass EdgeConnectable(3) -> (3+1)%4==0 -> true => can connect
     /// </summary>
     /// <param name="dir"></param>
     /// <returns></returns>
@@ -194,12 +207,12 @@ public abstract class Tile : MonoBehaviour
         rigidBody.SetFloatRb(selectedVel, angularVelocity, _rbInfo);
     }
 
-    private void Highlight(Color tint)
+    public void Highlight(Color tint)
     {
         spriteRenderer.color = tint;
     }
 
-    private void Unhighlight()
+    public void Unhighlight()
     {
         spriteRenderer.color = baseColor;
     }
@@ -208,5 +221,11 @@ public abstract class Tile : MonoBehaviour
     {
         transform.rotation = rotation;
         Rotation = transform.localRotation.eulerAngles.z.ToTileRotation();
+    }
+
+    public virtual IEnumerable<(string label, string value)> GetStats()
+    {
+        yield return ("Health", $"{CurrentHp:0} / {MaxHp:0}");
+        yield return ("Mass", $"{Mass:0.##}");
     }
 }

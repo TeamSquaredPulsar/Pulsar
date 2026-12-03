@@ -1,6 +1,6 @@
-using Pulsar.DataClasses;
 using System.Collections.Generic;
 using Audune.Utils.Dictionary;
+using Pulsar.DataClasses;
 using UnityEngine;
 
 // ReSharper disable AsyncVoidMethod
@@ -12,7 +12,8 @@ public class UIManager : Singleton<UIManager>
     [SerializeField]
     [field:
         SerializableDictionaryOptions(keyHeader = "State", valueHeader = "UI")]
-    private SerializableDictionary<GameState, GameObject> uiStates = new();
+    private SerializableDictionary<GameState, List<GameObject>>
+        uiStates = new();
 
     [SerializeField]
     private Canvas uiCanvas;
@@ -37,9 +38,18 @@ public class UIManager : Singleton<UIManager>
 
     private void SetUIMode(GameState state)
     {
-        foreach (KeyValuePair<GameState, GameObject> uiState in uiStates)
+        uiStates.TryGetValue(state, out List<GameObject> activeElements);
+        HashSet<GameObject> updatedElements = new HashSet<GameObject>();
+
+        foreach (List<GameObject> elements in uiStates.Values)
         {
-            uiState.Value.gameObject.SetActive(uiState.Key == state);
+            foreach (GameObject element in elements)
+            {
+                if (element && updatedElements.Add(element))
+                {
+                    element.SetActive(activeElements?.Contains(element) == true);
+                }
+            }
         }
     }
 
