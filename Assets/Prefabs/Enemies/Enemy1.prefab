@@ -14,6 +14,8 @@ GameObject:
   - component: {fileID: 7100000005}
   - component: {fileID: 7100000006}
   - component: {fileID: 7100000007}
+  - component: {fileID: 9093529825766832357}
+  - component: {fileID: 9072312366581986918}
   m_Layer: 0
   m_Name: Enemy1
   m_TagString: Enemy
@@ -55,6 +57,22 @@ MonoBehaviour:
   enemyInfo: {fileID: 11400000, guid: 567ab1c44c86435cabffc519f68844b0, type: 2}
   shipManager: {fileID: 7100000004}
   rb: {fileID: 7100000006}
+  movePID:
+    kP: 1
+    kD: 1.2
+    kI: 0
+    IntegralWindup: 1
+  turnPID:
+    kP: 0.08
+    kD: 0.04
+    kI: 0.001
+    IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &7100000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70,11 +88,9 @@ MonoBehaviour:
   compositeCollider: {fileID: 7100000007}
   rb: {fileID: 7100000006}
   thrusterManager: {fileID: 7100000005}
-  weapons: []
-  thrusters: []
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
-  CollisionDmgMultiplier: 0.5
+  collisionDmgMultiplier: 0.5
 --- !u!114 &7100000005
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -88,9 +104,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThrusterManager
   rb: {fileID: 7100000006}
-  coreThrust: 2
-  rotationalThrust: 2
-  rotationScaler: 1
 --- !u!50 &7100000006
 Rigidbody2D:
   serializedVersion: 5
@@ -163,6 +176,40 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 7100000001}
+--- !u!114 &9093529825766832357
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7100000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 363977278bbe0ec1be668bdb7e06063f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.OrbitBehavior
+  repositionDegrees: 60
+  arriveDistance: 1.5
+  maxRepositionSeconds: 3
+  leaveRangeFactor: 1.25
+--- !u!114 &9072312366581986918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7100000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4152288af1fb746f16fbcaea0524774e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.FighterBehavior
+  passDistance: 2.5
+  breakAwayFactor: 1.25
+  loopDegreesPerSecond: 90
+  lineUpDegrees: 15
+  maxLoopSeconds: 6
+  loopThrottle: 0.65
 --- !u!1 &7100000008
 GameObject:
   m_ObjectHideFlags: 0
