@@ -174,6 +174,7 @@ public class ShipManager : MonoBehaviour, IDamageable
                 return true;
             }
         }
+
         return false;
     }
 
