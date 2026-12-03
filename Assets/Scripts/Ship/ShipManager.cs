@@ -26,6 +26,9 @@ public class ShipManager : MonoBehaviour, IDamageable
     [SerializeField]
     private ThrusterManager thrusterManager;
 
+    [SerializeField]
+    private ParticleSystem impactEffectPrefab;
+
     [Header("Detach Explosion")]
     [SerializeField]
     private Vector2 detachRadiateLinearVelocity = new(2f, 5f);
@@ -44,12 +47,6 @@ public class ShipManager : MonoBehaviour, IDamageable
     public IShipCore Core => _gridData.Core;
 
     public IReadOnlyDictionary<Vector2Int, Tile> Cells => _gridData.Cells;
-
-    public Vector2 GetMaxLocalAccel(Vector2 localDir) =>
-        thrusterManager.GetMaxLocalAccel(localDir);
-
-    public float GetMaxAngleAccelDeg() =>
-        thrusterManager.GetMaxAngularAccelDeg();
 
     private void Start()
     {
@@ -81,6 +78,9 @@ public class ShipManager : MonoBehaviour, IDamageable
             float relativeVelocity = other.relativeVelocity.magnitude;
             float damage = CalculateDmgFromOtherShip(ship, relativeVelocity);
             tile.TakeDamage(damage);
+            ContactPoint2D contact = other.GetContact(contactPointIndex);
+            Instantiate(impactEffectPrefab, contact.point,
+                Quaternion.identity, transform);
         }
         else if (other.gameObject.TryGetComponent(
                      out ExplosiveProjectile explosiveProjectile))
@@ -93,6 +93,20 @@ public class ShipManager : MonoBehaviour, IDamageable
             tile.TakeDamage(projectile.Damage);
         }
     }
+
+    public void TakeDamageAt(Vector2 point, float damage)
+    {
+        if (_gridData.TryGetClosestTile(point, out Tile tile))
+        {
+            tile.TakeDamage(damage);
+        }
+    }
+
+    public Vector2 GetMaxLocalAccel(Vector2 localDir) =>
+        thrusterManager.GetMaxLocalAccel(localDir);
+
+    public float GetMaxAngleAccelDeg() =>
+        thrusterManager.GetMaxAngularAccelDeg();
 
     [Button]
     private void DebugKillShip()
@@ -183,14 +197,6 @@ public class ShipManager : MonoBehaviour, IDamageable
         foreach (ManualWeapon weapon in _weapons)
         {
             weapon.Fire();
-        }
-    }
-
-    public void TakeDamageAt(Vector2 point, float damage)
-    {
-        if (_gridData.TryGetClosestTile(point, out Tile tile))
-        {
-            tile.TakeDamage(damage);
         }
     }
 
@@ -481,7 +487,7 @@ public class ShipManager : MonoBehaviour, IDamageable
 
     public void DetatchTile(Tile tile)
     {
-        if (!_gridData.ContainsCell(tile.Cell))
+        if (tile is IShipCore || !_gridData.ContainsCell(tile.Cell))
         {
             return;
         }
