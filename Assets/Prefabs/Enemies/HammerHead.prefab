@@ -46,6 +46,8 @@ GameObject:
   - component: {fileID: 8617872407729157336}
   - component: {fileID: 2776980645195997529}
   - component: {fileID: 2214052083980208980}
+  - component: {fileID: 732930372901261788}
+  - component: {fileID: 4077733730003807744}
   m_Layer: 0
   m_Name: HammerHead
   m_TagString: Enemy
@@ -101,6 +103,12 @@ MonoBehaviour:
     kD: 0.04
     kI: 0.001
     IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &8839766604302627257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -116,7 +124,6 @@ MonoBehaviour:
   compositeCollider: {fileID: 2214052083980208980}
   rb: {fileID: 2776980645195997529}
   thrusterManager: {fileID: 8617872407729157336}
-  impactEffectPrefab: {fileID: 6933643990070309434, guid: 7bed20b6b4651ae43bab60f1cb86135e, type: 3}
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
   collisionDmgMultiplier: 0.5
@@ -223,6 +230,35 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 8188435154698411991}
+--- !u!114 &732930372901261788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8188435154698411991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 363977278bbe0ec1be668bdb7e06063f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.OrbitBehavior
+  repositionDegrees: 60
+  arriveDistance: 1.5
+  maxRepositionSeconds: 3
+  leaveRangeFactor: 1.25
+--- !u!114 &4077733730003807744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8188435154698411991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37b20f7aaa1cd95a9d0dbfb49b6e72e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.BombardBehavior
+  leaveRangeFactor: 1.15
 --- !u!1 &8853298268631309733
 GameObject:
   m_ObjectHideFlags: 0
@@ -573,14 +609,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5534935226238068877}
     m_Modifications:
-    - target: {fileID: 497275641067805184, guid: 9d9b88b2fc3b2374c83c9e59dadfb864, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: -8374111668515552943, guid: 3b84ebedfbd3c944c986fff0ae487458, type: 3}
-    - target: {fileID: 497275641067805184, guid: 9d9b88b2fc3b2374c83c9e59dadfb864, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 29a8ce898a4779a4c8b969c323f671a6, type: 2}
     - target: {fileID: 1923082867568248035, guid: 9d9b88b2fc3b2374c83c9e59dadfb864, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
