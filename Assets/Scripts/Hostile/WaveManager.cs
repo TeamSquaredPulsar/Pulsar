@@ -68,6 +68,7 @@ public class WaveManager : MonoBehaviour
     private float _phaseEndsAt;
     private string _currentWaveName;
     private GUIStyle _timerStyle;
+    private const float k_TimerTop = 80f;
 
     private Coroutine _awaitingWave;
     private Coroutine _runningWave;
@@ -152,22 +153,15 @@ public class WaveManager : MonoBehaviour
     private void HandleWaveComplete()
     {
         _currentWave++;
-        if (_currentWave >= stationWaves.Count)
-        {
-            //TODO: Victory screen.
-            Debug.Log("Cleared all waves");
-            _phase = WavePhase.AllCleared;
-            return;
-        }
-
         LoadNextWave();
     }
 
+    // The one place that checks for the end of the wave list.
     private void LoadNextWave()
     {
         if (_currentWave >= stationWaves.Count)
         {
-            Debug.Log("Cleared all waves");
+            //TODO: Victory screen.
             _phase = WavePhase.AllCleared;
             return;
         }
@@ -188,7 +182,6 @@ public class WaveManager : MonoBehaviour
     // switch them off, then wait until every enemy they sent is dead.
     private IEnumerator RunWave(StationWave wave)
     {
-        Debug.Log($"Wave {_currentWave + 1} ({wave.waveName}) starts");
         _activeSources.Clear();
 
         foreach (StationSpawn spawn in wave.stations)
@@ -244,7 +237,6 @@ public class WaveManager : MonoBehaviour
             return true;
         });
 
-        Debug.Log($"Wave {_currentWave + 1} ({wave.waveName}) complete");
         _activeSources.Clear();
         _runningWave = null;
         HandleWaveComplete();
@@ -279,7 +271,8 @@ public class WaveManager : MonoBehaviour
         return alive;
     }
 
-    // Testing overlay: the wave phase and its countdown, top centre of the Game view.
+    // Testing overlay: the wave phase and its countdown, top centre of the Game view,
+    // one line below GamePlayUI's score text so the two don't overlap.
     private void OnGUI()
     {
         if (!showWaveTimer || _phase == WavePhase.NotStarted)
@@ -307,7 +300,7 @@ public class WaveManager : MonoBehaviour
             normal = { textColor = Color.white }
         };
 
-        GUI.Label(new Rect(0, 20, Screen.width, 50), text, _timerStyle);
+        GUI.Label(new Rect(0, k_TimerTop, Screen.width, 50), text, _timerStyle);
     }
 }
 }

@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Pulsar.Player;
 using Pulsar.Ship;
 using Pulsar.Weapons;
@@ -12,8 +11,8 @@ namespace Pulsar.Stations
 /// player is within range and inside its line of fire (aimTolerance degrees
 /// either side of where the barrel points). Pintle turrets aim and fire by
 /// themselves, so they need nothing from here.
-/// The gun list is rebuilt whenever the ship's tiles change, so a gun that's
-/// shot off stops firing.
+/// The guns come from ShipManager's weapon list, which drops a gun when it's
+/// shot off, so a lost gun stops firing.
 /// </summary>
 [RequireComponent(typeof(ShipManager))]
 public class StationController : MonoBehaviour
@@ -32,8 +31,6 @@ public class StationController : MonoBehaviour
     [SerializeField]
     private float aimTolerance = 20f;
 
-    private readonly List<ManualWeapon> _guns = new();
-
     private void Awake()
     {
         if (!ship)
@@ -47,7 +44,7 @@ public class StationController : MonoBehaviour
         Vector2 player = PlayerController.PlayerPosition;
         float rangeSqr = range * range;
 
-        foreach (ManualWeapon gun in _guns)
+        foreach (ManualWeapon gun in ship.Weapons)
         {
             if (!gun || !gun.CanFire)
             {
@@ -65,17 +62,6 @@ public class StationController : MonoBehaviour
         }
     }
 
-    private void OnEnable()
-    {
-        ship.ShipGridUpdate += RefreshGuns;
-        RefreshGuns();
-    }
-
-    private void OnDisable()
-    {
-        ship.ShipGridUpdate -= RefreshGuns;
-    }
-
     // Select a station in the Scene view to see each gun's line of fire.
     private void OnDrawGizmosSelected()
     {
@@ -88,19 +74,6 @@ public class StationController : MonoBehaviour
                 origin + Quaternion.Euler(0f, 0f, aimTolerance) * up * range);
             Gizmos.DrawLine(origin,
                 origin + Quaternion.Euler(0f, 0f, -aimTolerance) * up * range);
-        }
-    }
-
-    // The hull guns still attached to the station.
-    private void RefreshGuns()
-    {
-        _guns.Clear();
-        foreach (Tile tile in ship.Cells.Values)
-        {
-            if (tile is ManualWeapon gun)
-            {
-                _guns.Add(gun);
-            }
         }
     }
 }

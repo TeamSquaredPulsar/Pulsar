@@ -41,6 +41,9 @@ public class ShipManager : MonoBehaviour, IDamageable
 
     private List<ManualWeapon> _weapons = new(10);
 
+    // The manual weapons still attached to this ship (read-only).
+    public IReadOnlyList<ManualWeapon> Weapons => _weapons;
+
     public IShipCore Core => _gridData.Core;
 
     public IReadOnlyDictionary<Vector2Int, Tile> Cells => _gridData.Cells;
