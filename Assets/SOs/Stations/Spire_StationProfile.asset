@@ -16,9 +16,9 @@ MonoBehaviour:
   <StationColour>k__BackingField: {r: 0.57254905, g: 0.34509805, b: 0.8627451, a: 1}
   <MaxPressure>k__BackingField: 80
   <EnemyPrefabs>k__BackingField:
-  - {fileID: 4566746021836364575, guid: 8c274582b3d847f0aa28676bee7ba62a, type: 3}
-  - {fileID: 3902894654594291360, guid: dd0c52cd24254a1cb392a9337681186b, type: 3}
-  - {fileID: 6495536664547109594, guid: 3d3a496b635a679458fb2024c04faab0, type: 3}
-  - {fileID: 7125982590771319473, guid: a1647d54da1c4d1f81fe239464d01ade, type: 3}
-  - {fileID: 3138310300724572485, guid: 6a6a746bee8c4d40a9b8ecc68c33b98e, type: 3}
+  - {fileID: 7200000003, guid: 8c274582b3d847f0aa28676bee7ba62a, type: 3}
+  - {fileID: 4343326168183433646, guid: dd0c52cd24254a1cb392a9337681186b, type: 3}
+  - {fileID: 4031004962401357717, guid: 3d3a496b635a679458fb2024c04faab0, type: 3}
+  - {fileID: 650936910112136055, guid: a1647d54da1c4d1f81fe239464d01ade, type: 3}
+  - {fileID: 2934768064998431887, guid: 6a6a746bee8c4d40a9b8ecc68c33b98e, type: 3}
   <SecondsBetweenSpawns>k__BackingField: 1.5
