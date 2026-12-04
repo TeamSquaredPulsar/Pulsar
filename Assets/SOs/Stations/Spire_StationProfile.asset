@@ -25,3 +25,5 @@ MonoBehaviour:
   <MaxSameType>k__BackingField: 2
   <MaxFillers>k__BackingField: 2
   <SecondsBetweenSpawns>k__BackingField: 1.5
+  <EliteEnemy>k__BackingField: {fileID: 650936910112136055, guid: a1647d54da1c4d1f81fe239464d01ade, type: 3}
+  <EliteDelaySeconds>k__BackingField: 15

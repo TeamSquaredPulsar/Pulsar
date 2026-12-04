@@ -64,6 +64,10 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private ShipManager _ship;
     private bool _destroyed;
 
+    // The elite: when it may arrive, and whether it already has this wave.
+    private float _eliteArrivesAt;
+    private bool _eliteSent;
+
     public StationProfile Profile => profile;
 
     // How far the station's furthest tile reaches (measured when it starts defending).
@@ -152,6 +156,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
         spawnedEnemies.Clear();
         currentPressure = 0;
+        _eliteSent = false;
     }
 
     // Starts sending enemies, topping them up under MaxPressure.
@@ -169,6 +174,13 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
             return;
         }
 
+        if (profile.EliteEnemy && !HasElite)
+        {
+            Debug.LogWarning(
+                $"{name}'s Elite Enemy costs more than its Max Pressure, so it never comes.");
+        }
+
+        _eliteArrivesAt = Time.time + profile.EliteDelaySeconds;
         _spawnRoutine = StartCoroutine(SpawnLoop());
     }
 
@@ -198,7 +210,21 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private void TrySpawnEnemy()
     {
         RecalculatePressure();
-        int room = profile.MaxPressure - currentPressure;
+
+        // The elite comes once, when its delay is up, into the room held back
+        // for it. Until it's placed, nothing else spawns (one tick at most,
+        // unless its spot is blocked).
+        if (HasElite && !_eliteSent && Time.time >= _eliteArrivesAt)
+        {
+            if (SpawnEnemy(profile.EliteEnemy))
+            {
+                _eliteSent = true;
+            }
+
+            return;
+        }
+
+        int room = profile.MaxPressure - currentPressure - EliteReserve;
 
         List<EnemyController> fits = new();
         foreach (EnemyController prefab in profile.EnemyPrefabs)
@@ -223,6 +249,15 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
         SpawnEnemy(fits[Random.Range(0, fits.Count)]);
     }
+
+    // An elite that can ever fit under this station's MaxPressure.
+    private bool HasElite =>
+        profile.EliteEnemy && profile.EliteEnemy.Info &&
+        profile.EliteEnemy.Info.PressureScore <= profile.MaxPressure;
+
+    // Points kept free for an elite that hasn't arrived yet this wave.
+    private int EliteReserve =>
+        HasElite && !_eliteSent ? profile.EliteEnemy.Info.PressureScore : 0;
 
     // Puts one enemy on the spawn ring at a random angle, nose pointing out.
     // The spot has to be empty (two ships that appear inside each other get

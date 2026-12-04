@@ -72,5 +72,19 @@ public class StationProfile : ScriptableObject
     [field: Min(0.1f)]
     public float SecondsBetweenSpawns { get; private set; } = 1.5f;
 
+    [field: Header("Elite (arrives late)")]
+    [field: SerializeField]
+    [field: Tooltip(
+        "Optional hardest enemy, sent once per wave after Elite Delay. Its " +
+        "PressureScore is held back from the start, so there's always room " +
+        "for it. Don't also put it in Enemy Prefabs. Leave empty for no elite.")]
+    public EnemyController EliteEnemy { get; private set; }
+
+    [field: SerializeField]
+    [field: Tooltip(
+        "Seconds after the station starts spawning before the elite arrives. " +
+        "Keep it shorter than the wave's duration, or the elite never comes.")]
+    [field: Min(0f)]
+    public float EliteDelaySeconds { get; private set; } = 15f;
 }
 }
