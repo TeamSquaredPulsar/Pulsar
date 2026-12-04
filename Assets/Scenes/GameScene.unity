@@ -154,39 +154,42 @@ MonoBehaviour:
     durationSeconds: 30
     stations:
     - stationPrefab: {fileID: 5280263446531287106, guid: 54eba3e5bbbffe9be31b8f99389e15dd, type: 3}
-      spawnPoint: {fileID: 987175009}
+      spawnPoint: {fileID: 0}
   - waveName: Rose
     durationSeconds: 30
     stations:
     - stationPrefab: {fileID: 2234283998420155471, guid: 21080217f5321af35cf25b104fa110d0, type: 3}
-      spawnPoint: {fileID: 108000548}
+      spawnPoint: {fileID: 0}
   - waveName: Halo
     durationSeconds: 30
     stations:
     - stationPrefab: {fileID: 1637131209557786104, guid: a7a34aedb237b257ecbc50021c06766e, type: 3}
-      spawnPoint: {fileID: 1243231831}
+      spawnPoint: {fileID: 0}
   - waveName: Spindle
     durationSeconds: 30
     stations:
     - stationPrefab: {fileID: 5224588865006902225, guid: c399f3abd1da6c15d33f537c90fb6c0e, type: 3}
-      spawnPoint: {fileID: 433691376}
+      spawnPoint: {fileID: 0}
   - waveName: Spire
     durationSeconds: 30
     stations:
     - stationPrefab: {fileID: 3406055122540561342, guid: df018595a251c6ab4598edb2ab74271b, type: 3}
-      spawnPoint: {fileID: 1884242809}
+      spawnPoint: {fileID: 0}
   - waveName: Hive
     durationSeconds: 30
     stations:
     - stationPrefab: {fileID: 635805720050600182, guid: 5d3c1075e22eaa1236728310d24709ce, type: 3}
-      spawnPoint: {fileID: 1530313850}
+      spawnPoint: {fileID: 0}
   - waveName: Forge
     durationSeconds: 30
     stations:
     - stationPrefab: {fileID: 5216479988957926918, guid: bfddb262c900a1bb3ac007c48df2ad59, type: 3}
-      spawnPoint: {fileID: 489277230}
+      spawnPoint: {fileID: 0}
   startWithoutGameState: 0
   showWaveTimer: 1
+  minSpawnDistance: 45
+  maxSpawnDistance: 75
+  minGapBetweenStations: 40
 --- !u!4 &45507822
 Transform:
   m_ObjectHideFlags: 0

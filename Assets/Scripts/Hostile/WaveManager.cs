@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using NaughtyAttributes;
 using Pulsar.DataClasses;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace Pulsar.Hostile
 {
@@ -14,7 +15,8 @@ public class StationSpawn
     [Tooltip("A station prefab with a SpaceStation (anything that is an IWaveEnemySource).")]
     public GameObject stationPrefab;
 
-    [Tooltip("Where it appears. Place an empty object in the scene for each spot.")]
+    [Tooltip("Optional. Leave empty for a random spot near the player (see " +
+             "WaveManager's Random Station Positions). Set it to place the station here.")]
     public Transform spawnPoint;
 }
 
@@ -36,6 +38,8 @@ public class StationWave
 /// Runs the station waves. Each wave puts its stations in the world, switches
 /// them on for durationSeconds (or until every one of them is destroyed),
 /// then switches them off and waits until every enemy they sent is dead. After waveDelaySeconds the next wave starts.
+/// A station with no Spawn Point appears at a random spot around the player,
+/// clear of earlier stations (see Random Station Positions).
 /// Stations from earlier waves stay in the world but never send enemies
 /// again (dormant).
 /// WaveManager only talks to IWaveEnemySource, so it doesn't depend on the
@@ -60,6 +64,27 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     private bool showWaveTimer = true;
 
+    [Header("Random Station Positions")]
+    [Tooltip("A station without a Spawn Point appears at a random angle, at " +
+             "least this far from the player.")]
+    [Min(0f)]
+    [SerializeField]
+    private float minSpawnDistance = 45f;
+
+    [Tooltip("...and at most this far from the player.")]
+    [Min(0f)]
+    [SerializeField]
+    private float maxSpawnDistance = 75f;
+
+    [Tooltip("A random spot closer than this to an earlier station (centre to " +
+             "centre) is skipped, so stations don't land on each other.")]
+    [Min(0f)]
+    [SerializeField]
+    private float minGapBetweenStations = 40f;
+
+    // How many random spots a station tries before taking the roomiest one.
+    private const int k_MaxPlacementTries = 20;
+
     private int _currentWave;
 
     // What the wave timer overlay shows.
@@ -77,6 +102,9 @@ public class WaveManager : MonoBehaviour
     private readonly List<IWaveEnemySource> _activeSources = new();
 
     private bool _started;
+
+    // Every station placed this run (dormant ones too), so new ones keep their distance.
+    private readonly List<Transform> _placedStations = new();
 
     private void OnEnable()
     {
@@ -145,6 +173,7 @@ public class WaveManager : MonoBehaviour
         }
 
         _activeSources.Clear();
+        _placedStations.Clear();
         _currentWave = 0;
         _started = false;
         _phase = WavePhase.NotStarted;
@@ -186,15 +215,29 @@ public class WaveManager : MonoBehaviour
 
         foreach (StationSpawn spawn in wave.stations)
         {
-            if (!spawn.stationPrefab || !spawn.spawnPoint)
+            if (!spawn.stationPrefab)
             {
                 Debug.LogWarning(
-                    $"Wave {wave.waveName}: a station slot is missing its prefab or spawn point.");
+                    $"Wave {wave.waveName}: a station slot is missing its prefab.");
                 continue;
             }
 
-            GameObject station = Instantiate(spawn.stationPrefab,
-                spawn.spawnPoint.position, spawn.spawnPoint.rotation);
+            // A set Spawn Point places it there; an empty one picks a random spot.
+            Vector3 position;
+            Quaternion rotation;
+            if (spawn.spawnPoint)
+            {
+                position = spawn.spawnPoint.position;
+                rotation = spawn.spawnPoint.rotation;
+            }
+            else
+            {
+                position = PickRandomStationSpot();
+                rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+            }
+
+            GameObject station = Instantiate(spawn.stationPrefab, position, rotation);
+            _placedStations.Add(station.transform);
 
             if (station.TryGetComponent(out IWaveEnemySource source))
             {
@@ -240,6 +283,58 @@ public class WaveManager : MonoBehaviour
         _activeSources.Clear();
         _runningWave = null;
         HandleWaveComplete();
+    }
+
+    // A random spot minSpawnDistance to maxSpawnDistance from the player, at
+    // least minGapBetweenStations from every earlier station. If every try is
+    // too close to one, the roomiest try is used rather than skipping the station.
+    private Vector3 PickRandomStationSpot()
+    {
+        GameObject player = GameObject.FindWithTag("Player");
+        Vector2 centre = player
+            ? (Vector2)player.transform.position
+            : (Vector2)transform.position;
+
+        // Shot-down stations are gone, so their spot is free again.
+        _placedStations.RemoveAll(station => !station);
+
+        Vector2 best = centre;
+        float bestGap = -1f;
+        for (int attempt = 0; attempt < k_MaxPlacementTries; attempt++)
+        {
+            float angle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
+            float distance = Random.Range(minSpawnDistance,
+                Mathf.Max(minSpawnDistance, maxSpawnDistance));
+            Vector2 spot = centre +
+                           new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+
+            float gap = GapToNearestStation(spot);
+            if (gap >= minGapBetweenStations)
+            {
+                return spot;
+            }
+
+            if (gap > bestGap)
+            {
+                bestGap = gap;
+                best = spot;
+            }
+        }
+
+        return best;
+    }
+
+    // Distance from a spot to the nearest station already placed (very large if none).
+    private float GapToNearestStation(Vector2 spot)
+    {
+        float nearest = float.MaxValue;
+        foreach (Transform station in _placedStations)
+        {
+            nearest = Mathf.Min(nearest,
+                Vector2.Distance(spot, station.position));
+        }
+
+        return nearest;
     }
 
     private bool AllSourcesDestroyed()
