@@ -6023,6 +6023,70 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &2568811549528740439
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5309229274178621604}
+  - component: {fileID: 8743847479563932543}
+  m_Layer: 5
+  m_Name: Radar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5309229274178621604
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2568811549528740439}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.5, y: 1.5, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8449850385856058504}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 24, y: -10}
+  m_SizeDelta: {x: 270, y: 210}
+  m_Pivot: {x: 0, y: 1}
+--- !u!114 &8743847479563932543
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2568811549528740439}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51c3cd5b34eb495bb90268ef41cd47cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.UI::Pulsar.UI.RadarUI
+  frameSprite: {fileID: 21300000, guid: 64761124db934135bac1c1142fd93190, type: 3}
+  playerSprite: {fileID: 21300000, guid: ddfb0944715747e08b4acad6a01d9e8b, type: 3}
+  stationSprite: {fileID: 21300000, guid: cfe0f633e30a43a79b8d7df5994ac94b, type: 3}
+  enemySprite: {fileID: 0}
+  gridTile: {fileID: 0}
+  scanlineTile: {fileID: 21300000, guid: 8332abe414764456aa33a722471f755d, type: 3}
+  rulerTile: {fileID: 21300000, guid: 82e6119d54404431841961594c0a0057, type: 3}
+  bracketSprite: {fileID: 21300000, guid: 2ce4b3fed4b14a279b3305bd127bc985, type: 3}
+  northSprite: {fileID: 21300000, guid: 61a2c37998234581bf934a58a0f5e94a, type: 3}
+  crosshairSprite: {fileID: 21300000, guid: 87fe234151984fcb97aec3efe4171ae1, type: 3}
+  signalSprite: {fileID: 21300000, guid: 7c456af3d33d497ba3f9297c851f52ac, type: 3}
+  font: {fileID: 11400000, guid: 0fc4b9585add1c741bb656e049d36dd6, type: 2}
+  textColour: {r: 0.83, g: 0.79, b: 0.72, a: 1}
+  dimTextColour: {r: 0.41, g: 0.38, b: 0.33, a: 1}
+  playerColour: {r: 0.93, g: 0.9, b: 0.85, a: 1}
+  rippleColour: {r: 0.73, g: 0.68, b: 0.6, a: 0.55}
 --- !u!1 &3923920401359964688
 GameObject:
   m_ObjectHideFlags: 0
@@ -6052,6 +6116,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 5309229274178621604}
   - {fileID: 4013623930260606884}
   - {fileID: 1694705462566832719}
   m_Father: {fileID: 7544379148605787905}

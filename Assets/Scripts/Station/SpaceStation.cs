@@ -64,6 +64,9 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private ShipManager _ship;
     private bool _destroyed;
 
+    // Shows the station on the HUD radar (big and in its colour while it spawns).
+    private RadarBlip _blip;
+
     // The elite: when it may arrive, and whether it already has this wave.
     private float _eliteArrivesAt;
     private bool _eliteSent;
@@ -140,6 +143,13 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         Radius = CalculateRadius();
         // The station's own station tiles take its colour too.
         StationTintable.TintAll(gameObject, profile.StationColour);
+
+        if (!TryGetComponent(out _blip))
+        {
+            _blip = gameObject.AddComponent<RadarBlip>();
+        }
+
+        _blip.Setup(RadarBlipKind.Station, profile.StationColour);
     }
 
     // Removes this station's enemies and stops it (OnDisable, and before a restart).
@@ -182,11 +192,20 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
         _eliteArrivesAt = Time.time + profile.EliteDelaySeconds;
         _spawnRoutine = StartCoroutine(SpawnLoop());
+        if (_blip)
+        {
+            _blip.SetActive(true);
+        }
     }
 
     // Stops sending new enemies. The ones already out keep fighting.
     public void StopSpawning()
     {
+        if (_blip)
+        {
+            _blip.SetActive(false);
+        }
+
         if (_spawnRoutine == null)
         {
             return;
@@ -277,6 +296,9 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
         EnemyController enemy = Instantiate(chosen, position, facing);
         StationTintable.TintAll(enemy.gameObject, profile.StationColour);
+        enemy.gameObject.AddComponent<RadarBlip>().Setup(
+            chosen == profile.EliteEnemy ? RadarBlipKind.Elite : RadarBlipKind.Enemy,
+            Color.red);
 
         spawnedEnemies.Add(enemy);
         RecalculatePressure();

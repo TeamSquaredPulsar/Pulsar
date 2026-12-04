@@ -87,8 +87,8 @@ public class WaveManager : MonoBehaviour
 
     private int _currentWave;
 
-    // What the wave timer overlay shows.
-    private enum WavePhase { NotStarted, Waiting, Spawning, Clearing, AllCleared }
+    // What the waves are doing now (the timer overlay and the HUD radar show it).
+    public enum WavePhase { NotStarted, Waiting, Spawning, Clearing, AllCleared }
     private WavePhase _phase = WavePhase.NotStarted;
     private float _phaseEndsAt;
     private string _currentWaveName;
@@ -102,6 +102,20 @@ public class WaveManager : MonoBehaviour
     private readonly List<IWaveEnemySource> _activeSources = new();
 
     private bool _started;
+
+    // Read-only wave info for the HUD (the radar's readout).
+    public WavePhase Phase => _phase;
+
+    // 1 for the first wave.
+    public int WaveNumber => _currentWave + 1;
+
+    public string CurrentWaveName => _currentWaveName;
+
+    // Seconds until the current phase ends (the next wave, or spawning stopping).
+    public int SecondsLeft => Mathf.Max(0, Mathf.CeilToInt(_phaseEndsAt - Time.time));
+
+    // Enemies this wave's stations sent that are still alive.
+    public int EnemiesLeft => CountAliveEnemies();
 
     // Every station placed this run (dormant ones too), so new ones keep their distance.
     private readonly List<Transform> _placedStations = new();
