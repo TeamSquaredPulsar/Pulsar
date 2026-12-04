@@ -17,4 +17,7 @@ MonoBehaviour:
   <MaxPressure>k__BackingField: 19
   <EnemyPrefabs>k__BackingField:
   - {fileID: 7100000003, guid: 6107522afb8c499f90bf713e550ecb43, type: 3}
+  <FillerEnemy>k__BackingField: {fileID: 2408445827146903298, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
+  <MaxSameType>k__BackingField: 2
+  <MaxFillers>k__BackingField: 2
   <SecondsBetweenSpawns>k__BackingField: 3

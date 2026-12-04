@@ -203,10 +203,17 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         List<EnemyController> fits = new();
         foreach (EnemyController prefab in profile.EnemyPrefabs)
         {
-            if (prefab && prefab.Info && prefab.Info.PressureScore <= room)
+            if (Fits(prefab, room) && CountAlive(prefab) < profile.MaxSameType)
             {
                 fits.Add(prefab);
             }
+        }
+
+        // The filler only rounds off the leftover room, when no real enemy fits.
+        if (fits.Count == 0 && Fits(profile.FillerEnemy, room) &&
+            CountAlive(profile.FillerEnemy) < profile.MaxFillers)
+        {
+            fits.Add(profile.FillerEnemy);
         }
 
         if (fits.Count == 0)
@@ -214,14 +221,17 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
             return;
         }
 
-        EnemyController chosen = fits[Random.Range(0, fits.Count)];
+        SpawnEnemy(fits[Random.Range(0, fits.Count)]);
+    }
 
-        // Appears on the spawn ring at a random angle, nose pointing out. The
-        // spot has to be empty (two ships that appear inside each other get
-        // stuck); no empty spot = skip this tick, try next time.
+    // Puts one enemy on the spawn ring at a random angle, nose pointing out.
+    // The spot has to be empty (two ships that appear inside each other get
+    // stuck); no empty spot = false, try again next tick.
+    private bool SpawnEnemy(EnemyController chosen)
+    {
         if (!TryFindSpawnSpot(chosen, out Vector2 position, out float angle))
         {
-            return;
+            return false;
         }
 
         float radians = angle * Mathf.Deg2Rad;
@@ -235,6 +245,26 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
         spawnedEnemies.Add(enemy);
         RecalculatePressure();
+        return true;
+    }
+
+    private static bool Fits(EnemyController prefab, int room) =>
+        prefab && prefab.Info && prefab.Info.PressureScore <= room;
+
+    // How many of this enemy type the station has alive. Types are told apart by
+    // their stats file (EnemyInfo), so two prefabs sharing one count as one type.
+    private int CountAlive(EnemyController prefab)
+    {
+        int count = 0;
+        foreach (EnemyController enemy in spawnedEnemies)
+        {
+            if (enemy && enemy.Info == prefab.Info)
+            {
+                count++;
+            }
+        }
+
+        return count;
     }
 
     // A random spot on the spawn ring with nothing solid inside the new

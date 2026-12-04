@@ -19,4 +19,7 @@ MonoBehaviour:
   - {fileID: 7100000003, guid: 6107522afb8c499f90bf713e550ecb43, type: 3}
   - {fileID: 650936910112136055, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
   - {fileID: 7300000003, guid: 066a27f89cca417bbf862bb54ef7b612, type: 3}
+  <FillerEnemy>k__BackingField: {fileID: 2408445827146903298, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
+  <MaxSameType>k__BackingField: 2
+  <MaxFillers>k__BackingField: 2
   <SecondsBetweenSpawns>k__BackingField: 2.5

@@ -47,8 +47,30 @@ public class StationProfile : ScriptableObject
     public EnemyController[] EnemyPrefabs { get; private set; }
 
     [field: SerializeField]
+    [field: Tooltip(
+        "Optional cheap enemy that only fills the pressure left over when " +
+        "none of the Enemy Prefabs fit (e.g. BasicEnemy at 1). Don't also " +
+        "put it in Enemy Prefabs, or it gets picked like a normal enemy.")]
+    public EnemyController FillerEnemy { get; private set; }
+
+    [field: SerializeField]
+    [field: Tooltip(
+        "Most enemies of one type this station can have alive at once " +
+        "(the filler has its own limit below).")]
+    [field: Min(1)]
+    public int MaxSameType { get; private set; } = 2;
+
+    [field: SerializeField]
+    [field: Tooltip(
+        "Most fillers this station can have alive at once. When both limits " +
+        "are hit, the station stops a few points under Max Pressure.")]
+    [field: Min(0)]
+    public int MaxFillers { get; private set; } = 2;
+
+    [field: SerializeField]
     [field: Tooltip("Wait between two enemy spawns, in seconds.")]
     [field: Min(0.1f)]
     public float SecondsBetweenSpawns { get; private set; } = 1.5f;
+
 }
 }
