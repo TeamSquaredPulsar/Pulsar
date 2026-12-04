@@ -204,6 +204,7 @@ MonoBehaviour:
   compositeCollider: {fileID: -3360884406140512565}
   rb: {fileID: -8391108057835143527}
   thrusterManager: {fileID: 4588063157563539495}
+  impactEffectPrefab: {fileID: 6933643990070309434, guid: 7bed20b6b4651ae43bab60f1cb86135e, type: 3}
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
   collisionDmgMultiplier: 0.5
