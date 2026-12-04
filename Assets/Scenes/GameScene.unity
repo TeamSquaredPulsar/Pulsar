@@ -186,7 +186,6 @@ MonoBehaviour:
     - stationPrefab: {fileID: 5216479988957926918, guid: bfddb262c900a1bb3ac007c48df2ad59, type: 3}
       spawnPoint: {fileID: 0}
   startWithoutGameState: 0
-  showWaveTimer: 1
   minSpawnDistance: 45
   maxSpawnDistance: 75
   minGapBetweenStations: 40

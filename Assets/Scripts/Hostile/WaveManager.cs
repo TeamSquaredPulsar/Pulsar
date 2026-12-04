@@ -59,11 +59,6 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     private bool startWithoutGameState;
 
-    [Tooltip("Testing overlay: shows the wave phase and its countdown at the " +
-             "top of the Game view.")]
-    [SerializeField]
-    private bool showWaveTimer = true;
-
     [Header("Random Station Positions")]
     [Tooltip("A station without a Spawn Point appears at a random angle, at " +
              "least this far from the player.")]
@@ -87,13 +82,11 @@ public class WaveManager : MonoBehaviour
 
     private int _currentWave;
 
-    // What the waves are doing now (the timer overlay and the HUD radar show it).
+    // What the waves are doing now (the HUD radar's readout shows it).
     public enum WavePhase { NotStarted, Waiting, Spawning, Clearing, AllCleared }
     private WavePhase _phase = WavePhase.NotStarted;
     private float _phaseEndsAt;
     private string _currentWaveName;
-    private GUIStyle _timerStyle;
-    private const float k_TimerTop = 80f;
 
     private Coroutine _awaitingWave;
     private Coroutine _runningWave;
@@ -378,38 +371,6 @@ public class WaveManager : MonoBehaviour
         }
 
         return alive;
-    }
-
-    // Testing overlay: the wave phase and its countdown, top centre of the Game view,
-    // one line below GamePlayUI's score text so the two don't overlap.
-    private void OnGUI()
-    {
-        if (!showWaveTimer || _phase == WavePhase.NotStarted)
-        {
-            return;
-        }
-
-        int secondsLeft = Mathf.Max(0, Mathf.CeilToInt(_phaseEndsAt - Time.time));
-        int waveNumber = _currentWave + 1;
-
-        string text = _phase switch
-        {
-            WavePhase.Waiting => $"Next wave in {secondsLeft}s",
-            WavePhase.Spawning => $"Wave {waveNumber} ({_currentWaveName}): {secondsLeft}s left",
-            WavePhase.Clearing => $"Wave {waveNumber}: kill the rest ({CountAliveEnemies()} enemies left)",
-            WavePhase.AllCleared => "All waves cleared",
-            _ => string.Empty
-        };
-
-        _timerStyle ??= new GUIStyle(GUI.skin.label)
-        {
-            fontSize = 28,
-            fontStyle = FontStyle.Bold,
-            alignment = TextAnchor.UpperCenter,
-            normal = { textColor = Color.white }
-        };
-
-        GUI.Label(new Rect(0, k_TimerTop, Screen.width, 50), text, _timerStyle);
     }
 }
 }
