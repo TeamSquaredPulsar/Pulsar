@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5a852ae17cec582065266327057f48d, type: 3}
   m_Name: Spire_StationProfile
   m_EditorClassIdentifier: Assembly-CSharp::Pulsar.Stations.StationProfile
-  <StationTier>k__BackingField: 5
+  <StationTier>k__BackingField: 4
   <StationColour>k__BackingField: {r: 0.57254905, g: 0.34509805, b: 0.8627451, a: 1}
   <MaxPressure>k__BackingField: 115
   <EnemyPrefabs>k__BackingField:
