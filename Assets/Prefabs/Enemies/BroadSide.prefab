@@ -54,7 +54,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5ba67c83c42d025438ce9548f5b4effb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
-  enemyInfo: {fileID: 11400000, guid: 6ae6f0f976344938a83043949882cc1c, type: 2}
+  enemyInfo: {fileID: 11400000, guid: 0c3f21d2b80e4a2a82f925e4dc614ca4, type: 2}
   shipManager: {fileID: 500316016107051698}
   rb: {fileID: 2633532515144847099}
   movePID:

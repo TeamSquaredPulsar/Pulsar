@@ -12,17 +12,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8b96f386928408dbc8934c43a670864, type: 3}
   m_Name: Enemy3
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInfoSO
-  speed: 0.9
-  acceleration: 7
   stoppingDistance: 3
   retreatDistance: 1
-  turnSpeed: 40
   driftAmount: 0.4
   weaveFrequency: 2
   holdDrift: 0.5
-  startTimeBtwShots: 1.2
+  turnEfficiency: 0.5
   shootingRange: 5
+  rangeVariance: 3
   aimTolerance: 18
+  maxAimTrackSpeed: 110
   separationPadding: 1
   separationStrength: 6
-  PressureScore: 10
+  PressureScore: 12

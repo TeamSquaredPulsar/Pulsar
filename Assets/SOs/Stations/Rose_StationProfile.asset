@@ -14,11 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Pulsar.Stations.StationProfile
   <StationTier>k__BackingField: 1
   <StationColour>k__BackingField: {r: 0.8392157, g: 0.28235295, b: 0.5019608, a: 1}
-  <MaxPressure>k__BackingField: 40
+  <MaxPressure>k__BackingField: 38
   <EnemyPrefabs>k__BackingField:
-  - {fileID: 7300000003, guid: 066a27f89cca417bbf862bb54ef7b612, type: 3}
-  - {fileID: 2934768064998431887, guid: 6a6a746bee8c4d40a9b8ecc68c33b98e, type: 3}
-  - {fileID: 1256273470758063043, guid: 6399b865050a4e85b46b5fdb75bf1474, type: 3}
-  - {fileID: 650936910112136055, guid: a1647d54da1c4d1f81fe239464d01ade, type: 3}
+  - {fileID: 7100000003, guid: 6107522afb8c499f90bf713e550ecb43, type: 3}
   - {fileID: 650936910112136055, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
-  <SecondsBetweenSpawns>k__BackingField: 1.5
+  - {fileID: 7300000003, guid: 066a27f89cca417bbf862bb54ef7b612, type: 3}
+  <SecondsBetweenSpawns>k__BackingField: 2.5
