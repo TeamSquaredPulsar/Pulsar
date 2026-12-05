@@ -31,7 +31,7 @@ public class ShipManager : MonoBehaviour, IDamageable
 
     [Header("Detach Explosion")]
     [SerializeField]
-    private Vector2 detachRadiateLinearVelocity = new(2f, 5f);
+    private Vector2 detachRadiateLinearVelocity = new(.5f, 2f);
 
     [SerializeField]
     private Vector2 detachRadiateAngularVelocity = new(-180f, 180f);
