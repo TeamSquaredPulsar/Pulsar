@@ -1,6 +1,7 @@
 ﻿using System.Text;
 using Pulsar.DataClasses;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace Pulsar.UI
@@ -55,7 +56,19 @@ public class TileStatsPanel : MonoBehaviour
         }
     }
 
-    private void LateUpdate()
+    private void OnEnable()
+    {
+        PlayerCursor.LooseTileHoverChanged += OnLooseTileHoverChanged;
+        CinemachineCore.CameraUpdatedEvent.AddListener(OnCameraUpdated);
+    }
+
+    private void OnDisable()
+    {
+        PlayerCursor.LooseTileHoverChanged -= OnLooseTileHoverChanged;
+        CinemachineCore.CameraUpdatedEvent.AddListener(OnCameraUpdated);
+    }
+
+    private void FollowCursor()
     {
         if (_canvasGroup.alpha <= k_HiddenAlpha || !CameraData.MainCamera)
         {
@@ -73,15 +86,7 @@ public class TileStatsPanel : MonoBehaviour
         _panelRect.localPosition = localPoint + cursorOffset;
     }
 
-    private void OnEnable()
-    {
-        PlayerCursor.LooseTileHoverChanged += OnLooseTileHoverChanged;
-    }
-
-    private void OnDisable()
-    {
-        PlayerCursor.LooseTileHoverChanged -= OnLooseTileHoverChanged;
-    }
+    private void OnCameraUpdated(CinemachineBrain brain) => FollowCursor();
 
     private void Show(Tile tile)
     {
