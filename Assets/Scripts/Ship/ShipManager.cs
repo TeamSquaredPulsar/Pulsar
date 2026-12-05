@@ -40,7 +40,7 @@ public class ShipManager : MonoBehaviour, IDamageable
     private float collisionDmgMultiplier = 0.5f;
 
     [SerializeField]
-    private float damageScalar = 1f;
+    private float damageScalar = 1.2f;
 
     private ShipGridData _gridData = new();
     private List<IThrustable> _thrusters = new(10);

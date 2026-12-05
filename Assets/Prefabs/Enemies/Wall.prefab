@@ -173,6 +173,12 @@ MonoBehaviour:
     kD: 0.04
     kI: 0.001
     IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &7685246969359155131
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -192,6 +198,7 @@ MonoBehaviour:
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
   collisionDmgMultiplier: 0.5
+  damageScalar: 1.2
 --- !u!114 &5049208848411500013
 MonoBehaviour:
   m_ObjectHideFlags: 0
