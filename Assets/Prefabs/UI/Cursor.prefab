@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6064817238890626451}
   - component: {fileID: 1831245160530118686}
   - component: {fileID: 7754232205911539395}
+  - component: {fileID: -9172790870715231339}
   m_Layer: 0
   m_Name: Cursor
   m_TagString: Untagged
@@ -81,7 +82,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 638896329
-  m_SortingLayer: 6
+  m_SortingLayer: 7
   m_SortingOrder: 10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: e1971f0ea03877b4da93f936927bf644, type: 3}
@@ -124,7 +125,6 @@ MonoBehaviour:
   input: {fileID: 11400000, guid: c5eb4fca90495374ca60a24df65307ec, type: 2}
   visual: {fileID: 1642738855117670638}
   circleCollider: {fileID: 7754232205911539395}
-  cameraData: {fileID: 11400000, guid: 3422a4889e5877b4fafae9f0099db266, type: 2}
 --- !u!58 &7754232205911539395
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -161,3 +161,18 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 0.5
+--- !u!114 &-9172790870715231339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3301472946247098421}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7bb2d34a26422696fbd56354089802, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.UI::Pulsar.UI.ShipTileHoverHighlight
+  outlineMaterial: {fileID: 2100000, guid: a605218083d349848a1cea2dc0798fd0, type: 2}
+  popScale: 1.08
+  popSpeed: 20

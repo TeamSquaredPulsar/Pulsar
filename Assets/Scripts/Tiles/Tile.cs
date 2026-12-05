@@ -67,6 +67,7 @@ public abstract class Tile : MonoBehaviour
         spritesOverride ? spritesOverride : TileInfo.sprites;
 
     public Sprite Sprite => spriteRenderer.sprite;
+    public int SortingOrder => spriteRenderer.sortingOrder;
 
     public float Mass => _rbInfo.Mass;
 
@@ -227,5 +228,13 @@ public abstract class Tile : MonoBehaviour
     {
         yield return ("Health", $"{CurrentHp:0} / {MaxHp:0}");
         yield return ("Mass", $"{Mass:0.##}");
+    }
+
+    public void CopyRenderStateTo(SpriteRenderer target)
+    {
+        target.sprite = spriteRenderer.sprite;
+        target.sharedMaterial = spriteRenderer.sharedMaterial;
+        target.color = spriteRenderer.color;
+        target.sortingLayerID = spriteRenderer.sortingLayerID;
     }
 }
