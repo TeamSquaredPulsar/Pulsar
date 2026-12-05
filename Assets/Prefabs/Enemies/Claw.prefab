@@ -87,6 +87,8 @@ GameObject:
   - component: {fileID: 1174591697740629797}
   - component: {fileID: 4877827269848935210}
   - component: {fileID: 6943960668161204181}
+  - component: {fileID: 1106721669844432559}
+  - component: {fileID: 8118283498680134452}
   m_Layer: 0
   m_Name: Claw
   m_TagString: Enemy
@@ -138,6 +140,12 @@ MonoBehaviour:
     kD: 0.04
     kI: 0.001
     IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &8930897145564071838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -244,6 +252,40 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 7091166893725290549}
+--- !u!114 &1106721669844432559
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7091166893725290549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 363977278bbe0ec1be668bdb7e06063f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.OrbitBehavior
+  repositionDegrees: 60
+  arriveDistance: 1.5
+  maxRepositionSeconds: 3
+  leaveRangeFactor: 1.25
+--- !u!114 &8118283498680134452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7091166893725290549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4152288af1fb746f16fbcaea0524774e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.FighterBehavior
+  passDistance: 2.5
+  breakAwayFactor: 1.25
+  loopDegreesPerSecond: 90
+  lineUpDegrees: 15
+  maxLoopSeconds: 6
+  loopThrottle: 0.65
 --- !u!1 &8713097994075945474
 GameObject:
   m_ObjectHideFlags: 0

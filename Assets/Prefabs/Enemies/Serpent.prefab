@@ -119,6 +119,8 @@ GameObject:
   - component: {fileID: 1543143581773070933}
   - component: {fileID: 2304118211034788684}
   - component: {fileID: 2845305374678403544}
+  - component: {fileID: 6382852288917634289}
+  - component: {fileID: 3604360004592322109}
   m_Layer: 0
   m_Name: Serpent
   m_TagString: Enemy
@@ -170,6 +172,12 @@ MonoBehaviour:
     kD: 0.04
     kI: 0.001
     IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &7171499904339017107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,6 +284,35 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 8501487934028206752}
+--- !u!114 &6382852288917634289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8501487934028206752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 363977278bbe0ec1be668bdb7e06063f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.OrbitBehavior
+  repositionDegrees: 60
+  arriveDistance: 1.5
+  maxRepositionSeconds: 3
+  leaveRangeFactor: 1.25
+--- !u!114 &3604360004592322109
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8501487934028206752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37b20f7aaa1cd95a9d0dbfb49b6e72e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.BombardBehavior
+  leaveRangeFactor: 1.15
 --- !u!1001 &1095098131506551038
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 8617872407729157336}
   - component: {fileID: 2776980645195997529}
   - component: {fileID: 2214052083980208980}
+  - component: {fileID: 1608647584258016865}
   m_Layer: 0
   m_Name: BasicEnemy
   m_TagString: Enemy
@@ -96,6 +97,12 @@ MonoBehaviour:
     kD: 0.04
     kI: 0.001
     IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &8839766604302627257
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -216,6 +223,24 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 8188435154698411991}
+--- !u!114 &1608647584258016865
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8188435154698411991}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4152288af1fb746f16fbcaea0524774e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.FighterBehavior
+  passDistance: 2.5
+  breakAwayFactor: 1.25
+  loopDegreesPerSecond: 90
+  lineUpDegrees: 15
+  maxLoopSeconds: 6
+  loopThrottle: 0.65
 --- !u!1 &8853298268631309733
 GameObject:
   m_ObjectHideFlags: 0

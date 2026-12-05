@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 7200000005}
   - component: {fileID: 7200000006}
   - component: {fileID: 7200000007}
+  - component: {fileID: 8666890823167182963}
   m_Layer: 0
   m_Name: Enemy2
   m_TagString: Enemy
@@ -65,6 +66,12 @@ MonoBehaviour:
     kD: 0.04
     kI: 0.001
     IntegralWindup: 1
+  lookAheadSeconds: 1
+  minLookAhead: 3
+  personalSpace: 1.5
+  swerveStrength: 1
+  personalSpacePush: 1
+  currentBehavior: 
 --- !u!114 &7200000004
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,6 +178,22 @@ CompositeCollider2D:
   m_OffsetDistance: 0.00005
   m_UseDelaunayMesh: 0
   m_CompositeGameObject: {fileID: 7200000001}
+--- !u!114 &8666890823167182963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7200000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 363977278bbe0ec1be668bdb7e06063f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.Behaviors.OrbitBehavior
+  repositionDegrees: 60
+  arriveDistance: 1.5
+  maxRepositionSeconds: 3
+  leaveRangeFactor: 1.25
 --- !u!1 &7200000008
 GameObject:
   m_ObjectHideFlags: 0

@@ -65,7 +65,7 @@ public class TileStatsPanel : MonoBehaviour
     private void OnDisable()
     {
         PlayerCursor.LooseTileHoverChanged -= OnLooseTileHoverChanged;
-        CinemachineCore.CameraUpdatedEvent.AddListener(OnCameraUpdated);
+        CinemachineCore.CameraUpdatedEvent.RemoveListener(OnCameraUpdated);
     }
 
     private void FollowCursor()
