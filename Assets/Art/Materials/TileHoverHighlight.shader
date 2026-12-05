@@ -1,14 +1,15 @@
-// Solid outline around the hovered player ship tile.
-// Used by ShipTileHoverHighlight.cs, which sets _HalfSize from the sprite's bounds.
+// Outlines the hovered player ship tile along its real shape.
+// A pixel is outline if it is solid and one of its 4 neighbours is see-through,
+// so triangles and other non-square tiles get an outline on their actual edges.
 Shader "Pulsar/TileHoverOutline"
 {
     Properties
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _OutlineColor ("Outline Color", Color) = (1, 1, 1, 1)
-        _OutlineWidth ("Outline Width", Range(0.01, 0.5)) = 0.08
-        // Set per renderer from C# (sprite.bounds.extents)
-        [HideInInspector] _HalfSize ("Half Size", Vector) = (0.5, 0.5, 0, 0)
+        _OutlineThickness ("Outline Thickness (pixels)", Range(0.5, 4)) = 1
+        // Set from C#: this sprite's area in the texture (min xy, max zw)
+        [HideInInspector] _UVRect ("UV Rect", Vector) = (0, 0, 1, 1)
     }
 
     SubShader
@@ -18,10 +19,8 @@ Shader "Pulsar/TileHoverOutline"
             "Queue" = "Transparent"
             "RenderType" = "Transparent"
             "RenderPipeline" = "UniversalPipeline"
-            "CanUseSpriteAtlas" = "True"
         }
 
-        // Normal transparency: solid outline, see-through middle
         Blend SrcAlpha OneMinusSrcAlpha
         Cull Off
         ZWrite Off
@@ -34,56 +33,59 @@ Shader "Pulsar/TileHoverOutline"
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-            #define HALF_SIZE_EPSILON 1e-4
+            #define ALPHA_THRESHOLD 0.1
 
             struct Attributes
             {
                 float4 positionOS : POSITION;
-                float4 color : COLOR;
                 float2 uv : TEXCOORD0;
             };
 
             struct Varyings
             {
                 float4 positionCS : SV_POSITION;
-                half4 color : COLOR;
                 float2 uv : TEXCOORD0;
-                float2 localPos : TEXCOORD1;
             };
 
             TEXTURE2D(_MainTex);
             SAMPLER(sampler_MainTex);
 
             CBUFFER_START(UnityPerMaterial)
-                float4 _MainTex_ST;
+                float4 _MainTex_TexelSize; // size of one pixel, filled in by Unity
                 half4 _OutlineColor;
-                half _OutlineWidth;
-                float4 _HalfSize;
+                half _OutlineThickness;
+                float4 _UVRect;
             CBUFFER_END
 
             Varyings vert(Attributes input)
             {
                 Varyings o;
                 o.positionCS = TransformObjectToHClip(input.positionOS.xyz);
-                o.uv = TRANSFORM_TEX(input.uv, _MainTex);
-                o.color = input.color;
-                o.localPos = input.positionOS.xy;
+                o.uv = input.uv;
                 return o;
+            }
+
+            // Alpha at uv. Anything outside this sprite counts as see-through.
+            half Alpha(float2 uv)
+            {
+                bool inside = all(uv >= _UVRect.xy) && all(uv <= _UVRect.zw);
+                return inside ? SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, uv).a : 0;
             }
 
             half4 frag(Varyings i) : SV_Target
             {
-                half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, i.uv);
+                float2 o = _MainTex_TexelSize.xy * _OutlineThickness;
 
-                // 0 at the tile centre, 1 at its edge
-                float2 n = abs(i.localPos / max(_HalfSize.xy, HALF_SIZE_EPSILON));
-                float distToEdge = 1.0 - max(n.x, n.y);
+                // Most see-through of the 4 neighbours (right, left, up, down)
+                half neighbour = min(
+                    min(Alpha(i.uv + float2(o.x, 0)), Alpha(i.uv - float2(o.x, 0))),
+                    min(Alpha(i.uv + float2(0, o.y)), Alpha(i.uv - float2(0, o.y))));
 
-                // 1 inside the outline band, 0 everywhere else
-                half isOutline = step(distToEdge, _OutlineWidth);
+                // Outline = solid pixel next to a see-through one
+                half isOutline = step(ALPHA_THRESHOLD, Alpha(i.uv))
+                                 * step(neighbour, ALPHA_THRESHOLD);
 
-                half alpha = isOutline * tex.a * i.color.a * _OutlineColor.a;
-                return half4(_OutlineColor.rgb, alpha);
+                return half4(_OutlineColor.rgb, _OutlineColor.a * isOutline);
             }
             ENDHLSL
         }

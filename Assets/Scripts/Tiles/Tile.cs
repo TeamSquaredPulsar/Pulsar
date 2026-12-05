@@ -68,6 +68,7 @@ public abstract class Tile : MonoBehaviour
 
     public Sprite Sprite => spriteRenderer.sprite;
     public int SortingOrder => spriteRenderer.sortingOrder;
+    public SpriteRenderer MainRenderer => spriteRenderer;
 
     public float Mass => _rbInfo.Mass;
 
