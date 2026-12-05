@@ -6,20 +6,9 @@ namespace Pulsar.UI
     public class Spawner : MonoBehaviour
     {
         [SerializeField]
-        private List<GameObject> spawnableList = new List<GameObject>();
+        public List<GameObject> spawnableList = new List<GameObject>();
 
-        [SerializeField]
-        private Transform cursor;
-
-        private void Start()
-        {
-            if (!cursor)
-            {
-                cursor = GameObject.Find("Cursor").transform;
-            }
-        }
-
-        public virtual void SpawnObject(GameObject obj)
+        private void SpawnObject(GameObject obj)
         {
             if (!obj)
             {
@@ -36,15 +25,10 @@ namespace Pulsar.UI
             }
         }
 
-        public virtual void SpawnObject(GameObject obj, Vector2 position)
+        public void SpawnObject(GameObject obj, Vector2 position)
         {
             obj.transform.position = position;
             SpawnObject(obj);
-        }
-
-        public void SpawnObjectAtCursor(GameObject obj, Vector2 position)
-        {
-            SpawnObject(obj, cursor.position);
         }
     }
 }
