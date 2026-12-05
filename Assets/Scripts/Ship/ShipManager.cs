@@ -39,6 +39,9 @@ public class ShipManager : MonoBehaviour, IDamageable
     [SerializeField]
     private float collisionDmgMultiplier = 0.5f;
 
+    [SerializeField]
+    private float damageScalar = 1f;
+
     private ShipGridData _gridData = new();
     private List<IThrustable> _thrusters = new(10);
 
@@ -98,7 +101,7 @@ public class ShipManager : MonoBehaviour, IDamageable
     {
         if (_gridData.TryGetClosestTile(point, out Tile tile))
         {
-            tile.TakeDamage(damage);
+            tile.TakeDamage(damage * damageScalar);
         }
     }
 
