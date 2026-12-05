@@ -106,6 +106,7 @@ public abstract class Tile : MonoBehaviour
     }
 
     public event Action<Tile> DestroyEvent;
+    public static event Action<Tile, HealthState> AnyHealthStateChanged;
 
     private void OnDead(Health _)
     {
@@ -117,6 +118,7 @@ public abstract class Tile : MonoBehaviour
     {
         PlayHealthStateAudio();
         RefreshSprite();
+        AnyHealthStateChanged?.Invoke(this, state);
     }
 
     /// <summary>
