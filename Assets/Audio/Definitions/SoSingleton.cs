@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 namespace Pulsar.Audio
@@ -6,30 +5,19 @@ namespace Pulsar.Audio
 public abstract class SoSingleton<T> : ScriptableObject
     where T : ScriptableObject
 {
-    public static T Instance { get; private set; }
+    private static T _instance;
 
-    protected virtual void Awake()
+    public static T Instance
     {
-        if (Instance != null && Instance != this)
+        get
         {
-            throw new InvalidOperationException(
-                $"Can't have more than 1 {nameof(T)}");
+            if (_instance == null)
+            {
+                _instance = Resources.Load<T>($"Audio/{typeof(T).Name}");
+            }
+
+            return _instance;
         }
-
-        Instance = this as T;
-    }
-
-    protected virtual void OnEnable()
-    {
-        if (Instance == null)
-        {
-            Instance = this as T;
-        }
-    }
-
-    protected virtual  void OnDisable()
-    {
-        Instance = null;
     }
 }
 }

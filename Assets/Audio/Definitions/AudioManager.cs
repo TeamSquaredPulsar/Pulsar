@@ -19,17 +19,17 @@ public class AudioManager : SoSingleton<AudioManager>
     private List<StudioEventEmitter> _eventEmitters
         = new();
 
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-        _eventInstances.Clear();
-        _eventEmitters.Clear();
-    }
+    // protected override void OnEnable()
+    // {
+    //     base.OnEnable();
+    //     _eventInstances.Clear();
+    //     _eventEmitters.Clear();
+    // }
 
-    protected override void OnDisable()
+    protected void OnDisable()
     {
         CleanUp();
-        base.OnDisable();
+        // base.OnDisable();
     }
 
     public void PlayOneShot(EventReference sound, Vector3 worldPos)

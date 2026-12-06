@@ -2,7 +2,6 @@ using System;
 using System.Threading.Tasks;
 using Audune.Utils.Dictionary;
 using NaughtyAttributes;
-using Pulsar.Audio;
 using Pulsar.DataClasses;
 using Pulsar.Player;
 using Pulsar.UI;
@@ -25,14 +24,6 @@ public class GameManager : Singleton<GameManager>
     [SerializableDictionaryOptions(keyHeader = "State",
             valueHeader = "Scene")]
     private SerializableDictionary<GameState, SceneReference> scenes = new();
-
-    [BoxGroup("Audio")]
-    [SerializeField]
-    private AudioManager audioManager;
-
-    [BoxGroup("Audio")]
-    [SerializeField]
-    private FmodEvents audioEvents;
 
     private int _score;
 
