@@ -38,13 +38,16 @@ public class ShipManager : MonoBehaviour, IDamageable
 
     [Header("Detach Explosion")]
     [SerializeField]
-    private Vector2 detachRadiateLinearVelocity = new(2f, 5f);
+    private Vector2 detachRadiateLinearVelocity = new(.5f, 2f);
 
     [SerializeField]
     private Vector2 detachRadiateAngularVelocity = new(-180f, 180f);
 
     [SerializeField]
     private float collisionDmgMultiplier = 0.5f;
+
+    [SerializeField]
+    private float damageScalar = 1.2f;
 
     private ShipGridData _gridData = new();
     private List<IThrustable> _thrusters = new(10);
@@ -114,7 +117,7 @@ public class ShipManager : MonoBehaviour, IDamageable
     {
         if (_gridData.TryGetClosestTile(point, out Tile tile))
         {
-            tile.TakeDamage(damage);
+            tile.TakeDamage(damage * damageScalar);
         }
     }
 
