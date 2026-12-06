@@ -29,6 +29,13 @@ public class ShipManager : MonoBehaviour, IDamageable
     [SerializeField]
     private ParticleSystem impactEffectPrefab;
 
+    [SerializeField]
+    private ParticleSystem heavyImpactEffectPrefab;
+
+    [SerializeField]
+    [Min(0f)]
+    private float heavyCrashSpeed = 4f;
+
     [Header("Detach Explosion")]
     [SerializeField]
     private Vector2 detachRadiateLinearVelocity = new(2f, 5f);
@@ -84,6 +91,12 @@ public class ShipManager : MonoBehaviour, IDamageable
             ContactPoint2D contact = other.GetContact(contactPointIndex);
             Instantiate(impactEffectPrefab, contact.point,
                 Quaternion.identity, transform);
+            if (heavyImpactEffectPrefab && relativeVelocity >= heavyCrashSpeed
+                && GetInstanceID() < ship.GetInstanceID())
+            {
+                Instantiate(heavyImpactEffectPrefab, contact.point,
+                    Quaternion.identity);
+            }
         }
         else if (other.gameObject.TryGetComponent(
                      out ExplosiveProjectile explosiveProjectile))

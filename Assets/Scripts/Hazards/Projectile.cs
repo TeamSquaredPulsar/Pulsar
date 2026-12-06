@@ -59,17 +59,19 @@ public class Projectile : MonoBehaviour
         if (hitEffectPrefab != null)
         {
             ContactPoint2D contact = collision.GetContact(0);
-            // Point the effect's cone along the surface normal (back toward the
-            // shooter), so sparks and chips bounce off the hull.
-            Quaternion facing
-                = Quaternion.LookRotation(contact.normal, Vector3.forward);
-            Instantiate(hitEffectPrefab, contact.point, facing);
+            Instantiate(hitEffectPrefab, contact.point,
+                GetHitEffectRotation(contact));
         }
 
         PlayAudioEffect();
 
         Destroy(gameObject);
     }
+
+    // Created this so that I could change the rotation of hit effects in children
+    // since it was hardcoded before and messed with the rotation of different effects
+    protected virtual Quaternion GetHitEffectRotation(ContactPoint2D contact) =>
+        Quaternion.LookRotation(contact.normal, Vector3.forward);
 
     protected virtual void PlayAudioEffect()
     {

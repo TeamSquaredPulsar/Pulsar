@@ -22,6 +22,8 @@ public class PlayerCursor : MonoBehaviour
     private Collider2D circleCollider;
 
     private Tile _hoveredLooseTile;
+    private Tile _hoveredShipTile;
+    private bool _isOverPlayerShip;
 
     private PlayerController _player;
     private Tile _selectedTile;
@@ -49,6 +51,10 @@ public class PlayerCursor : MonoBehaviour
     private void Update()
     {
         CursorPosition = transform.position;
+        if (_isOverPlayerShip)
+        {
+            UpdateHoveredShipTile();
+        }
     }
 
     private void OnDestroy()
@@ -64,6 +70,13 @@ public class PlayerCursor : MonoBehaviour
         {
             SetHoveredLooseTile(tile);
         }
+        // is player there, is collider have rb, is rb on player ship
+        else if (_player && other.attachedRigidbody
+                         && other.attachedRigidbody.gameObject ==
+                         _player.gameObject)
+        {
+            _isOverPlayerShip = true;
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -76,6 +89,7 @@ public class PlayerCursor : MonoBehaviour
 
     public static event Action<Result<Tile>> PlayerSelectTile;
     public static event Action<Tile> LooseTileHoverChanged;
+    public static event Action<Tile> PlayerShipTileHoverChanged;
 
     private void OnTileSelect(bool isSelecting)
     {
@@ -146,6 +160,30 @@ public class PlayerCursor : MonoBehaviour
         worldPos.z = 0f;
 
         transform.position = worldPos;
+    }
+
+    private void UpdateHoveredShipTile()
+    {
+        Tile hovered = null;
+
+        if (_player && !_selectedTile)
+        {
+            Vector3 local
+                = _player.transform.InverseTransformPoint(transform.position);
+            Vector2Int cell = ShipUtilities.LocalToGrid(local).ToVector2Int();
+            if (_player.TryGetTile(cell, out Tile tile) && tile)
+            {
+                hovered = tile;
+            }
+        }
+
+        if (hovered == _hoveredShipTile)
+        {
+            return;
+        }
+
+        _hoveredShipTile = hovered;
+        PlayerShipTileHoverChanged?.Invoke(hovered);
     }
 }
 }

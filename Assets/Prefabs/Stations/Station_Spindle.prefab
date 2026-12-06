@@ -213,6 +213,8 @@ MonoBehaviour:
   rb: {fileID: -8980745728069677341}
   thrusterManager: {fileID: 7332842179985907335}
   impactEffectPrefab: {fileID: 6933643990070309434, guid: 7bed20b6b4651ae43bab60f1cb86135e, type: 3}
+  heavyImpactEffectPrefab: {fileID: 500054833493118373, guid: 0c4f9feec11aa7e448cd010fa0f35417, type: 3}
+  heavyCrashSpeed: 4
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
   collisionDmgMultiplier: 0.5

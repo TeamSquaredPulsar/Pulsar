@@ -1,5 +1,7 @@
 ﻿using System.Text;
+using Pulsar.DataClasses;
 using TMPro;
+using Unity.Cinemachine;
 using UnityEngine;
 
 namespace Pulsar.UI
@@ -19,14 +21,23 @@ public class TileStatsPanel : MonoBehaviour
     private TMP_Text _statsText;
 
     [SerializeField]
+    private Vector2 cursorOffset = new(24f, -24f);
+
+    [SerializeField]
     [Range(0f, 1f)]
     private float visibleAlpha = 0.85f;
 
     private readonly StringBuilder _builder = new();
+    private Canvas _canvas;
+    private RectTransform _panelRect;
+    private RectTransform _parentRect;
     private Tile _shownTile;
 
     private void Awake()
     {
+        _panelRect = (RectTransform)transform;
+        _parentRect = (RectTransform)transform.parent;
+        _canvas = GetComponentInParent<Canvas>();
         _canvasGroup.interactable = false;
         _canvasGroup.blocksRaycasts = false;
         Hide();
@@ -48,12 +59,34 @@ public class TileStatsPanel : MonoBehaviour
     private void OnEnable()
     {
         PlayerCursor.LooseTileHoverChanged += OnLooseTileHoverChanged;
+        CinemachineCore.CameraUpdatedEvent.AddListener(OnCameraUpdated);
     }
 
     private void OnDisable()
     {
         PlayerCursor.LooseTileHoverChanged -= OnLooseTileHoverChanged;
+        CinemachineCore.CameraUpdatedEvent.RemoveListener(OnCameraUpdated);
     }
+
+    private void FollowCursor()
+    {
+        if (_canvasGroup.alpha <= k_HiddenAlpha || !CameraData.MainCamera)
+        {
+            return;
+        }
+
+        Vector2 screenPoint
+            = CameraData.MainCamera.WorldToScreenPoint(PlayerCursor
+                .CursorPosition);
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(
+            _parentRect, screenPoint, _canvas.worldCamera,
+            out Vector2 localPoint);
+
+        _panelRect.localPosition = localPoint + cursorOffset;
+    }
+
+    private void OnCameraUpdated(CinemachineBrain brain) => FollowCursor();
 
     private void Show(Tile tile)
     {
