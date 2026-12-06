@@ -26,20 +26,13 @@ public class GameManager : Singleton<GameManager>
             valueHeader = "Scene")]
     private SerializableDictionary<GameState, SceneReference> scenes = new();
 
-    [BoxGroup("Audio")]
-    [SerializeField]
-    private AudioManager audioManager;
-
-    [BoxGroup("Audio")]
-    [SerializeField]
-    private FmodEvents audioEvents;
-
     private int _score;
 
     protected override void Awake()
     {
         base.Awake();
         StateManager.GameStateChanged += OnGameStateChange;
+        AudioManager.StartBGM();
     }
 
     private void OnDestroy()

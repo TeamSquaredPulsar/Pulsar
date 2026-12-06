@@ -31,8 +31,9 @@ public class ThrusterTile : Tile, IThrustable
     protected override void Start()
     {
         base.Start();
-        _emitter = AudioManager.Instance.CreateEmitter(
-            FmodEvents.Instance.Thrust, gameObject);
+        _emitter = AudioManager.CreateEmitter(
+            FmodEvents.Instance.Thrust,
+            gameObject);
     }
 
     protected override void OnDestroy()

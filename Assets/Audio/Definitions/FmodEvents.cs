@@ -8,6 +8,10 @@ namespace Pulsar.Audio
     menuName = "Pulsar/Audio/FmodEvents")]
 public class FmodEvents : SoSingleton<FmodEvents>
 {
+    [field: BoxGroup("BGM")]
+    [field: SerializeField]
+    public EventReference BGM { get; private set; }
+
     [field: BoxGroup("Damage")]
     [field: SerializeField]
     public EventReference ShipHit { get; private set; }

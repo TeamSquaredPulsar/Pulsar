@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51fdedfd7b4d1f844bdbf10b899aa49f, type: 3}
   m_Name: FmodEvents
   m_EditorClassIdentifier: Pulsar.Audio::Pulsar.Audio.FmodEvents
+  <BGM>k__BackingField:
+    Guid:
+      Data1: -1163865226
+      Data2: 1152950576
+      Data3: -66796657
+      Data4: -749286060
+    Path: event:/GameStart
   <ShipHit>k__BackingField:
     Guid:
       Data1: 1366578804
