@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b5a852ae17cec582065266327057f48d, type: 3}
+  m_Name: Halo_StationProfile
+  m_EditorClassIdentifier: Assembly-CSharp::Pulsar.Stations.StationProfile
+  <StationTier>k__BackingField: 2
+  <StationColour>k__BackingField: {r: 0.15686275, g: 0.7137255, b: 0.6431373, a: 1}
+  <MaxPressure>k__BackingField: 70
+  <EnemyPrefabs>k__BackingField:
+  - {fileID: 650936910112136055, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
+  - {fileID: 7300000003, guid: 066a27f89cca417bbf862bb54ef7b612, type: 3}
+  - {fileID: 2934768064998431887, guid: 6a6a746bee8c4d40a9b8ecc68c33b98e, type: 3}
+  - {fileID: 4031004962401357717, guid: 3d3a496b635a679458fb2024c04faab0, type: 3}
+  <FillerEnemy>k__BackingField: {fileID: 7100000003, guid: 6107522afb8c499f90bf713e550ecb43, type: 3}
+  <MaxSameType>k__BackingField: 2
+  <MaxFillers>k__BackingField: 2
+  <SecondsBetweenSpawns>k__BackingField: 1.5
+  <EliteEnemy>k__BackingField: {fileID: 1256273470758063043, guid: 6399b865050a4e85b46b5fdb75bf1474, type: 3}
+  <EliteDelaySeconds>k__BackingField: 15

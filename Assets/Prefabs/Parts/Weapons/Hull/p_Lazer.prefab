@@ -5251,7 +5251,7 @@ MonoBehaviour:
   overheatLockTime: 2
   coolColor: {r: 0, g: 1, b: 1, a: 1}
   hotColor: {r: 1, g: 0, b: 0, a: 1}
-  beamRenderer: {fileID: 0}
+  beamRenderer: {fileID: 7594200883628478121}
   segments: 1
   jitter: 0.15
   crackleInterval: 0.05
