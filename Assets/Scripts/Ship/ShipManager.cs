@@ -29,9 +29,16 @@ public class ShipManager : MonoBehaviour, IDamageable
     [SerializeField]
     private ParticleSystem impactEffectPrefab;
 
+    [SerializeField]
+    private ParticleSystem heavyImpactEffectPrefab;
+
+    [SerializeField]
+    [Min(0f)]
+    private float heavyCrashSpeed = 4f;
+
     [Header("Detach Explosion")]
     [SerializeField]
-    private Vector2 detachRadiateLinearVelocity = new(2f, 5f);
+    private Vector2 detachRadiateLinearVelocity = new(.5f, 2f);
 
     [SerializeField]
     private Vector2 detachRadiateAngularVelocity = new(-180f, 180f);
@@ -39,10 +46,16 @@ public class ShipManager : MonoBehaviour, IDamageable
     [SerializeField]
     private float collisionDmgMultiplier = 0.5f;
 
+    [SerializeField]
+    private float damageScalar = 1.2f;
+
     private ShipGridData _gridData = new();
     private List<IThrustable> _thrusters = new(10);
 
     private List<ManualWeapon> _weapons = new(10);
+
+    // The manual weapons still attached to this ship (read-only).
+    public IReadOnlyList<ManualWeapon> Weapons => _weapons;
 
     public IShipCore Core => _gridData.Core;
 
@@ -81,6 +94,12 @@ public class ShipManager : MonoBehaviour, IDamageable
             ContactPoint2D contact = other.GetContact(contactPointIndex);
             Instantiate(impactEffectPrefab, contact.point,
                 Quaternion.identity, transform);
+            if (heavyImpactEffectPrefab && relativeVelocity >= heavyCrashSpeed
+                && GetInstanceID() < ship.GetInstanceID())
+            {
+                Instantiate(heavyImpactEffectPrefab, contact.point,
+                    Quaternion.identity);
+            }
         }
         else if (other.gameObject.TryGetComponent(
                      out ExplosiveProjectile explosiveProjectile))
@@ -98,7 +117,7 @@ public class ShipManager : MonoBehaviour, IDamageable
     {
         if (_gridData.TryGetClosestTile(point, out Tile tile))
         {
-            tile.TakeDamage(damage);
+            tile.TakeDamage(damage * damageScalar);
         }
     }
 

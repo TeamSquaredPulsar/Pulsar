@@ -64,6 +64,22 @@ public class LazerBeam : MonoBehaviour
     [Min(0f)]
     private float crackleInterval = 0.05f;
 
+    // Part of the beam near the coil that wiggles less, wth 0.3 meaning 30%
+    [SerializeField]
+    [Range(0.05f, 1f)]
+    private float sourceCalmFraction = 0.3f;
+
+    // This is for an effect at the firepoint, im using glow
+    [SerializeField]
+    private ParticleSystem sourceEffect;
+
+    [SerializeField]
+    private ParticleSystem impactEffect;
+
+    [SerializeField]
+    [Min(1)]
+    private int impactParticlesPerTick = 6;
+
     // k_MaxBeamHits is the number of things the raycast can report back
     // before it starts ignoring things
     private readonly RaycastHit2D[] _hits = new RaycastHit2D[k_MaxBeamHits];
@@ -99,6 +115,17 @@ public class LazerBeam : MonoBehaviour
         beamRenderer.positionCount = PointCount;
         _offsets = new float[PointCount];
         beamRenderer.enabled = false;
+
+        if (sourceEffect)
+        {
+            sourceEffect.Stop(true,
+                ParticleSystemStopBehavior.StopEmittingAndClear);
+        }
+
+        if (impactEffect)
+        {
+            impactEffect.Play();
+        }
     }
 
     private void Update()
@@ -131,6 +158,11 @@ public class LazerBeam : MonoBehaviour
     {
         _isFiring = false;
         beamRenderer.enabled = false;
+
+        if (sourceEffect)
+        {
+            sourceEffect.Stop();
+        }
     }
 
     private void Cool()
@@ -169,6 +201,7 @@ public class LazerBeam : MonoBehaviour
             if (isTick)
             {
                 DamageHit(hit);
+                PlayImpact(hit);
             }
         }
 
@@ -214,10 +247,23 @@ public class LazerBeam : MonoBehaviour
 
     private void DamageHit(RaycastHit2D hit)
     {
-        if(hit.collider.gameObject.TryGetComponent(out IDamageable target))
+        if (hit.collider.gameObject.TryGetComponent(out IDamageable target))
         {
             target?.TakeDamageAt(hit.point, damagePerTick);
         }
+    }
+
+    private void PlayImpact(RaycastHit2D hit)
+    {
+        if (!impactEffect)
+        {
+            return;
+        }
+
+        impactEffect.transform.SetPositionAndRotation(
+            hit.point,
+            Quaternion.FromToRotation(Vector3.up, hit.normal));
+        impactEffect.Emit(impactParticlesPerTick);
     }
 
     private void DrawBeam(Vector2 start, Vector2 end)
@@ -226,6 +272,11 @@ public class LazerBeam : MonoBehaviour
         UpdateCrackle();
         PlaceBeamPoints(start, end);
         beamRenderer.enabled = true;
+
+        if (sourceEffect && !sourceEffect.isPlaying)
+        {
+            sourceEffect.Play();
+        }
     }
 
     private void ApplyHeatColor()
@@ -233,6 +284,20 @@ public class LazerBeam : MonoBehaviour
         Color color = Color.Lerp(coolColor, hotColor, Heat);
         beamRenderer.startColor = color;
         beamRenderer.endColor = color;
+
+        TintEffect(sourceEffect, color);
+        TintEffect(impactEffect, color);
+    }
+
+    private static void TintEffect(ParticleSystem effect, Color color)
+    {
+        if (!effect)
+        {
+            return;
+        }
+
+        ParticleSystem.MainModule main = effect.main;
+        main.startColor = color;
     }
 
     private void UpdateCrackle()
@@ -253,8 +318,11 @@ public class LazerBeam : MonoBehaviour
         for (int i = 0; i < PointCount; i++)
         {
             float alongBeam = (float)i / segments;
+
+            float wildness = Mathf.Clamp01(alongBeam / sourceCalmFraction);
+
             Vector2 point = Vector2.Lerp(start, end, alongBeam) +
-                            sideways * _offsets[i];
+                            sideways * (_offsets[i] * wildness);
             beamRenderer.SetPosition(i, point);
         }
     }
@@ -264,14 +332,6 @@ public class LazerBeam : MonoBehaviour
         int lastBend = PointCount - 2;
 
         for (int i = k_FirstBend; i <= lastBend; i++)
-        {
-            _offsets[i] = Random.Range(-jitter, jitter);
-        }
-    }
-
-    private void Crackle()
-    {
-        for (int i = 1; i < segments; i++)
         {
             _offsets[i] = Random.Range(-jitter, jitter);
         }

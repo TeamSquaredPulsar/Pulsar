@@ -67,6 +67,8 @@ public abstract class Tile : MonoBehaviour
         spritesOverride ? spritesOverride : TileInfo.sprites;
 
     public Sprite Sprite => spriteRenderer.sprite;
+    public int SortingOrder => spriteRenderer.sortingOrder;
+    public SpriteRenderer MainRenderer => spriteRenderer;
 
     public float Mass => _rbInfo.Mass;
 
@@ -104,6 +106,7 @@ public abstract class Tile : MonoBehaviour
     }
 
     public event Action<Tile> DestroyEvent;
+    public static event Action<Tile, HealthState> AnyHealthStateChanged;
 
     private void OnDead(Health _)
     {
@@ -115,6 +118,7 @@ public abstract class Tile : MonoBehaviour
     {
         PlayHealthStateAudio();
         RefreshSprite();
+        AnyHealthStateChanged?.Invoke(this, state);
     }
 
     /// <summary>
@@ -227,5 +231,13 @@ public abstract class Tile : MonoBehaviour
     {
         yield return ("Health", $"{CurrentHp:0} / {MaxHp:0}");
         yield return ("Mass", $"{Mass:0.##}");
+    }
+
+    public void CopyRenderStateTo(SpriteRenderer target)
+    {
+        target.sprite = spriteRenderer.sprite;
+        target.sharedMaterial = spriteRenderer.sharedMaterial;
+        target.color = spriteRenderer.color;
+        target.sortingLayerID = spriteRenderer.sortingLayerID;
     }
 }
