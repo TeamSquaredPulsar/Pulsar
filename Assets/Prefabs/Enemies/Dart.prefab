@@ -31,7 +31,7 @@ Transform:
   m_GameObject: {fileID: 939562278696158235}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: -15, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -93,6 +93,7 @@ MonoBehaviour:
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
   collisionDmgMultiplier: 0.5
+  damageScalar: 1.2
 --- !u!114 &6106752217416643590
 MonoBehaviour:
   m_ObjectHideFlags: 0
