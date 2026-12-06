@@ -25,7 +25,7 @@ public class DoubleShot : WeaponStrategy
 
         spawnProjectile(firePoints[k_LeftFirePoint]);
         spawnProjectile(firePoints[k_RightFirePoint]);
-        AudioManager.Instance.PlayOneShot(
+        AudioManager.PlayOneShot(
             FmodEvents.Instance.ShootHeavy,
             firePoints[k_LeftFirePoint].position);
     }

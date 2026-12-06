@@ -33,7 +33,7 @@ public class PlayerCore : AutoLazerWeapon, IThrustable, IShipCore
 
     protected override void PlayHealthStateAudio()
     {
-        AudioManager.Instance.PlayOneShot(FmodEvents.Instance.ShipReduceState,
+        AudioManager.PlayOneShot(FmodEvents.Instance.ShipReduceState,
             transform.position);
     }
 
