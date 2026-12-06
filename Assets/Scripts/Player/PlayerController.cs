@@ -80,14 +80,14 @@ public class PlayerController : MonoBehaviour
         TileRotation rotation)
     {
         ship.AttachTile(location, tile, rotation);
-        AudioManager.Instance.PlayOneShot(
+        AudioManager.PlayOneShot(
             FmodEvents.Instance.Attach,
             transform.position);
     }
 
     public void DetatchTile(Tile tile) {
         ship.DetatchTile(tile);
-        AudioManager.Instance.PlayOneShot(
+        AudioManager.PlayOneShot(
             FmodEvents.Instance.Detach,
             transform.position);
     }

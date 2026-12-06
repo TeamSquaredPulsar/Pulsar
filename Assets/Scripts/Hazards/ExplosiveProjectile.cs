@@ -44,7 +44,7 @@ public class ExplosiveProjectile : Projectile
     private void Awake()
     {
         ps = GetComponentInChildren<ParticleSystem>();
-        _emitter = AudioManager.Instance.CreateEmitter(
+        _emitter = AudioManager.CreateEmitter(
             FmodEvents.Instance.RocketMove,
             gameObject);
     }
@@ -79,7 +79,7 @@ public class ExplosiveProjectile : Projectile
     protected override void PlayAudioEffect()
     {
         _emitter.Stop();
-        AudioManager.Instance.PlayOneShot(
+        AudioManager.PlayOneShot(
             FmodEvents.Instance.RocketExplode,
             transform.position);
     }
