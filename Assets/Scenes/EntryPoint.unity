@@ -159,6 +159,10 @@ PrefabInstance:
       propertyPath: m_Colors.m_HighlightedColor.r
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 735701823626930410, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2022641517368661957, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -206,7 +210,7 @@ PrefabInstance:
     - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
       propertyPath: 'uiStates._entries.Array.data[2].value.Array.data[0]'
       value: 
-      objectReference: {fileID: 1488526959}
+      objectReference: {fileID: 1673797277}
     - target: {fileID: 3364044163002764819, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
       propertyPath: 'uiStates._entries.Array.data[2].value.Array.data[1]'
       value: 
@@ -429,11 +433,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 815231207927880033, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
   m_PrefabInstance: {fileID: 1488526957}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1488526959 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2908181680830702568, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
-  m_PrefabInstance: {fileID: 1488526957}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1488526960 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 547836794989874471, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
@@ -522,6 +521,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 23b839cb7fca3b247ba1200fcaa33286, type: 3}
+--- !u!1 &1673797277 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 735701823626930410, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+  m_PrefabInstance: {fileID: 1488526957}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1738454277
 PrefabInstance:
   m_ObjectHideFlags: 0
