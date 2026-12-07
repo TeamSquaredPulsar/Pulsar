@@ -75,7 +75,7 @@ public class Projectile : MonoBehaviour
 
     protected virtual void PlayAudioEffect()
     {
-        AudioManager.Instance.PlayOneShot(
+        AudioManager.PlayOneShot(
             FmodEvents.Instance.ShipHit,
             transform.position);
     }

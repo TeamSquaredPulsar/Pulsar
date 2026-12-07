@@ -4,40 +4,34 @@ using FMODUnity;
 using FMOD.Studio;
 using UnityEngine;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
-
 namespace Pulsar.Audio
 {
-[CreateAssetMenu(fileName = "AudioManager",
-    menuName = "Pulsar/Audio/Audio Manager")]
-[Serializable]
-public class AudioManager : SoSingleton<AudioManager>
+public static class AudioManager
 {
-    [NonSerialized]
-    private List<EventInstance> _eventInstances = new();
+    private static readonly List<EventInstance> _eventInstances = new();
 
-    [NonSerialized]
-    private List<StudioEventEmitter> _eventEmitters
-        = new();
+    private static readonly List<StudioEventEmitter> _eventEmitters = new();
 
-    protected override void OnEnable()
-    {
-        base.OnEnable();
-        _eventInstances.Clear();
-        _eventEmitters.Clear();
-    }
+    private static EventInstance _musicEventInstance;
 
-    protected override void OnDisable()
-    {
-        CleanUp();
-        base.OnDisable();
-    }
-
-    public void PlayOneShot(EventReference sound, Vector3 worldPos)
+    public static void PlayOneShot(EventReference sound, Vector3 worldPos)
     {
         RuntimeManager.PlayOneShot(sound, worldPos);
     }
 
-    public EventInstance CreateInstance(EventReference eventReference)
+    public static void StartBGM()
+    {
+        if (_musicEventInstance.isValid())
+        {
+            _musicEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            _musicEventInstance.release();
+        }
+
+        _musicEventInstance = CreateInstance(FmodEvents.Instance.BGM);
+        _musicEventInstance.start();
+    }
+
+    public static EventInstance CreateInstance(EventReference eventReference)
     {
         EventInstance eventInstance
             = RuntimeManager.CreateInstance(eventReference);
@@ -45,7 +39,7 @@ public class AudioManager : SoSingleton<AudioManager>
         return eventInstance;
     }
 
-    public StudioEventEmitter CreateEmitter(
+    public static StudioEventEmitter CreateEmitter(
         EventReference eventReference,
         GameObject emitterObject)
     {
@@ -60,23 +54,6 @@ public class AudioManager : SoSingleton<AudioManager>
         emitter.EventReference = eventReference;
         _eventEmitters.Add(emitter);
         return emitter;
-    }
-
-    private void CleanUp()
-    {
-        foreach (EventInstance eventInstance in _eventInstances)
-        {
-            eventInstance.stop(STOP_MODE.IMMEDIATE);
-            eventInstance.release();
-        }
-
-        foreach (StudioEventEmitter emitter in _eventEmitters)
-        {
-            emitter.Stop();
-        }
-
-        _eventInstances.Clear();
-        _eventEmitters.Clear();
     }
 }
 }

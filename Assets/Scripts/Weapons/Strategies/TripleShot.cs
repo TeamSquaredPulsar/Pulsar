@@ -29,7 +29,7 @@ public class TripleShot : WeaponStrategy
         {
             spawnProjectile(firePoint);
         }
-        AudioManager.Instance.PlayOneShot(
+        AudioManager.PlayOneShot(
             FmodEvents.Instance.ShootHeavy,
             firePoints[k_MaxBullets/2].position);
     }
