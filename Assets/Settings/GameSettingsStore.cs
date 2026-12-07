@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using Pulsar.Audio;
 using UnityEngine;
+// using Pulsar.Audio;
 
 namespace Pulsar.Settings
 {
@@ -11,9 +13,6 @@ public static class GameSettingsStore
     private static string FilePath => Path.Combine(Application.persistentDataPath, k_FileName);
 
     public static event Action<bool, Vector2Int> ScreenChanged;
-    public static event Action<float> MasterVolumeChanged;
-    public static event Action<float> MusicVolumeChanged;
-    public static event Action<float> VfxVolumeChanged;
 
     private static GameSettings _current;
 
@@ -23,9 +22,6 @@ public static class GameSettingsStore
         Application.quitting -= Save;
         _current = null;
         ScreenChanged = null;
-        MasterVolumeChanged = null;
-        MusicVolumeChanged = null;
-        VfxVolumeChanged = null;
     }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -109,9 +105,9 @@ public static class GameSettingsStore
 
         ApplyDisplay();
         GameSettings settings = Current;
-        MasterVolumeChanged?.Invoke(settings.masterVolume);
-        MusicVolumeChanged?.Invoke(settings.musicVolume);
-        VfxVolumeChanged?.Invoke(settings.vfxVolume);
+        AudioManager.SetVolume(VolumeChannel.Master, settings.masterVolume);
+        AudioManager.SetVolume(VolumeChannel.Music, settings.musicVolume);
+        AudioManager.SetVolume(VolumeChannel.SFX, settings.sfxVolume);
     }
 
     private static void ApplyDisplay()
@@ -140,7 +136,7 @@ public static class GameSettingsStore
         GameSettings settings = Current;
         settings.masterVolume = volume;
         settings.Normalize();
-        MasterVolumeChanged?.Invoke(settings.masterVolume);
+        AudioManager.SetVolume(VolumeChannel.Master, volume);
     }
 
     public static void SetMusicVolume(float volume)
@@ -148,15 +144,15 @@ public static class GameSettingsStore
         GameSettings settings = Current;
         settings.musicVolume = volume;
         settings.Normalize();
-        MusicVolumeChanged?.Invoke(settings.musicVolume);
+        AudioManager.SetVolume(VolumeChannel.Music, volume);
     }
 
-    public static void SetVfxVolume(float volume)
+    public static void SetSfxVolume(float volume)
     {
         GameSettings settings = Current;
-        settings.vfxVolume = volume;
+        settings.sfxVolume = volume;
         settings.Normalize();
-        VfxVolumeChanged?.Invoke(settings.vfxVolume);
+        AudioManager.SetVolume(VolumeChannel.SFX, volume);
     }
 }
 }

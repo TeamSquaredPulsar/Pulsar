@@ -109,13 +109,7 @@ public class ThrusterTile : Tile, IThrustable
 
     private void StopAudio()
     {
-        _emitter.EventInstance.getPlaybackState(out PLAYBACK_STATE state);
-        if (state is not (PLAYBACK_STATE.STOPPING
-            or PLAYBACK_STATE.STOPPED))
-        {
-            _emitter.Stop();
-            // _emitter.EventInstance.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
-        }
+        _emitter.Stop();
     }
 
     public override IEnumerable<(string label, string value)> GetStats()

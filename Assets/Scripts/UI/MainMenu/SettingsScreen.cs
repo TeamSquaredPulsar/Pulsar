@@ -25,7 +25,7 @@ public class SettingsScreen : MonoBehaviour
         GameSettings settings = GameSettingsStore.Current;
         volumeSlider.SetValueWithoutNotify(settings.masterVolume);
         musicVolumeSlider.SetValueWithoutNotify(settings.musicVolume);
-        vfxVolumeSlider.SetValueWithoutNotify(settings.vfxVolume);
+        vfxVolumeSlider.SetValueWithoutNotify(settings.sfxVolume);
         fullscreenToggle.SetIsOnWithoutNotify(settings.fullscreen);
         RefreshResolutionDropdown();
 
@@ -73,7 +73,7 @@ public class SettingsScreen : MonoBehaviour
 
     public void SetVfxVolume(float value)
     {
-        GameSettingsStore.SetVfxVolume(value);
+        GameSettingsStore.SetSfxVolume(value);
     }
 
     public void SetFullscreen(bool isOn)
