@@ -4,7 +4,8 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using static Controls;
 
-namespace Pulsar.Settings.Input {
+namespace Pulsar.Settings.Input
+{
 public interface IInputReader
 {
     void EnablePlayerActions();
@@ -19,6 +20,11 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
     public event Action<Vector2> MoveCursorEvent;
     public event Action<bool> SelectTileEvent;
     public event Action<int> RotateSelectedTileEvent;
+
+    public event Action PlaceObjectEvent;
+    public event Action CancelPlacementEvent;
+
+    public bool IsPlacementModeActive { get; set; }
 
     private Controls _controls;
 
@@ -39,6 +45,7 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
             CreateNewControls();
         }
 
+        IsPlacementModeActive = false;
         InputBindingStore.Changed += ReloadBindings;
         ReloadBindings();
         _controls?.Player.Enable();
@@ -46,6 +53,7 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
 
     private void OnDisable()
     {
+        IsPlacementModeActive = false;
         InputBindingStore.Changed -= ReloadBindings;
         _controls?.Player.Disable();
     }
@@ -85,12 +93,23 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
         {
             return;
         }
+
         MoveEvent?.Invoke(context.ReadValue<Vector2>());
     }
 
     public void OnShoot(InputAction.CallbackContext context)
     {
-        //True on start or performed, false on cancelled.
+        if (IsPlacementModeActive)
+        {
+            if (context.performed)
+            {
+                PlaceObjectEvent?.Invoke();
+            }
+
+            return;
+        }
+
+        // True on start or performed, false on cancelled.
         ShootEvent?.Invoke(!context.canceled);
     }
 
@@ -101,31 +120,29 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
 
     public void OnSelectTile(InputAction.CallbackContext context)
     {
-        // Don't trigger on started because it causes
-        // the event to fire twice on mouse click
         if (context.started)
         {
             return;
         }
 
-        //True if the button is down, false if up.
+        if (IsPlacementModeActive)
+        {
+            if (context.performed)
+            {
+                CancelPlacementEvent?.Invoke();
+            }
+
+            return;
+        }
+
         SelectTileEvent?.Invoke(!context.canceled);
     }
 
-    // [CB] Annoyingly, Unity will overwrite the controller inputs with mouse
-    // inputs if we don't use 2 different functions. At least the event is unified :)
     public void OnMoveCursorGamepad(InputAction.CallbackContext context)
     {
-        //Input comes in -1 to 1
         Vector2 input = context.ReadValue<Vector2>();
-
-        //divide by 2 because we're measuring from the centre
-        // of the screen, so we want -0.5 to 0.5
         input /= 2;
-
-        // Multiply by camera dimensions so we can get full screen size
         input *= CameraData.ScreenSize;
-
         MoveCursorEvent?.Invoke(input);
     }
 
