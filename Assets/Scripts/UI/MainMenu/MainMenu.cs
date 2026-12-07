@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -45,7 +46,7 @@ public class MainMenu : MonoBehaviour
         }
 
         highScoreObject.GetComponentInChildren<TMP_Text>().text
-            = $"{k_HighScoreText} {highScore.ToString()}";
+            = $"{k_HighScoreText}{Environment.NewLine}{highScore.ToString()}";
     }
 
     private void OpenSettings()

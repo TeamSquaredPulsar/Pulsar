@@ -1,3 +1,4 @@
+using System;
 using FMODUnity;
 using NaughtyAttributes;
 using UnityEngine;
@@ -6,8 +7,23 @@ namespace Pulsar.Audio
 {
 [CreateAssetMenu(fileName = "FmodEvents",
     menuName = "Pulsar/Audio/FmodEvents")]
-public class FmodEvents : SoSingleton<FmodEvents>
+public class FmodEvents : ScriptableObject
 {
+    public static FmodEvents Instance { get;  private set; }
+
+    private void OnEnable()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else if  (Instance != this)
+        {
+            Debug.LogWarning("Multiple FmodEvents instances have been found. Destroying newest.");
+            DestroyImmediate(this);
+        }
+    }
+
     [field: BoxGroup("BGM")]
     [field: SerializeField]
     public EventReference BGM { get; private set; }
