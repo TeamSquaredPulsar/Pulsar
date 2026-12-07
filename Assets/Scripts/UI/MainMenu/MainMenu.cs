@@ -1,3 +1,5 @@
+using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,11 +12,15 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button quitButton;
     [SerializeField] private GameObject menuPanel;
     [SerializeField] private SettingsScreen settingsPanel;
+    [SerializeField] private GameObject highScoreObject;
+
+    private const string k_HighScoreText = "High Score:";
 
     private void OnEnable()
     {
         settingsButton.onClick.AddListener(OpenSettings);
         quitButton.onClick.AddListener(Quit);
+        UpdateHighScore();
     }
 
     private void Start()
@@ -28,6 +34,19 @@ public class MainMenu : MonoBehaviour
     {
         settingsButton.onClick.RemoveListener(OpenSettings);
         quitButton.onClick.RemoveListener(Quit);
+    }
+
+    private void UpdateHighScore()
+    {
+        int highScore = PlayerPrefs.GetInt(UIUtilities.HighScoreKey, 0);
+        if (highScore == 0)
+        {
+            highScoreObject.SetActive(false);
+            return;
+        }
+
+        highScoreObject.GetComponentInChildren<TMP_Text>().text
+            = $"{k_HighScoreText}{Environment.NewLine}{highScore.ToString()}";
     }
 
     private void OpenSettings()

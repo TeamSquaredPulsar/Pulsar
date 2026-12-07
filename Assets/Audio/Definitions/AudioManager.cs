@@ -31,6 +31,18 @@ public static class AudioManager
         _musicEventInstance.start();
     }
 
+    public static void SetVolume(VolumeChannel channel, float volume)
+    {
+        string channelName = channel switch
+        {
+            VolumeChannel.Master    => FmodEventParameterNames.k_MasterVolumeName,
+            VolumeChannel.Music     => FmodEventParameterNames.k_MusicVolumeName,
+            VolumeChannel.SFX       => FmodEventParameterNames.k_SfxVolumeName,
+            _                       => throw new ArgumentOutOfRangeException(nameof(channel), channel, null)
+        };
+        RuntimeManager.StudioSystem.setParameterByName(channelName, volume);
+    }
+
     public static EventInstance CreateInstance(EventReference eventReference)
     {
         EventInstance eventInstance

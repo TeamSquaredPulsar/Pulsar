@@ -96,6 +96,8 @@
 	<object class="MixerBusEffectChain" id="{55cb478d-a808-4ab8-9441-cdf04a4fc3ee}">
 		<relationship name="effects">
 			<destination>{2fee537f-14b7-4c71-82a7-df79b22590db}</destination>
+			<destination>{621cab4c-3fc0-48fb-9c95-582f607137f7}</destination>
+			<destination>{470619ed-4d38-4788-87d4-7cfa79e03f70}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{abde8302-a435-47c7-87f1-695c9afc5322}" />
@@ -106,4 +108,80 @@
 	</object>
 	<object class="MixerBusFader" id="{66bbe104-d9de-41fa-8b16-2398ebe98b69}" />
 	<object class="MixerBusFader" id="{2fee537f-14b7-4c71-82a7-df79b22590db}" />
+	<object class="GainEffect" id="{621cab4c-3fc0-48fb-9c95-582f607137f7}">
+		<relationship name="automators">
+			<destination>{6d3596b2-fbea-476b-8430-ffb2babad0b8}</destination>
+		</relationship>
+	</object>
+	<object class="GainEffect" id="{470619ed-4d38-4788-87d4-7cfa79e03f70}">
+		<relationship name="automators">
+			<destination>{6c13928a-f650-4163-8796-068892741fb9}</destination>
+		</relationship>
+	</object>
+	<object class="Automator" id="{6d3596b2-fbea-476b-8430-ffb2babad0b8}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>gain</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{7ce11236-83bb-4955-b8ff-2fa3f2ec0cc6}</destination>
+		</relationship>
+	</object>
+	<object class="Automator" id="{6c13928a-f650-4163-8796-068892741fb9}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>gain</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{531a9e58-0251-4a10-ba5a-791279e5e63e}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationCurve" id="{7ce11236-83bb-4955-b8ff-2fa3f2ec0cc6}">
+		<relationship name="parameter">
+			<destination>{00dc784a-b7e0-467f-843a-d8bf7bbaddc0}</destination>
+		</relationship>
+		<relationship name="automationPoints">
+			<destination>{7426b4b0-e8e1-4a0a-921d-91c513a020e8}</destination>
+			<destination>{46e95a4c-15bc-423a-ab2a-c3ec32e8ce7f}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationCurve" id="{531a9e58-0251-4a10-ba5a-791279e5e63e}">
+		<relationship name="parameter">
+			<destination>{e7912f50-fff8-43ba-a839-ab693f604dce}</destination>
+		</relationship>
+		<relationship name="automationPoints">
+			<destination>{b171a380-2e6a-44fb-99bc-f9f06d456593}</destination>
+			<destination>{a90d7340-130b-4d41-8a8a-c81f11f30dd2}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationPoint" id="{7426b4b0-e8e1-4a0a-921d-91c513a020e8}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>-80</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{46e95a4c-15bc-423a-ab2a-c3ec32e8ce7f}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{b171a380-2e6a-44fb-99bc-f9f06d456593}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>-80</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{a90d7340-130b-4d41-8a8a-c81f11f30dd2}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
 </objects>

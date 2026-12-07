@@ -26,12 +26,14 @@ public class GamePlayUI : MonoBehaviour
     private int score;
 
     private const string k_ScoreString = "Score:";
+    private int currentHighScore;
 
     private void OnEnable()
     {
         EnemyController.EnemyDefeatedEvent += UpdateScore;
         PlayerController.PlayerLossEvent += OnPlayerLoss;
         SetupScore();
+        currentHighScore = PlayerPrefs.GetInt(UIUtilities.HighScoreKey, 0);
     }
 
     private void OnDisable()
@@ -57,7 +59,12 @@ public class GamePlayUI : MonoBehaviour
     private void OnPlayerLoss(PlayerController _)
     {
         playerLossObject.SetActive(true);
-        finalScoreText.text = $"Final {scoreText.text}";
+        finalScoreText.text = $"Final {k_ScoreString} {score}";
+        if (score > currentHighScore)
+        {
+            PlayerPrefs.SetInt(UIUtilities.HighScoreKey, score);
+            PlayerPrefs.Save();
+        }
         // [CB] We need to hold on to the score object until we get its text.
         scoreObject.SetActive(false);
     }
