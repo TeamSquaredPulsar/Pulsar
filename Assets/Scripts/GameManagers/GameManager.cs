@@ -15,7 +15,6 @@ namespace Pulsar
 {
 public class GameManager : Singleton<GameManager>
 {
-
     [BoxGroup("References")]
     [SerializeField]
     [RequiredType(typeof(PlayerController))]
@@ -23,7 +22,7 @@ public class GameManager : Singleton<GameManager>
 
     [SerializeField]
     [SerializableDictionaryOptions(keyHeader = "State",
-            valueHeader = "Scene")]
+        valueHeader = "Scene")]
     private SerializableDictionary<GameState, SceneReference> scenes = new();
 
     private int _score;
@@ -32,6 +31,10 @@ public class GameManager : Singleton<GameManager>
     {
         base.Awake();
         StateManager.GameStateChanged += OnGameStateChange;
+    }
+
+    private void Start()
+    {
         AudioManager.StartBGM();
     }
 
@@ -75,7 +78,9 @@ public class GameManager : Singleton<GameManager>
         return SceneTransition.Run(() => LoadLevelScene(levelState, scene));
     }
 
-    private async Task LoadLevelScene(GameState levelState, SceneReference scene)
+    private async Task LoadLevelScene(
+        GameState levelState,
+        SceneReference scene)
     {
         StateManager.SetCurrentState(GameState.Loading);
         CleanupTiles();
