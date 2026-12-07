@@ -18,7 +18,7 @@ public class GameSettings
     public Vector2Int resolution = Resolutions[0];
     public float masterVolume = 1f;
     public float musicVolume = 1f;
-    public float vfxVolume = 1f;
+    public float sfxVolume = 1f;
 
     public bool Windowed
     {
@@ -35,7 +35,7 @@ public class GameSettings
 
         masterVolume = NormalizeVolume(masterVolume);
         musicVolume = NormalizeVolume(musicVolume);
-        vfxVolume = NormalizeVolume(vfxVolume);
+        sfxVolume = NormalizeVolume(sfxVolume);
     }
 
     private static float NormalizeVolume(float value) =>
