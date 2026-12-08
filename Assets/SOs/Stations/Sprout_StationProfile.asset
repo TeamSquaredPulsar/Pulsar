@@ -16,10 +16,10 @@ MonoBehaviour:
   <StationColour>k__BackingField: {r: 0.34509805, g: 0.627451, b: 0.15686275, a: 1}
   <MaxPressure>k__BackingField: 19
   <EnemyPrefabs>k__BackingField:
-  - {fileID: 7100000003, guid: 6107522afb8c499f90bf713e550ecb43, type: 3}
+  - {fileID: 650936910112136055, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
   <FillerEnemy>k__BackingField: {fileID: 2408445827146903298, guid: 9dc0c2dda0134b64e8cb399608f4b80b, type: 3}
   <MaxSameType>k__BackingField: 2
   <MaxFillers>k__BackingField: 2
   <SecondsBetweenSpawns>k__BackingField: 3
-  <EliteEnemy>k__BackingField: {fileID: 650936910112136055, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
+  <EliteEnemy>k__BackingField: {fileID: 7100000003, guid: 6107522afb8c499f90bf713e550ecb43, type: 3}
   <EliteDelaySeconds>k__BackingField: 15
