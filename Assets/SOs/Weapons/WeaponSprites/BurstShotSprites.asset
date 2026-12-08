@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5984b22c70d4854a98abd039ce21891, type: 3}
   m_Name: BurstShotSprites
   m_EditorClassIdentifier: Tiles::Pulsar.Tiles.TileSpritesSO
-  spriteSheet: {fileID: 2800000, guid: a6c848d1a60ffb54ebf29b1deb29de8b, type: 3}
+  spriteSheet: {fileID: 2800000, guid: 02ef1f7beffbefa4fa231a243eb98b31, type: 3}
   frames:
-  - {fileID: 5338180055565293344, guid: a6c848d1a60ffb54ebf29b1deb29de8b, type: 3}
-  - {fileID: -245557561, guid: a6c848d1a60ffb54ebf29b1deb29de8b, type: 3}
-  - {fileID: 37475313, guid: a6c848d1a60ffb54ebf29b1deb29de8b, type: 3}
-  - {fileID: -134000927, guid: a6c848d1a60ffb54ebf29b1deb29de8b, type: 3}
-  - {fileID: -2059115848, guid: a6c848d1a60ffb54ebf29b1deb29de8b, type: 3}
+  - {fileID: -4643470765741289762, guid: 02ef1f7beffbefa4fa231a243eb98b31, type: 3}
+  - {fileID: 1793687330, guid: 02ef1f7beffbefa4fa231a243eb98b31, type: 3}
+  - {fileID: -97856219, guid: 02ef1f7beffbefa4fa231a243eb98b31, type: 3}
+  - {fileID: 772723065, guid: 02ef1f7beffbefa4fa231a243eb98b31, type: 3}
+  - {fileID: 576000271, guid: 02ef1f7beffbefa4fa231a243eb98b31, type: 3}

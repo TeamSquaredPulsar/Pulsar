@@ -51,7 +51,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Pulsar.Ship::Health
   <MaxHealth>k__BackingField: 15
-  currentHealth: 1
+  currentHealth: 15
 --- !u!114 &2685936949618963826
 MonoBehaviour:
   m_ObjectHideFlags: 0
