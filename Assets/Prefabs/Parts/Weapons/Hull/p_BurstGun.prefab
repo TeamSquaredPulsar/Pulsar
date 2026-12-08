@@ -161,7 +161,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Pulsar.Ship::Health
   <MaxHealth>k__BackingField: 15
-  currentHealth: 1
+  currentHealth: 15
 --- !u!114 &2598797762427140248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -187,7 +187,7 @@ MonoBehaviour:
     LinearDamping: 0
     AngularDamping: 0
     Mass: 0
-  <FireRatePerSecond>k__BackingField: 0.5
+  <FireRatePerSecond>k__BackingField: 0.75
   <ReloadingSprite>k__BackingField: {fileID: 0}
   muzzleEffectPrefab: {fileID: 3746964275708600174, guid: a3146839e3348e04f8cc69417d7e4b6d, type: 3}
   <ProjectilePrefab>k__BackingField: {fileID: 1682859016921356063, guid: a133161848d51234b97f8554a243a1ab, type: 3}
