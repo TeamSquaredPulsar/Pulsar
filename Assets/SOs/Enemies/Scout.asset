@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f8b96f386928408dbc8934c43a670864, type: 3}
-  m_Name: Enemy3
+  m_Name: Scout
   m_EditorClassIdentifier: Assembly-CSharp::EnemyInfoSO
   stoppingDistance: 3
   retreatDistance: 1

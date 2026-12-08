@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 9093529825766832357}
   - component: {fileID: 9072312366581986918}
   m_Layer: 0
-  m_Name: Enemy1
+  m_Name: Twin
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -48,7 +48,7 @@ GameObject:
   - component: {fileID: 2214052083980208980}
   - component: {fileID: 1608647584258016865}
   m_Layer: 0
-  m_Name: BasicEnemy
+  m_Name: Sap
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
