@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using NaughtyAttributes;
 using Pulsar.DataClasses;
 using UnityEngine;
@@ -40,8 +41,6 @@ public class StationWave
 /// then switches them off and waits until every enemy they sent is dead. After waveDelaySeconds the next wave starts.
 /// A station with no Spawn Point appears at a random spot around the player,
 /// clear of earlier stations (see Random Station Positions).
-/// Stations from earlier waves stay in the world but never send enemies
-/// again (dormant).
 /// WaveManager only talks to IWaveEnemySource, so it doesn't depend on the
 /// station code.
 /// </summary>
@@ -218,7 +217,7 @@ public class WaveManager : MonoBehaviour
     // switch them off, then wait until every enemy they sent is dead.
     private IEnumerator RunWave(StationWave wave)
     {
-        _activeSources.Clear();
+        VerifySources();
 
         foreach (StationSpawn spawn in wave.stations)
         {
@@ -248,7 +247,6 @@ public class WaveManager : MonoBehaviour
 
             if (station.TryGetComponent(out IWaveEnemySource source))
             {
-                source.StartSpawning();
                 _activeSources.Add(source);
             }
             else
@@ -256,6 +254,11 @@ public class WaveManager : MonoBehaviour
                 Debug.LogWarning(
                     $"{station.name} has no SpaceStation (IWaveEnemySource), so it sends no enemies.");
             }
+        }
+
+        foreach (IWaveEnemySource source in _activeSources)
+        {
+            source.StartSpawning();
         }
 
         _currentWaveName = wave.waveName;
@@ -287,9 +290,18 @@ public class WaveManager : MonoBehaviour
             return true;
         });
 
-        _activeSources.Clear();
+        VerifySources();
         _runningWave = null;
         HandleWaveComplete();
+    }
+
+    private void VerifySources()
+    {
+        foreach (IWaveEnemySource source in
+                 _activeSources.Where(source => source.IsDestroyed).ToList())
+        {
+            _activeSources.Remove(source);
+        }
     }
 
     // A random spot minSpawnDistance to maxSpawnDistance from the player, at
