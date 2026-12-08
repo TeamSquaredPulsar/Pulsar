@@ -148,7 +148,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fb6e834f0c76834899ad4b60904e54b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Pulsar.Hostile::Pulsar.Hostile.WaveManager
-  waveDelaySeconds: 3
+  waveDelaySeconds: 30
   stationWaves:
   - waveName: Sprout
     durationSeconds: 30
@@ -186,9 +186,9 @@ MonoBehaviour:
     - stationPrefab: {fileID: 5216479988957926918, guid: bfddb262c900a1bb3ac007c48df2ad59, type: 3}
       spawnPoint: {fileID: 0}
   startWithoutGameState: 0
-  minSpawnDistance: 45
-  maxSpawnDistance: 75
-  minGapBetweenStations: 40
+  minSpawnDistance: 75
+  maxSpawnDistance: 300
+  minGapBetweenStations: 50
 --- !u!4 &45507822
 Transform:
   m_ObjectHideFlags: 0
