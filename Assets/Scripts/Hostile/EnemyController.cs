@@ -86,7 +86,7 @@ public partial class EnemyController : MonoBehaviour
     [Tooltip("Bleed-out damage scalar")]
     [Min(0.01f)]
     [SerializeField]
-    private float bleedDmgScalar = 0.5f;
+    private float bleedDmgScalar = 2f;
 
     [Tooltip("Time in seconds between bleed-out damage ticks")]
     [Min(0.01f)]
@@ -295,7 +295,7 @@ public partial class EnemyController : MonoBehaviour
     // automatically once destroyed or repaired.
     private IEnumerator BleedOutRoutine()
     {
-        WaitForSeconds wait = new(Mathf.Max(0.01f, bleedTickInterval));
+        WaitForSeconds wait = new(bleedTickInterval);
 
         while (ShouldBleedOut())
         {
