@@ -90,7 +90,7 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
-        // In the sandbox, Esc first cancels placing an object.
+        // If an object is being placed, Esc cancels that first.
         if (!_isPaused && input && input.IsPlacementModeActive)
         {
             return;
@@ -154,8 +154,8 @@ public class PauseMenu : MonoBehaviour
 
     private void OnGameStateChanged(GameState state)
     {
+        // Sandbox has its own Main Menu button, so no pause menu there.
         _runActive = state is GameState.Playing
-            or GameState.Sandbox
             or GameState.Tutorial;
         if (!_runActive && _isPaused)
         {
