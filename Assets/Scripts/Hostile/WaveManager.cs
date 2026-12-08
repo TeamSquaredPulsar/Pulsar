@@ -303,11 +303,7 @@ public class WaveManager : MonoBehaviour
 
     private void VerifySources()
     {
-        foreach (IWaveEnemySource source in
-                 _activeSources.Where(source => source.IsDestroyed).ToList())
-        {
-            _activeSources.Remove(source);
-        }
+        _activeSources.RemoveAll(source => source.IsDestroyed);
     }
 
     // A random spot minSpawnDistance to maxSpawnDistance from the player, at
