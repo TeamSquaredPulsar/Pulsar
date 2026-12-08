@@ -75,6 +75,18 @@ public partial class EnemyController : MonoBehaviour
     [SerializeField]
     private float personalSpacePush = 1f;
 
+    [Header("Ship bleed-out")]
+    [Tooltip("Amount of blocks a ship has to have remaining (counting core), " +
+             "before starting to take tick damage")]
+    [Min(1f)]
+    [SerializeField]
+    private float tileBleedThresh = 1f;
+
+    [Tooltip("Bleed-out damage scalar")]
+    [Min(0.01f)]
+    [SerializeField]
+    private float bleedDmgScalar = 0.1f;
+
     [Header("Debug (read only)")]
     [Tooltip("The combat behaviour this enemy kept, and its current state.")]
     [SerializeField]
@@ -199,9 +211,10 @@ public partial class EnemyController : MonoBehaviour
     private void FixedUpdate()
     {
         //Causes enemy ships that are just cores to "bleed out"
-        if (shipManager.Cells is not { Count: > 1, })
+        if (shipManager.Cells != null &&
+            shipManager.Cells.Count <= tileBleedThresh)
         {
-            shipManager.TakeDamageAt(this.transform.position, .1f);
+            shipManager.TakeDamageAt(transform.position, bleedDmgScalar);
         }
 
         if (_movement.TickLaunch())
