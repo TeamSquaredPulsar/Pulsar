@@ -198,6 +198,12 @@ public partial class EnemyController : MonoBehaviour
     // to the ship by physics, move in step with it instead of lagging behind.
     private void FixedUpdate()
     {
+        //Causes enemy ships that are just cores to "bleed out"
+        if (shipManager.Cells is not { Count: > 1, })
+        {
+            shipManager.TakeDamageAt(this.transform.position, .1f);
+        }
+
         if (_movement.TickLaunch())
         {
             return;
