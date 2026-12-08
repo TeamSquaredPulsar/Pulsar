@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;
 using Pulsar.Hostile.Behaviors;
@@ -75,6 +76,23 @@ public partial class EnemyController : MonoBehaviour
     [SerializeField]
     private float personalSpacePush = 1f;
 
+    [Header("Ship bleed-out")]
+    [Tooltip("Amount of blocks a ship has to have remaining (counting core), " +
+             "before starting to take tick damage")]
+    [Min(1f)]
+    [SerializeField]
+    private float tileBleedThresh = 1f;
+
+    [Tooltip("Bleed-out damage scalar")]
+    [Min(0.01f)]
+    [SerializeField]
+    private float bleedDmgScalar = 2f;
+
+    [Tooltip("Time in seconds between bleed-out damage ticks")]
+    [Min(0.01f)]
+    [SerializeField]
+    private float bleedTickInterval = 1f;
+
     [Header("Debug (read only)")]
     [Tooltip("The combat behaviour this enemy kept, and its current state.")]
     [SerializeField]
@@ -84,6 +102,7 @@ public partial class EnemyController : MonoBehaviour
     private float _rangeOffset;
 
     private Transform _playerTransform;
+    private Coroutine _bleedOutCoroutine;
 
     public float PlayerRadius => _playerTransform
         ? CalculateRadius(_playerTransform)
@@ -127,6 +146,11 @@ public partial class EnemyController : MonoBehaviour
             Debug.LogError(
                 $"Rigidbody of {gameObject.name} should have been auto-attached!");
             rb = GetComponent<Rigidbody2D>();
+        }
+
+        if (!shipManager)
+        {
+            shipManager = GetComponent<ShipManager>();
         }
 
         if (transform.childCount != _lastChildCount)
@@ -198,6 +222,8 @@ public partial class EnemyController : MonoBehaviour
     // to the ship by physics, move in step with it instead of lagging behind.
     private void FixedUpdate()
     {
+        CheckBleedOut();
+
         if (_movement.TickLaunch())
         {
             return;
@@ -228,16 +254,56 @@ public partial class EnemyController : MonoBehaviour
     private void OnEnable()
     {
         _activeEnemies.Add(this);
+        CheckBleedOut();
     }
 
     private void OnDisable()
     {
         _activeEnemies.Remove(this);
+        StopBleedOut();
     }
 
     private void OnDestroy()
     {
         shipManager.ShipDestroyedEvent -= HandleShipDestroyed;
+    }
+
+    private bool ShouldBleedOut() =>
+        shipManager &&
+        shipManager.Cells != null &&
+        shipManager.Cells.Count > 0 &&
+        shipManager.Cells.Count <= tileBleedThresh;
+
+    public void CheckBleedOut()
+    {
+        if (_bleedOutCoroutine == null && isActiveAndEnabled && ShouldBleedOut())
+        {
+            _bleedOutCoroutine = StartCoroutine(BleedOutRoutine());
+        }
+    }
+
+    private void StopBleedOut()
+    {
+        if (_bleedOutCoroutine != null)
+        {
+            StopCoroutine(_bleedOutCoroutine);
+            _bleedOutCoroutine = null;
+        }
+    }
+
+    // Runs only while the ship is at or below the tile threshold, exiting
+    // automatically once destroyed or repaired.
+    private IEnumerator BleedOutRoutine()
+    {
+        WaitForSeconds wait = new(bleedTickInterval);
+
+        while (ShouldBleedOut())
+        {
+            shipManager.TakeDamageAt(transform.position, bleedDmgScalar);
+            yield return wait;
+        }
+
+        _bleedOutCoroutine = null;
     }
 
     // Flies straight along direction for the given seconds (out of a station
@@ -255,6 +321,8 @@ public partial class EnemyController : MonoBehaviour
 
     private void HandleShipDestroyed(ShipManager obj)
     {
+        StopBleedOut();
+
         //Game manager will use this for score
         EnemyDefeatedEvent?.Invoke(this, enemyInfo.PressureScore);
     }
