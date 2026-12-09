@@ -18,7 +18,7 @@ MonoBehaviour:
   <EnemyPrefabs>k__BackingField:
   - {fileID: 7200000003, guid: 8c274582b3d847f0aa28676bee7ba62a, type: 3}
   - {fileID: 6431353609561599051, guid: 929a74155f7e4b7291d6c800572c02e8, type: 3}
-  - {fileID: 650936910112136055, guid: 36f9a9e9ad858f64fa8ad4b68e97d765, type: 3}
+  - {fileID: 1357792136311483326, guid: 36f9a9e9ad858f64fa8ad4b68e97d765, type: 3}
   - {fileID: 650936910112136055, guid: a1647d54da1c4d1f81fe239464d01ade, type: 3}
   <FillerEnemy>k__BackingField: {fileID: 4031004962401357717, guid: 3d3a496b635a679458fb2024c04faab0, type: 3}
   <MaxSameType>k__BackingField: 2
