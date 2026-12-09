@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   playerPrefab: {fileID: 1843940356141040302, guid: b8226397bde29ab4abb516fe64e2ab6f, type: 3}
+  fmodEvents: {fileID: 11400000, guid: f9dbdf1e115dd5c4087a04b8e3b63d99, type: 2}
   scenes:
     _entries:
     - key: 0
@@ -80,7 +81,6 @@ MonoBehaviour:
         m_SubObjectGUID: 
         m_EditorAssetChanged: 0
         sceneName: Tutorial
-  audioEvents: {fileID: 11400000, guid: f9dbdf1e115dd5c4087a04b8e3b63d99, type: 2}
 --- !u!114 &8931149673129828490
 MonoBehaviour:
   m_ObjectHideFlags: 0

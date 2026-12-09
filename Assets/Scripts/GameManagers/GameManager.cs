@@ -20,6 +20,10 @@ public class GameManager : Singleton<GameManager>
     [RequiredType(typeof(PlayerController))]
     private GameObject playerPrefab;
 
+    [BoxGroup("References")]
+    [SerializeField]
+    private FmodEvents fmodEvents;
+
     [SerializeField]
     [SerializableDictionaryOptions(keyHeader = "State",
         valueHeader = "Scene")]
@@ -31,6 +35,7 @@ public class GameManager : Singleton<GameManager>
     {
         base.Awake();
         StateManager.GameStateChanged += OnGameStateChange;
+        AudioManager.s_FmodEvents = fmodEvents;
     }
 
     private void Start()
