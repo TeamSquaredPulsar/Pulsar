@@ -326,6 +326,30 @@ PrefabInstance:
       propertyPath: enemyInfo
       value: 
       objectReference: {fileID: 11400000, guid: 0c3f21d2b80e4a2a82f925e4dc614ca4, type: 2}
+    - target: {fileID: 2408445827146903298, guid: 888a7acc5e44e4444ac33d114f617494, type: 3}
+      propertyPath: warpInWidth
+      value: 0.121
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408445827146903298, guid: 888a7acc5e44e4444ac33d114f617494, type: 3}
+      propertyPath: warpInStretch
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408445827146903298, guid: 888a7acc5e44e4444ac33d114f617494, type: 3}
+      propertyPath: warpInDistance
+      value: 36
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408445827146903298, guid: 888a7acc5e44e4444ac33d114f617494, type: 3}
+      propertyPath: warpInDuration
+      value: 0.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408445827146903298, guid: 888a7acc5e44e4444ac33d114f617494, type: 3}
+      propertyPath: warpDistortionSize
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2408445827146903298, guid: 888a7acc5e44e4444ac33d114f617494, type: 3}
+      propertyPath: warpDistortionStrength
+      value: 1.372
+      objectReference: {fileID: 0}
     - target: {fileID: 5534935226238068877, guid: 888a7acc5e44e4444ac33d114f617494, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
