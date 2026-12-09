@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Audune.Utils.Dictionary;
 using Pulsar.DataClasses;
 using Pulsar.Interfaces;
@@ -31,22 +32,50 @@ public class PlayerCore : AutoLazerWeapon, IThrustable, IShipCore
     [field: SerializeField]
     public float RotationForce { get; private set; }
 
+    [SerializeField]
+    private ParticleSystem[] activeEffectPrefabs;
+
+    private readonly List<ParticleSystem> _activeEffects = new();
+
     protected override void PlayHealthStateAudio()
     {
         AudioManager.PlayOneShot(FmodEvents.Instance.ShipReduceState,
             transform.position);
     }
 
+    protected override void Awake()
+    {
+        base.Awake();
+        foreach (ParticleSystem effectPrefab in activeEffectPrefabs)
+        {
+            if (effectPrefab)
+            {
+                _activeEffects.Add(Instantiate(effectPrefab, transform));
+            }
+        }
+    }
+
     public void ActivateThrust(float amount, in Rigidbody2D targetRb)
     {
+        if (!IsThrusting)
+        {
+            foreach (ParticleSystem effect in _activeEffects)
+            {
+                effect.Play();
+            }
+        }
+
         IsThrusting = true;
-        //spriteRenderer.color = Color.red;
     }
 
     public void DeactivateThrust()
     {
+        foreach (ParticleSystem effect in _activeEffects)
+        {
+            effect.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        }
+
         IsThrusting = false;
-        // spriteRenderer.color = Color.white;
     }
 
     public void ActivateRotation(float amount, in Rigidbody2D targetRb)
