@@ -353,6 +353,9 @@ MonoBehaviour:
     - key: 3
       value: 5
   <RotationForce>k__BackingField: 4
+  activeEffectPrefabs:
+  - {fileID: 2266880731305608978, guid: 45d867060c0b4d6d98a5f1e1694b4aba, type: 3}
+  - {fileID: 2266880731305608978, guid: f1ffbf472d1f4e64916594823ba2d886, type: 3}
 --- !u!114 &-3269957206215241566
 MonoBehaviour:
   m_ObjectHideFlags: 0
