@@ -72,9 +72,6 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{a6db5c48-d990-46d2-a438-709450b7fbd8}">
-		<property name="volume">
-			<value>-13.5</value>
-		</property>
 		<relationship name="effectChain">
 			<destination>{02532d24-87ce-42b4-99e1-39e36f2cd580}</destination>
 		</relationship>
@@ -102,6 +99,7 @@
 			<destination>{b6369f3b-7a0f-4512-942b-595c9f042631}</destination>
 			<destination>{95800b44-990a-42b1-b7e8-c236a8adc3bd}</destination>
 			<destination>{a44f7ca8-56d5-4b2d-936a-340db90e6b3a}</destination>
+			<destination>{1e5e1f8f-35cb-410d-be22-e773c9d8da5e}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{c4ee7f1d-1470-4f34-af8c-d903ffda078a}" />
@@ -123,6 +121,7 @@
 			<destination>{bc0ba700-16cb-4b35-a979-682e901b7a68}</destination>
 		</relationship>
 	</object>
+	<object class="LoudnessMeter" id="{1e5e1f8f-35cb-410d-be22-e773c9d8da5e}" />
 	<object class="Automator" id="{0a6788ae-d1f0-4ba3-b973-0773659e8d1d}">
 		<property name="nameOfPropertyBeingAutomated">
 			<value>gain</value>
@@ -162,7 +161,7 @@
 			<value>0</value>
 		</property>
 		<property name="value">
-			<value>-80</value>
+			<value>-42.5</value>
 		</property>
 	</object>
 	<object class="AutomationPoint" id="{1fbc6f6f-cc32-4c51-82f4-1b11dbd0d039}">
