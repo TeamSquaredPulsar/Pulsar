@@ -6,13 +6,11 @@ using UnityEngine.InputSystem;
 namespace Pulsar.UI
 {
 /// In-game pause menu.
+[DefaultExecutionOrder(-1)]
 public class PauseMenu : MonoBehaviour
 {
     [SerializeField]
     private InputReader input;
-
-    [SerializeField]
-    private GameObject pauseButton;
 
     [SerializeField]
     private GameObject pausePanel;
@@ -50,8 +48,6 @@ public class PauseMenu : MonoBehaviour
 
     // Button hooks
 
-    public void OnPauseClicked() => SetPaused(true);
-
     public void OnResumeClicked() => SetPaused(false);
 
     public void OnQuitClicked()
@@ -83,7 +79,6 @@ public class PauseMenu : MonoBehaviour
 
     private void Refresh()
     {
-        pauseButton.SetActive(!_isPaused);
         pausePanel.SetActive(_isPaused);
     }
 }
