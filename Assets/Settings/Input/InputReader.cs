@@ -27,7 +27,7 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
     public bool IsPlacementModeActive { get; set; }
 
     // While paused, presses that act on the world (shoot, select, rotate a
-    // tile, place) are ignored. 
+    // tile, place) are ignored.
     public bool IsGameplayPaused { get; private set; }
 
     private Controls _controls;
@@ -131,19 +131,17 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
 
             return;
         }
-        if (context.canceled)
+
+        if (context.canceled && _shootForwarded)
         {
-            if (_shootForwarded)
-            {
-                _shootForwarded = false;
-                ShootEvent?.Invoke(false);
-            }
-
-            return;
+            _shootForwarded = false;
+            ShootEvent?.Invoke(false);
         }
-
-        _shootForwarded = true;
-        ShootEvent?.Invoke(true);
+        else if (!context.canceled)
+        {
+            _shootForwarded = true;
+            ShootEvent?.Invoke(true);
+        }
     }
 
     public void OnRotate(InputAction.CallbackContext context)
