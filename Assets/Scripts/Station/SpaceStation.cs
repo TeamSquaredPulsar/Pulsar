@@ -233,6 +233,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         // The elite comes once, when its delay is up, into the room held back
         // for it. Until it's placed, nothing else spawns (one tick at most,
         // unless its spot is blocked).
+        //This can only happen once in a ships life cycle
         if (HasElite && !_eliteSent && Time.time >= _eliteArrivesAt)
         {
             if (SpawnEnemy(profile.EliteEnemy))

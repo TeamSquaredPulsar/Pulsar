@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using NaughtyAttributes;
 using Pulsar.DataClasses;
 using UnityEngine;
@@ -40,15 +41,16 @@ public class StationWave
 /// then switches them off and waits until every enemy they sent is dead. After waveDelaySeconds the next wave starts.
 /// A station with no Spawn Point appears at a random spot around the player,
 /// clear of earlier stations (see Random Station Positions).
-/// Stations from earlier waves stay in the world but never send enemies
-/// again (dormant).
 /// WaveManager only talks to IWaveEnemySource, so it doesn't depend on the
 /// station code.
 /// </summary>
 public class WaveManager : MonoBehaviour
 {
     [SerializeField]
-    private int waveDelaySeconds;
+    private int waveDelaySeconds = 30;
+
+    [SerializeField]
+    private int startDelaySeconds = 3;
 
     [SerializeField]
     [ReorderableList]
@@ -64,18 +66,18 @@ public class WaveManager : MonoBehaviour
              "least this far from the player.")]
     [Min(0f)]
     [SerializeField]
-    private float minSpawnDistance = 45f;
+    private float minSpawnDistance = 75f;
 
     [Tooltip("...and at most this far from the player.")]
     [Min(0f)]
     [SerializeField]
-    private float maxSpawnDistance = 75f;
+    private float maxSpawnDistance = 300f;
 
     [Tooltip("A random spot closer than this to an earlier station (centre to " +
              "centre) is skipped, so stations don't land on each other.")]
     [Min(0f)]
     [SerializeField]
-    private float minGapBetweenStations = 40f;
+    private float minGapBetweenStations = 50f;
 
     // How many random spots a station tries before taking the roomiest one.
     private const int k_MaxPlacementTries = 20;
@@ -202,14 +204,17 @@ public class WaveManager : MonoBehaviour
             return;
         }
 
+
         _awaitingWave = StartCoroutine(StartNextWaveAfterDelay());
     }
 
     private IEnumerator StartNextWaveAfterDelay()
     {
         _phase = WavePhase.Waiting;
-        _phaseEndsAt = Time.time + waveDelaySeconds;
-        yield return new WaitForSeconds(waveDelaySeconds);
+        int currWaveDelay
+            = (_currentWave == 0) ? startDelaySeconds : waveDelaySeconds;
+        _phaseEndsAt = Time.time + currWaveDelay;
+        yield return new WaitForSeconds(currWaveDelay);
         _awaitingWave = null;
         _runningWave = StartCoroutine(RunWave(stationWaves[_currentWave]));
     }
@@ -218,7 +223,7 @@ public class WaveManager : MonoBehaviour
     // switch them off, then wait until every enemy they sent is dead.
     private IEnumerator RunWave(StationWave wave)
     {
-        _activeSources.Clear();
+        VerifySources();
 
         foreach (StationSpawn spawn in wave.stations)
         {
@@ -248,7 +253,6 @@ public class WaveManager : MonoBehaviour
 
             if (station.TryGetComponent(out IWaveEnemySource source))
             {
-                source.StartSpawning();
                 _activeSources.Add(source);
             }
             else
@@ -256,6 +260,11 @@ public class WaveManager : MonoBehaviour
                 Debug.LogWarning(
                     $"{station.name} has no SpaceStation (IWaveEnemySource), so it sends no enemies.");
             }
+        }
+
+        foreach (IWaveEnemySource source in _activeSources)
+        {
+            source.StartSpawning();
         }
 
         _currentWaveName = wave.waveName;
@@ -287,9 +296,14 @@ public class WaveManager : MonoBehaviour
             return true;
         });
 
-        _activeSources.Clear();
+        VerifySources();
         _runningWave = null;
         HandleWaveComplete();
+    }
+
+    private void VerifySources()
+    {
+        _activeSources.RemoveAll(source => source.IsDestroyed);
     }
 
     // A random spot minSpawnDistance to maxSpawnDistance from the player, at
