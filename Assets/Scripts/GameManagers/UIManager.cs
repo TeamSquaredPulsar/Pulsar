@@ -63,6 +63,12 @@ public class UIManager : Singleton<UIManager>
         await GameManager.Instance.LoadLevel(GameState.MainMenu);
     }
 
+    public async void OnRestartClicked()
+    {
+        GameState run = StateManager.CurrentState;
+        await GameManager.Instance.LoadLevel(run);
+    }
+
     public async void OnSandboxClicked()
     {
         await GameManager.Instance.LoadLevel(GameState.Sandbox);
