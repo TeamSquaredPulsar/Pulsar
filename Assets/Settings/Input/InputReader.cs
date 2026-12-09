@@ -30,9 +30,6 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
     // tile, place) are ignored. 
     public bool IsGameplayPaused { get; private set; }
 
-    private static int s_pointerOverGameplayUI;
-    public static bool IsPointerOverGameplayUI => s_pointerOverGameplayUI > 0;
-
     private Controls _controls;
     private bool _shootForwarded;
 
@@ -56,7 +53,6 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
         IsPlacementModeActive = false;
         IsGameplayPaused = false;
         _shootForwarded = false;
-        s_pointerOverGameplayUI = 0;
         InputBindingStore.Changed += ReloadBindings;
         ReloadBindings();
         _controls?.Player.Enable();
@@ -109,11 +105,6 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
         }
     }
 
-    public static void PointerEnteredGameplayUI() => s_pointerOverGameplayUI++;
-
-    public static void PointerExitedGameplayUI() =>
-        s_pointerOverGameplayUI = Mathf.Max(0, s_pointerOverGameplayUI - 1);
-
     public void OnMove(InputAction.CallbackContext context)
     {
         if (context.started)
@@ -148,11 +139,6 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
                 ShootEvent?.Invoke(false);
             }
 
-            return;
-        }
-
-        if (IsPointerOverGameplayUI && !_shootForwarded)
-        {
             return;
         }
 
