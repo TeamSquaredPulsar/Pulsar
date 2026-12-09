@@ -143,7 +143,7 @@ public abstract class Tile : MonoBehaviour
     protected virtual Sprite GetCurrentSprite(HealthState state) =>
         Sprites ? Sprites.Get(state) : null;
 
-    public void TakeDamage(float damage)
+    public virtual void TakeDamage(float damage)
     {
         health.TakeDamage(damage);
     }
