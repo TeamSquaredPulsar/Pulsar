@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Collections.Generic;
 using Audune.Utils.Dictionary;
 using Pulsar.DataClasses;
 using Pulsar.Interfaces;
@@ -36,6 +37,16 @@ public class PlayerCore : AutoLazerWeapon, IThrustable, IShipCore
     private ParticleSystem[] activeEffectPrefabs;
 
     private readonly List<ParticleSystem> _activeEffects = new();
+
+    public override void TakeDamage(float damage)
+    {
+        if (StateManager.CurrentState == GameState.Sandbox)
+        {
+            damage = Mathf.Min(damage, Mathf.Max(0f, CurrentHp - 1f));
+        }
+
+        base.TakeDamage(damage);
+    }
 
     protected override void PlayHealthStateAudio()
     {

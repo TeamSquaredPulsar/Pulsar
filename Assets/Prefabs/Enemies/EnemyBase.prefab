@@ -104,6 +104,14 @@ MonoBehaviour:
   bleedDmgScalar: 2
   bleedTickInterval: 1
   currentBehavior: 
+  warpInEnabled: 1
+  warpInDuration: 0.33
+  warpInDistance: 36
+  warpInStretch: 10
+  warpInWidth: 0.121
+  warpDistortionEnabled: 1
+  warpDistortionStrength: 1.372
+  warpDistortionSize: 1.6
 --- !u!114 &8839766604302627257
 MonoBehaviour:
   m_ObjectHideFlags: 0
