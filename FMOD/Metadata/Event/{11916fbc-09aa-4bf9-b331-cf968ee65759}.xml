@@ -98,6 +98,7 @@
 			<destination>{10ea64c9-3ebf-4919-9a89-c6d6ba2614fd}</destination>
 			<destination>{7f808fc2-d69d-4be3-a5e2-f7430d5593b1}</destination>
 			<destination>{0dd8e410-5b6b-48b4-b329-7dbe611e492f}</destination>
+			<destination>{0171ea3d-ea1e-41ce-bf97-abbd4c834bc4}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{1ae79d41-cc47-4fa2-a681-728aab228c76}" />
@@ -123,6 +124,7 @@
 			<destination>{710215c6-6c8c-4621-a9ac-f6c8d8954ff7}</destination>
 		</relationship>
 	</object>
+	<object class="LoudnessMeter" id="{0171ea3d-ea1e-41ce-bf97-abbd4c834bc4}" />
 	<object class="SingleSound" id="{937eacb9-d43e-4356-aa6d-125541c93616}">
 		<relationship name="audioFile">
 			<destination>{ef3135d2-aafc-48b9-b226-4cd416f60990}</destination>

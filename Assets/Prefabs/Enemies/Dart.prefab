@@ -59,7 +59,7 @@ MonoBehaviour:
   movePID:
     kP: 1
     kD: 1.2
-    kI: 0
+    kI: 1
     IntegralWindup: 1
   turnPID:
     kP: 0.08
@@ -71,6 +71,9 @@ MonoBehaviour:
   personalSpace: 1.5
   swerveStrength: 1
   personalSpacePush: 1
+  tileBleedThresh: 1
+  bleedDmgScalar: 2
+  bleedTickInterval: 1
   currentBehavior: 
 --- !u!114 &500316016107051698
 MonoBehaviour:

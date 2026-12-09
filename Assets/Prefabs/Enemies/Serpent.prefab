@@ -165,7 +165,7 @@ MonoBehaviour:
   movePID:
     kP: 1
     kD: 1.2
-    kI: 0
+    kI: 1
     IntegralWindup: 1
   turnPID:
     kP: 0.08
@@ -177,6 +177,9 @@ MonoBehaviour:
   personalSpace: 1.5
   swerveStrength: 1
   personalSpacePush: 1
+  tileBleedThresh: 1
+  bleedDmgScalar: 2
+  bleedTickInterval: 1
   currentBehavior: 
 --- !u!114 &7171499904339017107
 MonoBehaviour:
@@ -199,6 +202,7 @@ MonoBehaviour:
   detachRadiateLinearVelocity: {x: 2, y: 5}
   detachRadiateAngularVelocity: {x: -180, y: 180}
   collisionDmgMultiplier: 0.5
+  damageScalar: 1.2
 --- !u!114 &1543143581773070933
 MonoBehaviour:
   m_ObjectHideFlags: 0
