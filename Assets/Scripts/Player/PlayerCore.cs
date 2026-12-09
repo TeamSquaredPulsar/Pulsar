@@ -31,6 +31,16 @@ public class PlayerCore : AutoLazerWeapon, IThrustable, IShipCore
     [field: SerializeField]
     public float RotationForce { get; private set; }
 
+    public override void TakeDamage(float damage)
+    {
+        if (StateManager.CurrentState == GameState.Sandbox)
+        {
+            damage = Mathf.Min(damage, Mathf.Max(0f, CurrentHp - 1f));
+        }
+
+        base.TakeDamage(damage);
+    }
+
     protected override void PlayHealthStateAudio()
     {
         AudioManager.PlayOneShot(FmodEvents.Instance.ShipReduceState,
