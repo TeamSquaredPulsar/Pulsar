@@ -18,9 +18,9 @@ MonoBehaviour:
   weaveFrequency: 2
   holdDrift: 0.5
   turnEfficiency: 0.5
-  shootingRange: 5
+  shootingRange: 14
   rangeVariance: 3
-  aimTolerance: 18
+  aimTolerance: 30
   maxAimTrackSpeed: 110
   separationPadding: 1
   separationStrength: 6

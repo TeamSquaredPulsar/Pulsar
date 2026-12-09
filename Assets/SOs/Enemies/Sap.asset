@@ -20,7 +20,7 @@ MonoBehaviour:
   turnEfficiency: 0.5
   shootingRange: 8
   rangeVariance: 3
-  aimTolerance: 15
+  aimTolerance: 30
   maxAimTrackSpeed: 110
   separationPadding: 1
   separationStrength: 6
