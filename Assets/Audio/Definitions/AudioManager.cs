@@ -8,6 +8,8 @@ namespace Pulsar.Audio
 {
 public static class AudioManager
 {
+    public static FmodEvents s_FmodEvents;
+
     private static readonly List<EventInstance> _eventInstances = new();
 
     private static readonly List<StudioEventEmitter> _eventEmitters = new();
