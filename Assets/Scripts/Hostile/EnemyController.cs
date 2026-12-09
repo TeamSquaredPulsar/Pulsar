@@ -141,6 +141,12 @@ public partial class EnemyController : MonoBehaviour
 
     private void Awake()
     {
+        _warpProperties = new MaterialPropertyBlock();
+        if (warpInEnabled)
+        {
+            HideWarpThrusters();
+        }
+
         if (!rb)
         {
             Debug.LogError(
@@ -206,10 +212,20 @@ public partial class EnemyController : MonoBehaviour
         }
 
         _playerTransform = playerObj.transform;
+        Vector2 arrivalDirection = _playerTransform.position - transform.position;
+        if (arrivalDirection.sqrMagnitude > MinDistance * MinDistance)
+        {
+            float arrivalAngle = Mathf.Atan2(arrivalDirection.y,
+                arrivalDirection.x) * Mathf.Rad2Deg - 90f;
+            transform.rotation = Quaternion.Euler(0f, 0f, arrivalAngle);
+            rb.rotation = arrivalAngle;
+        }
+
         _movement.InitWeaveOffset();
         _rangeOffset = Random.Range(-enemyInfo.rangeVariance,
             enemyInfo.rangeVariance);
         _trackedAimDir = transform.up;
+        _warpPending = warpInEnabled;
     }
 
     public void RefreshRadius()
@@ -259,6 +275,7 @@ public partial class EnemyController : MonoBehaviour
 
     private void OnDisable()
     {
+        EndWarpIn();
         _activeEnemies.Remove(this);
         StopBleedOut();
     }
