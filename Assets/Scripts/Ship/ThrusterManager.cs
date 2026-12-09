@@ -60,11 +60,10 @@ public class ThrusterManager : MonoBehaviour
     public void HandleThrust(Vector2 thrust)
     {
         _moveInput = thrust;
+        CleanDirectedThrustList();
         List<IThrustable> activatedThrusters = new();
 
         ActivateThrustersByDirection(activatedThrusters);
-
-        CleanDirectedThrustList();
 
         foreach (TileRotation rotation in new TileRotation().Values())
         {

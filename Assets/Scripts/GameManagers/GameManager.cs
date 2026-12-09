@@ -88,7 +88,6 @@ public class GameManager : Singleton<GameManager>
         SceneReference scene)
     {
         StateManager.SetCurrentState(GameState.Loading);
-        CleanupTiles();
 
         AsyncOperationHandle<SceneInstance> sceneLoading
             = Addressables.LoadSceneAsync(scene);
@@ -102,13 +101,5 @@ public class GameManager : Singleton<GameManager>
         StateManager.SetCurrentState(levelState);
     }
 
-    private static void CleanupTiles()
-    {
-        Tile[] tiles = FindObjectsByType<Tile>(FindObjectsSortMode.None);
-        foreach (Tile tile in tiles)
-        {
-            Destroy(tile.gameObject);
-        }
-    }
 }
 }
