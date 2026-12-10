@@ -16,14 +16,14 @@ public static class CameraData
      */
     public static event Action<Camera> MainCameraChanged;
 
-    private static Camera _mainCamera;
+    private static Camera s_mainCamera;
 
     public static Camera MainCamera
     {
-        get => !_mainCamera ? Camera.main : _mainCamera;
+        get => !s_mainCamera ? Camera.main : s_mainCamera;
         set
         {
-            _mainCamera = value;
+            s_mainCamera = value;
             MainCameraChanged?.Invoke(value);
         }
     }

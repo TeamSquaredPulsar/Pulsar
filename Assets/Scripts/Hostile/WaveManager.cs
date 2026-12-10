@@ -13,7 +13,8 @@ namespace Pulsar.Hostile
 [Serializable]
 public class StationSpawn
 {
-    [Tooltip("A station prefab with a SpaceStation (anything that is an IWaveEnemySource).")]
+    [Tooltip(
+        "A station prefab with a SpaceStation (anything that is an IWaveEnemySource).")]
     public GameObject stationPrefab;
 
     [Tooltip("Optional. Leave empty for a random spot near the player (see " +
@@ -27,8 +28,9 @@ public class StationWave
 {
     public string waveName;
 
-    [Tooltip("Seconds the stations send enemies. After that they stop, and the " +
-             "wave ends once every enemy they sent is dead.")]
+    [Tooltip(
+        "Seconds the stations send enemies. After that they stop, and the " +
+        "wave ends once every enemy they sent is dead.")]
     [Min(1f)]
     public float durationSeconds = 60f;
 
@@ -73,8 +75,9 @@ public class WaveManager : MonoBehaviour
     [SerializeField]
     private float maxSpawnDistance = 300f;
 
-    [Tooltip("A random spot closer than this to an earlier station (centre to " +
-             "centre) is skipped, so stations don't land on each other.")]
+    [Tooltip(
+        "A random spot closer than this to an earlier station (centre to " +
+        "centre) is skipped, so stations don't land on each other.")]
     [Min(0f)]
     [SerializeField]
     private float minGapBetweenStations = 50f;
@@ -85,7 +88,15 @@ public class WaveManager : MonoBehaviour
     private int _currentWave;
 
     // What the waves are doing now (the HUD radar's readout shows it).
-    public enum WavePhase { NotStarted, Waiting, Spawning, Clearing, AllCleared }
+    public enum WavePhase
+    {
+        NotStarted,
+        Waiting,
+        Spawning,
+        Clearing,
+        AllCleared,
+    }
+
     private WavePhase _phase = WavePhase.NotStarted;
     private float _phaseEndsAt;
     private string _currentWaveName;
@@ -107,7 +118,8 @@ public class WaveManager : MonoBehaviour
     public string CurrentWaveName => _currentWaveName;
 
     // Seconds until the current phase ends (the next wave, or spawning stopping).
-    public int SecondsLeft => Mathf.Max(0, Mathf.CeilToInt(_phaseEndsAt - Time.time));
+    public int SecondsLeft =>
+        Mathf.Max(0, Mathf.CeilToInt(_phaseEndsAt - Time.time));
 
     // Enemies this wave's stations sent that are still alive.
     public int EnemiesLeft => CountAliveEnemies();
@@ -248,7 +260,8 @@ public class WaveManager : MonoBehaviour
                 rotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
             }
 
-            GameObject station = Instantiate(spawn.stationPrefab, position, rotation);
+            GameObject station
+                = Instantiate(spawn.stationPrefab, position, rotation);
             _placedStations.Add(station.transform);
 
             if (station.TryGetComponent(out IWaveEnemySource source))
@@ -313,8 +326,8 @@ public class WaveManager : MonoBehaviour
     {
         GameObject player = GameObject.FindWithTag("Player");
         Vector2 centre = player
-            ? (Vector2)player.transform.position
-            : (Vector2)transform.position;
+            ? player.transform.position
+            : transform.position;
 
         // Shot-down stations are gone, so their spot is free again.
         _placedStations.RemoveAll(station => !station);
@@ -327,7 +340,8 @@ public class WaveManager : MonoBehaviour
             float distance = Random.Range(minSpawnDistance,
                 Mathf.Max(minSpawnDistance, maxSpawnDistance));
             Vector2 spot = centre +
-                           new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * distance;
+                           new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) *
+                           distance;
 
             float gap = GapToNearestStation(spot);
             if (gap >= minGapBetweenStations)
@@ -360,31 +374,11 @@ public class WaveManager : MonoBehaviour
 
     private bool AllSourcesDestroyed()
     {
-        if (_activeSources.Count == 0)
-        {
-            return false;
-        }
-
-        foreach (IWaveEnemySource source in _activeSources)
-        {
-            if (!source.IsDestroyed)
-            {
-                return false;
-            }
-        }
-
-        return true;
+        return _activeSources.Count != 0 &&
+               _activeSources.All(source => source.IsDestroyed);
     }
 
-    private int CountAliveEnemies()
-    {
-        int alive = 0;
-        foreach (IWaveEnemySource source in _activeSources)
-        {
-            alive += source.AliveEnemies;
-        }
-
-        return alive;
-    }
+    private int CountAliveEnemies() =>
+        _activeSources.Sum(source => source.AliveEnemies);
 }
 }

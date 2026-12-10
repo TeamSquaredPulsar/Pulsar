@@ -1,5 +1,7 @@
-﻿using System.Linq;
+﻿// ReSharper disable once RedundantUsingDirective
+using System.Linq;
 using Pulsar.Interactions;
+// ReSharper disable once RedundantUsingDirective
 using UnityEditor;
 using UnityEngine;
 

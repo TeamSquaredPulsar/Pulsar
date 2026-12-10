@@ -12,13 +12,13 @@ public class TileStatsPanel : MonoBehaviour
     private const float k_HiddenAlpha = 0f;
 
     [SerializeField]
-    private CanvasGroup _canvasGroup;
+    private CanvasGroup canvasGroup;
 
     [SerializeField]
-    private TMP_Text _tileNameText;
+    private TMP_Text tileNameText;
 
     [SerializeField]
-    private TMP_Text _statsText;
+    private TMP_Text statsText;
 
     [SerializeField]
     private Vector2 cursorOffset = new(24f, -24f);
@@ -38,8 +38,8 @@ public class TileStatsPanel : MonoBehaviour
         _panelRect = (RectTransform)transform;
         _parentRect = (RectTransform)transform.parent;
         _canvas = GetComponentInParent<Canvas>();
-        _canvasGroup.interactable = false;
-        _canvasGroup.blocksRaycasts = false;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
         Hide();
     }
 
@@ -50,7 +50,7 @@ public class TileStatsPanel : MonoBehaviour
         {
             Refresh();
         } // If not shownTile, and panel visible, hide
-        else if (_canvasGroup.alpha > k_HiddenAlpha)
+        else if (canvasGroup.alpha > k_HiddenAlpha)
         {
             Hide();
         }
@@ -70,7 +70,7 @@ public class TileStatsPanel : MonoBehaviour
 
     private void FollowCursor()
     {
-        if (_canvasGroup.alpha <= k_HiddenAlpha || !CameraData.MainCamera)
+        if (canvasGroup.alpha <= k_HiddenAlpha || !CameraData.MainCamera)
         {
             return;
         }
@@ -92,18 +92,18 @@ public class TileStatsPanel : MonoBehaviour
     {
         _shownTile = tile;
         Refresh();
-        _canvasGroup.alpha = visibleAlpha;
+        canvasGroup.alpha = visibleAlpha;
     }
 
     private void Hide()
     {
         _shownTile = null;
-        _canvasGroup.alpha = k_HiddenAlpha;
+        canvasGroup.alpha = k_HiddenAlpha;
     }
 
     private void Refresh()
     {
-        _tileNameText.text = _shownTile.DisplayName;
+        tileNameText.text = _shownTile.DisplayName;
 
         _builder.Clear();
         foreach ((string label, string value) in _shownTile.GetStats())
@@ -111,7 +111,7 @@ public class TileStatsPanel : MonoBehaviour
             _builder.AppendLine($"{label}: {value}");
         }
 
-        _statsText.text = _builder.ToString();
+        statsText.text = _builder.ToString();
     }
 
     private void OnLooseTileHoverChanged(Tile tile)

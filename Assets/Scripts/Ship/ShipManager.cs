@@ -128,6 +128,7 @@ public class ShipManager : MonoBehaviour, IDamageable
         thrusterManager.GetMaxAngularAccelDeg();
 
     [Button]
+    // ReSharper disable once UnusedMember.Local
     private void DebugKillShip()
     {
         Tile core = (Tile)Core;

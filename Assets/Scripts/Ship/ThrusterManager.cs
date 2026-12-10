@@ -24,7 +24,7 @@ public class ThrusterManager : MonoBehaviour
     [SerializeField]
     private Rigidbody2D rb;
 
-    private const float FloatPointError = 0.001f;
+    private const float k_FloatPointError = 0.001f;
 
     private readonly Dictionary<TileRotation, ThrustAtRotation> _directedThrust
         = new()
@@ -210,7 +210,7 @@ public class ThrusterManager : MonoBehaviour
     //local in the controller or a derived thrust manager for jsut enemies
     public Vector2 GetMaxLocalAccel(Vector2 localDir)
     {
-        if (rb.mass <= FloatPointError)
+        if (rb.mass <= k_FloatPointError)
         {
             return Vector2.zero;
         }
@@ -228,7 +228,7 @@ public class ThrusterManager : MonoBehaviour
 
     public float GetMaxAngularAccelDeg()
     {
-        float inertia = Mathf.Max(FloatPointError, rb.inertia);
+        float inertia = Mathf.Max(k_FloatPointError, rb.inertia);
         return (_curRotThrust / inertia) * Mathf.Rad2Deg;
     }
 

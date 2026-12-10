@@ -45,7 +45,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private float spawnClearance = 1f;
 
     // How many random spots a spawn tries before giving up until the next tick.
-    private const int MaxSpawnAttempts = 8;
+    private const int k_MaxSpawnAttempts = 8;
 
     // Reused for the "is this spot empty?" check (no allocations per spawn).
     private readonly List<Collider2D> _spotHits = new();
@@ -55,14 +55,13 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private int currentPressure;
 
     // The enemies this station sent that are still alive.
-    private readonly List<EnemyController> spawnedEnemies = new();
+    private readonly List<EnemyController> _spawnedEnemies = new();
 
     private Coroutine _spawnRoutine;
 
     // The station is a ship: when its core dies it stops sending enemies,
     // but the enemies it already sent keep fighting.
     private ShipManager _ship;
-    private bool _destroyed;
 
     // Shows the station on the HUD radar (big and in its colour while it spawns).
     private RadarBlip _blip;
@@ -71,13 +70,11 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private float _eliteArrivesAt;
     private bool _eliteSent;
 
-    public StationProfile Profile => profile;
-
     // How far the station's furthest tile reaches (measured when it starts defending).
-    public float Radius { get; private set; }
-    public int CurrentPressure => currentPressure;
-    public bool IsSpawning => _spawnRoutine != null;
-    public bool IsDestroyed => _destroyed;
+    private float _radius;
+    public bool IsDestroyed { get; private set; }
+
+    private bool _isSpawning;
 
     // Enemies this station sent that are still alive (WaveManager waits for 0).
     public int AliveEnemies
@@ -85,7 +82,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         get
         {
             RecalculatePressure();
-            return spawnedEnemies.Count;
+            return _spawnedEnemies.Count;
         }
     }
 
@@ -110,7 +107,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
 
         // A station that was shot down leaves its enemies fighting. Any other
         // switch-off (the scene unloading, a restart) clears them.
-        if (_destroyed)
+        if (IsDestroyed)
         {
             StopSpawning();
         }
@@ -118,19 +115,20 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         {
             ResetStation();
         }
+        StopSpawning();
     }
 
     // The station's core died: no more enemies from it. (ShipManager destroys
     // the station's GameObject right after this.)
     private void HandleStationDestroyed(ShipManager ship)
     {
-        _destroyed = true;
+        IsDestroyed = true;
         StopSpawning();
     }
 
     // Starts the station over. Enemies only come once WaveManager calls
     // StartSpawning.
-    public void BeginDefense()
+    private void BeginDefense()
     {
         ResetStation();
         if (!profile)
@@ -140,7 +138,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
             return;
         }
 
-        Radius = CalculateRadius();
+        _radius = CalculateRadius();
         // The station's own station tiles take its colour too.
         StationTintable.TintAll(gameObject, profile.StationColour);
 
@@ -156,7 +154,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     public void ResetStation()
     {
         StopSpawning();
-        foreach (EnemyController enemy in spawnedEnemies)
+        foreach (EnemyController enemy in _spawnedEnemies)
         {
             if (enemy)
             {
@@ -164,7 +162,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
             }
         }
 
-        spawnedEnemies.Clear();
+        _spawnedEnemies.Clear();
         currentPressure = 0;
         _eliteSent = false;
     }
@@ -172,7 +170,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     // Starts sending enemies, topping them up under MaxPressure.
     public void StartSpawning()
     {
-        if (_spawnRoutine != null || !profile || _destroyed)
+        if (_spawnRoutine != null || !profile || IsDestroyed)
         {
             return;
         }
@@ -191,6 +189,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         }
 
         _eliteArrivesAt = Time.time + profile.EliteDelaySeconds;
+        _isSpawning = true;
         _spawnRoutine = StartCoroutine(SpawnLoop());
         if (_blip)
         {
@@ -206,23 +205,23 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
             _blip.SetActive(false);
         }
 
-        if (_spawnRoutine == null)
+        _isSpawning = false;
+        if (_spawnRoutine != null)
         {
-            return;
+            StopCoroutine(_spawnRoutine);
         }
-
-        StopCoroutine(_spawnRoutine);
-        _spawnRoutine = null;
     }
 
     private IEnumerator SpawnLoop()
     {
         WaitForSeconds wait = new WaitForSeconds(profile.SecondsBetweenSpawns);
-        while (true)
+        while (_isSpawning)
         {
             TrySpawnEnemy();
             yield return wait;
         }
+
+        _spawnRoutine = null;
     }
 
     // Spawns one enemy if one fits the room left under MaxPressure.
@@ -301,7 +300,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
             chosen == profile.EliteEnemy ? RadarBlipKind.Elite : RadarBlipKind.Enemy,
             Color.red);
 
-        spawnedEnemies.Add(enemy);
+        _spawnedEnemies.Add(enemy);
         RecalculatePressure();
         return true;
     }
@@ -314,7 +313,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private int CountAlive(EnemyController prefab)
     {
         int count = 0;
-        foreach (EnemyController enemy in spawnedEnemies)
+        foreach (EnemyController enemy in _spawnedEnemies)
         {
             if (enemy && enemy.Info == prefab.Info)
             {
@@ -330,10 +329,10 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     private bool TryFindSpawnSpot(EnemyController prefab, out Vector2 position, out float angle)
     {
         float checkRadius = EnemyController.CalculateRadius(prefab.transform) + spawnClearance;
-        float spawnRadius = Radius * ringScale + enemySpawnGap;
-        ContactFilter2D solidOnly = new() { useTriggers = false };
+        float spawnRadius = _radius * ringScale + enemySpawnGap;
+        ContactFilter2D solidOnly = new() { useTriggers = false, };
 
-        for (int attempt = 0; attempt < MaxSpawnAttempts; attempt++)
+        for (int attempt = 0; attempt < k_MaxSpawnAttempts; attempt++)
         {
             angle = Random.Range(0f, 360f);
             float radians = angle * Mathf.Deg2Rad;
@@ -371,7 +370,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     // to the ones this station sent.
     private void HandleEnemyDefeated(EnemyController enemy, int points)
     {
-        if (spawnedEnemies.Remove(enemy))
+        if (_spawnedEnemies.Remove(enemy))
         {
             RecalculatePressure();
         }
@@ -381,9 +380,9 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     // Also drops any that were destroyed without announcing it.
     private void RecalculatePressure()
     {
-        spawnedEnemies.RemoveAll(enemy => !enemy);
+        _spawnedEnemies.RemoveAll(enemy => !enemy);
         int total = 0;
-        foreach (EnemyController enemy in spawnedEnemies)
+        foreach (EnemyController enemy in _spawnedEnemies)
         {
             if (enemy.Info)
             {

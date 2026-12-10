@@ -6,11 +6,11 @@ namespace Pulsar.Interactions
 {
 public class Health : MonoBehaviour
 {
-    private const float NoHealth = 0;
-    private const float TenPercent = 0.1f;
-    private const float TwentyFivePercent = 0.25f;
-    private const float FiftyPercent = 0.5f;
-    private const float SeventyFivePercent = 0.75f;
+    private const float k_NoHealth = 0;
+    private const float k_TenPercent = 0.1f;
+    private const float k_TwentyFivePercent = 0.25f;
+    private const float k_FiftyPercent = 0.5f;
+    private const float k_SeventyFivePercent = 0.75f;
 
     [field: SerializeField]
     [Min(1)]
@@ -25,7 +25,7 @@ public class Health : MonoBehaviour
     public float CurrentHealth
     {
         get => currentHealth;
-        private set => currentHealth = Mathf.Clamp(value, NoHealth, MaxHealth);
+        private set => currentHealth = Mathf.Clamp(value, k_NoHealth, MaxHealth);
     }
 
     public HealthState CurrentHealthState { get; private set; }
@@ -50,7 +50,7 @@ public class Health : MonoBehaviour
 
         UpdateHealthState();
 
-        if (CurrentHealth <= NoHealth)
+        if (CurrentHealth <= k_NoHealth)
         {
             DestroyEvent?.Invoke(this);
         }
@@ -83,10 +83,10 @@ public class Health : MonoBehaviour
 
         return healthPerc switch
         {
-            <= TenPercent => HealthState.LessOrEqualTo10Percent,
-            <= TwentyFivePercent => HealthState.LessOrEqualTo25Percent,
-            <= FiftyPercent => HealthState.LessOrEqualTo50Percent,
-            <= SeventyFivePercent => HealthState.LessOrEqualTo75Percent,
+            <= k_TenPercent => HealthState.LessOrEqualTo10Percent,
+            <= k_TwentyFivePercent => HealthState.LessOrEqualTo25Percent,
+            <= k_FiftyPercent => HealthState.LessOrEqualTo50Percent,
+            <= k_SeventyFivePercent => HealthState.LessOrEqualTo75Percent,
             _ => HealthState.FullHealth,
         };
     }

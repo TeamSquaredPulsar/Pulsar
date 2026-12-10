@@ -26,14 +26,14 @@ public class GamePlayUI : MonoBehaviour
     private int score;
 
     private const string k_ScoreString = "Score:";
-    private int currentHighScore;
+    private int _currentHighScore;
 
     private void OnEnable()
     {
         EnemyController.EnemyDefeatedEvent += UpdateScore;
         PlayerController.PlayerLossEvent += OnPlayerLoss;
         SetupScore();
-        currentHighScore = PlayerPrefs.GetInt(UIUtilities.HighScoreKey, 0);
+        _currentHighScore = PlayerPrefs.GetInt(UIUtilities.HighScoreKey, 0);
     }
 
     private void OnDisable()
@@ -60,7 +60,7 @@ public class GamePlayUI : MonoBehaviour
     {
         playerLossObject.SetActive(true);
         finalScoreText.text = $"Final {k_ScoreString} {score}";
-        if (score > currentHighScore)
+        if (score > _currentHighScore)
         {
             PlayerPrefs.SetInt(UIUtilities.HighScoreKey, score);
             PlayerPrefs.Save();
