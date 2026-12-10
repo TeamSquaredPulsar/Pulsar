@@ -264,6 +264,8 @@ MonoBehaviour:
   - {fileID: 2402461002857692903, guid: 1ef1e4ec71f58694687c1a4d1dcfb63c, type: 3}
   - {fileID: 2402461002857692903, guid: 299d41e283e4cf3489719224f243ca9e, type: 3}
   - {fileID: 2402461002857692903, guid: 802829a2fc9e0784dae325791c257b84, type: 3}
+  - {fileID: 1528756407547481263, guid: 5de0fa4a582e54d4cb7fe1c7b73bfa79, type: 3}
+  - {fileID: 1528756407547481263, guid: 29ca8551f8abd3049bafd80656254a96, type: 3}
   blockingLayers:
     serializedVersion: 2
     m_Bits: 4294967295

@@ -26,7 +26,12 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
 
     public bool IsPlacementModeActive { get; set; }
 
+    // While paused, presses that act on the world (shoot, select, rotate a
+    // tile, place) are ignored.
+    public bool IsGameplayPaused { get; private set; }
+
     private Controls _controls;
+    private bool _shootForwarded;
 
     private void Awake()
     {
@@ -46,6 +51,8 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
         }
 
         IsPlacementModeActive = false;
+        IsGameplayPaused = false;
+        _shootForwarded = false;
         InputBindingStore.Changed += ReloadBindings;
         ReloadBindings();
         _controls?.Player.Enable();
@@ -87,6 +94,17 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
         _controls.Player.Enable();
     }
 
+    public void SetGameplayPaused(bool paused)
+    {
+        IsGameplayPaused = paused;
+        if (paused && _shootForwarded)
+        {
+            // Stop shooting when game paused
+            _shootForwarded = false;
+            ShootEvent?.Invoke(false);
+        }
+    }
+
     public void OnMove(InputAction.CallbackContext context)
     {
         if (context.started)
@@ -99,6 +117,11 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
 
     public void OnShoot(InputAction.CallbackContext context)
     {
+        if (IsGameplayPaused)
+        {
+            return;
+        }
+
         if (IsPlacementModeActive)
         {
             if (context.performed)
@@ -109,8 +132,16 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
             return;
         }
 
-        // True on start or performed, false on cancelled.
-        ShootEvent?.Invoke(!context.canceled);
+        if (context.canceled && _shootForwarded)
+        {
+            _shootForwarded = false;
+            ShootEvent?.Invoke(false);
+        }
+        else if (!context.canceled)
+        {
+            _shootForwarded = true;
+            ShootEvent?.Invoke(true);
+        }
     }
 
     public void OnRotate(InputAction.CallbackContext context)
@@ -121,6 +152,11 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
     public void OnSelectTile(InputAction.CallbackContext context)
     {
         if (context.started)
+        {
+            return;
+        }
+
+        if (IsGameplayPaused && !context.canceled)
         {
             return;
         }
@@ -158,7 +194,7 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
 
     public void OnCWRotateSelectedTile(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && !IsGameplayPaused)
         {
             RotateSelectedTileEvent?.Invoke(1);
         }
@@ -166,7 +202,7 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
 
     public void OnCCWRotateSelectedTile(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && !IsGameplayPaused)
         {
             RotateSelectedTileEvent?.Invoke(-1);
         }
