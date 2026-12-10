@@ -16,7 +16,7 @@ public partial class EnemyController : MonoBehaviour
     public static event Action<EnemyController, int> EnemyDefeatedEvent;
 
     public static IReadOnlyCollection<EnemyController> ActiveEnemies =>
-        _activeEnemies;
+        s_ActiveEnemies;
 
     [SerializeField]
     private EnemyInfo enemyInfo;
@@ -24,10 +24,10 @@ public partial class EnemyController : MonoBehaviour
     [SerializeField]
     private ShipManager shipManager;
 
-    private const float MinDistance = 0.001f;
-    private const float TileHalfDiagonal = 0.7071f;
+    private const float k_MinDistance = 0.001f;
+    private const float k_TileHalfDiagonal = 0.7071f;
 
-    private static readonly HashSet<EnemyController> _activeEnemies = new();
+    private static readonly HashSet<EnemyController> s_ActiveEnemies = new();
 
     [SerializeField]
     private Rigidbody2D rb;
@@ -92,11 +92,6 @@ public partial class EnemyController : MonoBehaviour
     [Min(0.01f)]
     [SerializeField]
     private float bleedTickInterval = 1f;
-
-    [Header("Debug (read only)")]
-    [Tooltip("The combat behaviour this enemy kept, and its current state.")]
-    [SerializeField]
-    private string currentBehavior;
 
     private Vector3 _trackedAimDir;
     private float _rangeOffset;
@@ -186,7 +181,6 @@ public partial class EnemyController : MonoBehaviour
             = GetComponents<EnemyCombatBehavior>();
         if (options.Length == 0)
         {
-            currentBehavior = "None (chase and hold)";
             return;
         }
 
@@ -200,7 +194,6 @@ public partial class EnemyController : MonoBehaviour
         }
 
         _behavior.ResetCycle();
-        currentBehavior = _behavior.CurrentStateName;
     }
 
     private void Start()
@@ -213,7 +206,7 @@ public partial class EnemyController : MonoBehaviour
 
         _playerTransform = playerObj.transform;
         Vector2 arrivalDirection = _playerTransform.position - transform.position;
-        if (arrivalDirection.sqrMagnitude > MinDistance * MinDistance)
+        if (arrivalDirection.sqrMagnitude > k_MinDistance * k_MinDistance)
         {
             float arrivalAngle = Mathf.Atan2(arrivalDirection.y,
                 arrivalDirection.x) * Mathf.Rad2Deg - 90f;
@@ -249,7 +242,6 @@ public partial class EnemyController : MonoBehaviour
         {
             _behavior.Tick(this, PlayerController.PlayerPosition,
                 Time.fixedDeltaTime);
-            currentBehavior = _behavior.CurrentStateName;
             return;
         }
 
@@ -269,14 +261,14 @@ public partial class EnemyController : MonoBehaviour
 
     private void OnEnable()
     {
-        _activeEnemies.Add(this);
+        s_ActiveEnemies.Add(this);
         CheckBleedOut();
     }
 
     private void OnDisable()
     {
         EndWarpIn();
-        _activeEnemies.Remove(this);
+        s_ActiveEnemies.Remove(this);
         StopBleedOut();
     }
 
@@ -341,7 +333,7 @@ public partial class EnemyController : MonoBehaviour
         StopBleedOut();
 
         //Game manager will use this for score
-        EnemyDefeatedEvent?.Invoke(this, enemyInfo.PressureScore);
+        EnemyDefeatedEvent?.Invoke(this, enemyInfo.pressureScore);
     }
 
     private void GetPlayerDirection(out Vector3 dirToPlayer, out float distance)
@@ -355,7 +347,7 @@ public partial class EnemyController : MonoBehaviour
          */
         toPlayer.z = 0;
         distance = toPlayer.magnitude;
-        dirToPlayer = distance > MinDistance
+        dirToPlayer = distance > k_MinDistance
             ? toPlayer / distance
             : transform.up;
     }
@@ -369,7 +361,7 @@ public partial class EnemyController : MonoBehaviour
             Vector3 offset
                 = ship.InverseTransformPoint(tile.transform.position);
             offset.z = 0;
-            radius = Mathf.Max(radius, offset.magnitude + TileHalfDiagonal);
+            radius = Mathf.Max(radius, offset.magnitude + k_TileHalfDiagonal);
         }
 
         return radius;
@@ -409,7 +401,7 @@ public partial class EnemyController : MonoBehaviour
     // Tools for the combat behaviours (Fighter, Bombard, Orbit).
 
     public static Vector2 Direction(Vector2 v) =>
-        v.sqrMagnitude > MinDistance * MinDistance
+        v.sqrMagnitude > k_MinDistance * k_MinDistance
             ? v.normalized
             : Vector2.zero;
 

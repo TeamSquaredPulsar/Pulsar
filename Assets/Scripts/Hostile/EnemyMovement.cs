@@ -9,27 +9,27 @@ public partial class EnemyController
 {
     private class EnemyMovement
     {
-        private const float MaxWeaveOffset = 10f;
+        private const float k_MaxWeaveOffset = 10f;
 
         // Two far-apart rows of the noise, so sideways and in-out drift
         // don't move in lockstep.
-        private const float SidewaysNoiseRow = 0f;
+        private const float k_SidewaysNoiseRow = 0f;
 
-        private const float InOutNoiseRow = 57.3f;
+        private const float k_InOutNoiseRow = 57.3f;
 
         // Deadzone so rear-thruster ships don't spin 180° over tiny position errors.
-        private const float ArrivalPositionDeadzone = 0.35f;
-        private const float ArrivalSpeedDeadzone = 0.35f;
+        private const float k_ArrivalPositionDeadzone = 0.35f;
+        private const float k_ArrivalSpeedDeadzone = 0.35f;
 
         private readonly EnemyController _controller;
 
-        private readonly PIDController _moveXPID = new();
-        private readonly PIDController _moveYPID = new();
+        private readonly PIDController _xMovePID = new();
+        private readonly PIDController _yMovePID = new();
         private readonly PIDController _turnPID = new();
 
         private float _weaveOffset;
 
-        private ContactFilter2D _obstacleFilter;
+        private readonly ContactFilter2D _obstacleFilter;
         private readonly List<RaycastHit2D> _aheadHits = new();
         private readonly List<Collider2D> _nearbyHits = new();
 
@@ -54,13 +54,13 @@ public partial class EnemyController
             _controller = controller;
 
             // Solid colliders only, and never bullets.
-            _obstacleFilter = new ContactFilter2D { useTriggers = false };
+            _obstacleFilter = new ContactFilter2D { useTriggers = false, };
             _obstacleFilter.SetLayerMask(~LayerMask.GetMask("Projectile"));
         }
 
         public void InitWeaveOffset()
         {
-            _weaveOffset = Random.value * MaxWeaveOffset;
+            _weaveOffset = Random.value * k_MaxWeaveOffset;
         }
 
         public bool TickLaunch()
@@ -90,8 +90,8 @@ public partial class EnemyController
             _controller.rb.linearVelocity = Vector2.zero;
             _controller.rb.angularVelocity = 0f;
             _controller.transform.position = position;
-            _moveXPID.Reset();
-            _moveYPID.Reset();
+            _xMovePID.Reset();
+            _yMovePID.Reset();
             _turnPID.Reset();
         }
 
@@ -125,8 +125,8 @@ public partial class EnemyController
             // offset's length is put back after (at least 1, so the push away
             // still counts while holding position).
             float offsetLength = targetOffset.magnitude;
-            targetOffset = (Vector3)(AvoidObstacles(Direction(targetOffset))
-                                     * Mathf.Max(offsetLength, 1f));
+            targetOffset = AvoidObstacles(Direction(targetOffset))
+                           * Mathf.Max(offsetLength, 1f);
 
             //Finds the position error in local space
             Vector2 localPosErr
@@ -142,37 +142,37 @@ public partial class EnemyController
             Vector2 maxBrake
                 = _controller.shipManager.GetMaxLocalAccel(curBrakeStrength);
 
-            float brakeScaleX = maxBrake.x > MinDistance
+            float brakeScaleX = maxBrake.x > k_MinDistance
                 ? 1f / Mathf.Sqrt(maxBrake.x)
                 : 1f;
-            float brakeScaleY = maxBrake.y > MinDistance
+            float brakeScaleY = maxBrake.y > k_MinDistance
                 ? 1f / Mathf.Sqrt(maxBrake.y)
                 : 1f;
 
             float dt = Time.fixedDeltaTime;
-            float inputX = _moveXPID.CalculateVelocity(
+            float inputX = _xMovePID.CalculateVelocity(
                 _controller.movePID, dt, localPosErr.x,
                 localVel.x * brakeScaleX);
-            float inputY = _moveYPID.CalculateVelocity(
+            float inputY = _yMovePID.CalculateVelocity(
                 _controller.movePID, dt, localPosErr.y,
                 localVel.y * brakeScaleY);
 
             _controller.shipManager.Move(new Vector2(inputX, inputY));
         }
 
-        public void MoveTo(Vector2 worldPos, Vector2 aimDirection)
+        private void MoveTo(Vector2 worldPos, Vector2 aimDirection)
         {
             Vector2 toPos = worldPos - _controller.Position;
             Vector2 separation = CalculateSeparation() *
                                  _controller.enemyInfo.separationStrength;
 
-            if (toPos.magnitude <= ArrivalPositionDeadzone &&
+            if (toPos.magnitude <= k_ArrivalPositionDeadzone &&
                 _controller.rb.linearVelocity.magnitude <=
-                ArrivalSpeedDeadzone &&
-                separation.sqrMagnitude < MinDistance * MinDistance)
+                k_ArrivalSpeedDeadzone &&
+                separation.sqrMagnitude < k_MinDistance * k_MinDistance)
             {
                 Vector2 avoid = AvoidObstacles(Vector2.zero);
-                if (avoid.sqrMagnitude < MinDistance * MinDistance)
+                if (avoid.sqrMagnitude < k_MinDistance * k_MinDistance)
                 {
                     _controller.shipManager.Move(Vector2.zero);
                     Face(aimDirection);
@@ -201,11 +201,11 @@ public partial class EnemyController
             float t = Time.time * _controller.enemyInfo.weaveFrequency +
                       _weaveOffset;
             Vector3 sideways = Vector3.Cross(Vector3.forward, dirToPlayer);
-            Vector3 drift = sideways * SignedNoise(t, SidewaysNoiseRow);
+            Vector3 drift = sideways * SignedNoise(t, k_SidewaysNoiseRow);
 
             if (holdingPosition)
             {
-                drift += dirToPlayer * SignedNoise(t, InOutNoiseRow);
+                drift += dirToPlayer * SignedNoise(t, k_InOutNoiseRow);
                 drift *= _controller.enemyInfo.holdDrift;
             }
 
@@ -213,10 +213,8 @@ public partial class EnemyController
         }
 
         // Perlin noise remapped from about 0..1 to -1..1.
-        private static float SignedNoise(float x, float row)
-        {
-            return Mathf.Clamp(Mathf.PerlinNoise(x, row) * 2f - 1f, -1f, 1f);
-        }
+        private static float SignedNoise(float x, float row) =>
+            Mathf.Clamp(Mathf.PerlinNoise(x, row) * 2f - 1f, -1f, 1f);
 
         private Vector3 CalculateSeparation()
         {
@@ -236,7 +234,7 @@ public partial class EnemyController
                               _controller.enemyInfo.separationPadding;
                 float sqrDistance = offset.sqrMagnitude;
 
-                if (sqrDistance < MinDistance * MinDistance ||
+                if (sqrDistance < k_MinDistance * k_MinDistance ||
                     sqrDistance >= range * range)
                 {
                     continue;
@@ -335,7 +333,7 @@ public partial class EnemyController
             }
         }
 
-        public void ApplyThrustAndRotation(
+        private void ApplyThrustAndRotation(
             Vector2 localThrust,
             Vector2 aimDirection)
         {
@@ -343,7 +341,7 @@ public partial class EnemyController
             float thrustMag = clampedLocal.magnitude;
 
             Vector2 faceDir
-                = aimDirection.sqrMagnitude > MinDistance * MinDistance
+                = aimDirection.sqrMagnitude > k_MinDistance * k_MinDistance
                     ? aimDirection.normalized
                     : aimDirection;
 
@@ -358,8 +356,8 @@ public partial class EnemyController
                 float directionAccel = Mathf.Abs(localDir.x) * availAccel.x +
                                        Mathf.Abs(localDir.y) * availAccel.y;
 
-                //if its faster to rotate or not
-                if (forwardAccel > MinDistance &&
+                //if it's faster to rotate or not
+                if (forwardAccel > k_MinDistance &&
                     directionAccel < forwardAccel * .45f)
                 {
                     Vector2 worldThrustDir =
@@ -383,7 +381,7 @@ public partial class EnemyController
             Face(faceDir);
         }
 
-        //So all functions that try to move actually pass in PID paramaters
+        //So all functions that try to move actually pass in PID parameters
         private Vector2 ComputePIDThrust(Vector3 targetOffsetWorld)
         {
             Vector2 localPosErr =
@@ -401,22 +399,22 @@ public partial class EnemyController
                 = _controller.shipManager.GetMaxLocalAccel(Vector2.up).y;
 
             float effectiveBrakeX
-                = maxBrake.x > MinDistance ? maxBrake.x : forwardAccel;
+                = maxBrake.x > k_MinDistance ? maxBrake.x : forwardAccel;
             float effectiveBrakeY
-                = maxBrake.y > MinDistance ? maxBrake.y : forwardAccel;
+                = maxBrake.y > k_MinDistance ? maxBrake.y : forwardAccel;
 
-            float brakeScaleX = effectiveBrakeX > MinDistance
+            float brakeScaleX = effectiveBrakeX > k_MinDistance
                 ? 1f / Mathf.Sqrt(effectiveBrakeX)
                 : 1f;
-            float brakeScaleY = effectiveBrakeY > MinDistance
+            float brakeScaleY = effectiveBrakeY > k_MinDistance
                 ? 1f / Mathf.Sqrt(effectiveBrakeY)
                 : 1f;
 
             float dt = Time.fixedDeltaTime;
-            float inputX = _moveXPID.CalculateVelocity(
+            float inputX = _xMovePID.CalculateVelocity(
                 _controller.movePID, dt, localPosErr.x,
                 localVel.x * brakeScaleX);
-            float inputY = _moveYPID.CalculateVelocity(
+            float inputY = _yMovePID.CalculateVelocity(
                 _controller.movePID, dt, localPosErr.y,
                 localVel.y * brakeScaleY);
 
@@ -427,7 +425,7 @@ public partial class EnemyController
         // old chase (HandleRotation).
         public void Face(Vector2 direction)
         {
-            if (direction.sqrMagnitude < MinDistance * MinDistance)
+            if (direction.sqrMagnitude < k_MinDistance * k_MinDistance)
             {
                 return;
             }
@@ -454,7 +452,7 @@ public partial class EnemyController
             float speed = velocity.magnitude;
             Vector2 heading = speed > 0.5f
                 ? velocity / speed
-                : desired.sqrMagnitude > MinDistance * MinDistance
+                : desired.sqrMagnitude > k_MinDistance * k_MinDistance
                     ? desired.normalized
                     : _controller.Forward;
             float lookDistance = Mathf.Max(_controller.minLookAhead,
@@ -466,13 +464,13 @@ public partial class EnemyController
             if (TryFindObstacleAhead(heading, lookDistance,
                     out RaycastHit2D hit))
             {
-                float closeness
-                    = 1f - hit.distance / lookDistance; // 0 far .. 1 touching
-                Vector2
-                    away = hit.normal; // points out of the obstacle, toward us
+                // 0=far, 1=touching
+                float closeness = 1f - hit.distance / lookDistance;
+                // points out of the obstacle, toward us
+                Vector2 away = hit.normal;
                 Vector2 tangent = new(-away.y, away.x);
 
-                if (desired.sqrMagnitude < MinDistance * MinDistance)
+                if (desired.sqrMagnitude < k_MinDistance * k_MinDistance)
                 {
                     // Coasting into it with no move of its own: steer to the side.
                     float side = Vector2.Dot(heading, tangent) >= 0f ? 1f : -1f;
@@ -494,7 +492,7 @@ public partial class EnemyController
 
             // Set the wheel for HandleRotation.
             _avoidWeight = Mathf.Clamp01(closestThreat);
-            if (desired.sqrMagnitude > MinDistance * MinDistance)
+            if (desired.sqrMagnitude > k_MinDistance * k_MinDistance)
             {
                 _avoidHeading = desired.normalized;
             }
@@ -533,7 +531,7 @@ public partial class EnemyController
             float lookDistance,
             out RaycastHit2D closest)
         {
-            closest = default;
+            closest = default(RaycastHit2D);
             bool found = false;
             Physics2D.CircleCast(_controller.Position, _controller.Radius,
                 heading, _obstacleFilter,
@@ -578,13 +576,13 @@ public partial class EnemyController
                 Vector2 offset = _controller.Position -
                                  other.ClosestPoint(_controller.Position);
                 float distance = offset.magnitude;
-                if (distance < MinDistance)
+                if (distance < k_MinDistance)
                 {
                     // Our centre is inside it: push away from its middle.
                     offset = _controller.Position -
                              (Vector2)other.bounds.center;
                     distance = offset.magnitude;
-                    if (distance < MinDistance)
+                    if (distance < k_MinDistance)
                     {
                         continue;
                     }

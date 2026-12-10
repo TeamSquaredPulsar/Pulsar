@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Pulsar.UI
 {
@@ -38,7 +37,7 @@ public class Spawner : MonoBehaviour
         {
             useTriggers = false,
             useLayerMask = true,
-            layerMask = blockingLayers
+            layerMask = blockingLayers,
         };
 
         Collider2D[] colliders

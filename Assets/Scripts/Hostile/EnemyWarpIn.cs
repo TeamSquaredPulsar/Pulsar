@@ -4,6 +4,9 @@ using UnityEngine.Rendering;
 
 public partial class EnemyController
 {
+    private static readonly int s_WarpStrength = Shader.PropertyToID("_WarpStrength");
+    private static readonly int s_WarpProgress = Shader.PropertyToID("_WarpProgress");
+
     [SerializeField]
     private bool warpInEnabled = true;
 
@@ -170,10 +173,10 @@ public partial class EnemyController
         _warpPending = false;
         _warpElapsed = 0f;
         Vector2 direction = _playerTransform
-            ? (Vector2)(_playerTransform.position - transform.position)
+            ? _playerTransform.position - transform.position
             : (Vector2)transform.up;
-        _warpDirection = direction.sqrMagnitude > MinDistance * MinDistance
-            ? (Vector3)direction.normalized
+        _warpDirection = direction.sqrMagnitude > k_MinDistance * k_MinDistance
+            ? direction.normalized
             : transform.up;
         _warpRotation = Quaternion.Euler(0f, 0f,
             Mathf.Atan2(_warpDirection.y, _warpDirection.x) * Mathf.Rad2Deg - 90f);
@@ -199,7 +202,7 @@ public partial class EnemyController
             {
                 Source = source,
                 Visual = visual,
-                WasHidden = source.forceRenderingOff
+                WasHidden = source.forceRenderingOff,
             });
             source.forceRenderingOff = true;
         }
@@ -211,16 +214,16 @@ public partial class EnemyController
         // be active before the sprite's visual arrival begins.
         foreach (ThrusterTile thruster in GetComponentsInChildren<ThrusterTile>(true))
         {
-            foreach (ParticleSystemRenderer renderer in
+            foreach (ParticleSystemRenderer particleRenderer in
                      thruster.GetComponentsInChildren<ParticleSystemRenderer>(true))
             {
                 _warpThrusters.Add(new WarpThruster
                 {
-                    Renderer = renderer,
-                    Particles = renderer.GetComponent<ParticleSystem>(),
-                    WasHidden = renderer.forceRenderingOff
+                    Renderer = particleRenderer,
+                    Particles = particleRenderer.GetComponent<ParticleSystem>(),
+                    WasHidden = particleRenderer.forceRenderingOff,
                 });
-                renderer.forceRenderingOff = true;
+                particleRenderer.forceRenderingOff = true;
             }
         }
     }
@@ -284,10 +287,10 @@ public partial class EnemyController
             vertices = new[]
             {
                 new Vector3(-0.5f, -0.5f), new Vector3(0.5f, -0.5f),
-                new Vector3(-0.5f, 0.5f), new Vector3(0.5f, 0.5f)
+                new Vector3(-0.5f, 0.5f), new Vector3(0.5f, 0.5f),
             },
-            uv = new[] { Vector2.zero, Vector2.right, Vector2.up, Vector2.one },
-            triangles = new[] { 0, 2, 1, 2, 3, 1 }
+            uv = new[] { Vector2.zero, Vector2.right, Vector2.up, Vector2.one, },
+            triangles = new[] { 0, 2, 1, 2, 3, 1, },
         };
         _warpDistortionMesh.RecalculateBounds();
         ripple.AddComponent<MeshFilter>().sharedMesh = _warpDistortionMesh;
@@ -317,8 +320,8 @@ public partial class EnemyController
         _warpDistortion.localScale = new Vector3(
             diameter / Mathf.Max(0.001f, Mathf.Abs(parentScale.x)),
             diameter * length / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)), 1f);
-        _warpDistortionProperties.SetFloat("_WarpStrength", warpDistortionStrength);
-        _warpDistortionProperties.SetFloat("_WarpProgress", progress);
+        _warpDistortionProperties.SetFloat(s_WarpStrength, warpDistortionStrength);
+        _warpDistortionProperties.SetFloat(s_WarpProgress, progress);
         _warpDistortionRenderer.SetPropertyBlock(_warpDistortionProperties);
     }
 

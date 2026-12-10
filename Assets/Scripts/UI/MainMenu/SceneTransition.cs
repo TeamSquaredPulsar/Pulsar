@@ -6,19 +6,19 @@ namespace Pulsar.UI
 {
 public class SceneTransition : MonoBehaviour
 {
-    [SerializeField, Min(0f)] private float fadeDuration = 0.35f;
+    [SerializeField][Min(0f)] private float fadeDuration = 0.35f;
 
-    public static SceneTransition Instance { get; private set; }
+    private static SceneTransition s_instance;
 
     private CanvasGroup _overlayGroup;
     private bool _isTransitioning;
 
-    public static bool IsTransitioning => Instance != null && Instance._isTransitioning;
+    private static bool IsTransitioning => s_instance != null && s_instance._isTransitioning;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Initialize()
     {
-        if (Instance == null)
+        if (s_instance == null)
         {
             Create();
         }
@@ -26,13 +26,13 @@ public class SceneTransition : MonoBehaviour
 
     private void Awake()
     {
-        if (Instance != null && Instance != this)
+        if (s_instance != null && s_instance != this)
         {
             Destroy(gameObject);
             return;
         }
 
-        Instance = this;
+        s_instance = this;
         DontDestroyOnLoad(gameObject);
         _overlayGroup = GetComponent<CanvasGroup>();
         _overlayGroup.alpha = 0f;
@@ -42,12 +42,12 @@ public class SceneTransition : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (Instance == this)
+        if (s_instance == this)
         {
-            Instance = null;
+            s_instance = null;
         }
     }
-    
+
     public static async Task Run(Func<Task> loadScene)
     {
         if (IsTransitioning)
@@ -55,18 +55,18 @@ public class SceneTransition : MonoBehaviour
             return;
         }
 
-        if (Instance == null)
+        if (s_instance == null)
         {
             Create();
         }
 
-        if (Instance == null)
+        if (s_instance == null)
         {
             await loadScene();
             return;
         }
 
-        await Instance.Transition(loadScene);
+        await s_instance.Transition(loadScene);
     }
 
     private static void Create()

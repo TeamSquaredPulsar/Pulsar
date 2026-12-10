@@ -11,7 +11,7 @@ public struct PIDParams
      * Proportional output of the current error, AKA where its going,
      * higher means faster response time
      * Expected range, 0.1 to 100
-     * too low it doesnt reach its point, too passes the point and oscillates
+     * too low it doesn't reach its point, too passes the point and oscillates
      */
     [Tooltip("Acceleration intensity")]
     [Min(0.1f)]
@@ -43,14 +43,14 @@ public struct PIDParams
      */
     [Tooltip("Prevent integral accumulation")]
     [Min(1f)]
-    public float IntegralWindup;
+    public float integralWindup;
 
     public PIDParams(float kP, float kD, float kI, float integralWindup = 1f)
     {
         this.kP = kP;
         this.kD = kD;
         this.kI = kI;
-        this.IntegralWindup = integralWindup;
+        this.integralWindup = integralWindup;
     }
 }
 
@@ -75,7 +75,7 @@ public class PIDController
             return 0f;
         }
 
-        CalcIntegral(error * deltaTime, p.IntegralWindup);
+        CalcIntegral(error * deltaTime, p.integralWindup);
 
         float deriv = _hasOldError ? (error - _oldError) / deltaTime : 0f;
         _oldError = error;
@@ -96,7 +96,7 @@ public class PIDController
             return 0f;
         }
 
-        CalcIntegral(error * deltaTime, p.IntegralWindup);
+        CalcIntegral(error * deltaTime, p.integralWindup);
 
         float deriv = -currentVelocity;
         _oldError = error;

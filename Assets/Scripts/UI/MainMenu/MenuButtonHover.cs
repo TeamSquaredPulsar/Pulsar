@@ -7,9 +7,9 @@ namespace Pulsar.UI
     [RequireComponent(typeof(Button), typeof(Animator))]
     public class MenuButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     {
-        private static readonly int DefaultState = Animator.StringToHash("Base Layer.ButtonAnimDefault");
-        private static readonly int HoverInState = Animator.StringToHash("Base Layer.ButtonAnimIn");
-        private static readonly int HoverOutState = Animator.StringToHash("Base Layer.ButtonAnimOut");
+        private static readonly int s_DefaultState = Animator.StringToHash("Base Layer.ButtonAnimDefault");
+        private static readonly int s_HoverInState = Animator.StringToHash("Base Layer.ButtonAnimIn");
+        private static readonly int s_HoverOutState = Animator.StringToHash("Base Layer.ButtonAnimOut");
 
         private Button _button;
         private Animator _animator;
@@ -29,7 +29,7 @@ namespace Pulsar.UI
 
             if (_animator.isActiveAndEnabled)
             {
-                _animator.Play(DefaultState, 0, 0f);
+                _animator.Play(s_DefaultState, 0, 0f);
             }
         }
 
@@ -52,8 +52,8 @@ namespace Pulsar.UI
             }
 
             AnimatorStateInfo current = _animator.GetCurrentAnimatorStateInfo(0);
-            int previousState = hover ? HoverOutState : HoverInState;
-            int nextState = hover ? HoverInState : HoverOutState;
+            int previousState = hover ? s_HoverOutState : s_HoverInState;
+            int nextState = hover ? s_HoverInState : s_HoverOutState;
 
             // The clips play opposite directions, so mirror the time to reverse from the current pose.
             float startTime = current.fullPathHash == previousState ? 1f - Mathf.Clamp01(current.normalizedTime) : 0f;

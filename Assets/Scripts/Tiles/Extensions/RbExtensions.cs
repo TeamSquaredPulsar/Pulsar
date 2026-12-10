@@ -27,11 +27,11 @@ public static class RbExtensions
         original.bodyType = RigidbodyType2D.Dynamic;
         original.constraints = RigidbodyConstraints2D.None;
         original.gravityScale = 0f;
-        original.linearDamping = rbInfo.LinearDamping;
-        original.angularDamping = rbInfo.AngularDamping;
+        original.linearDamping = rbInfo.linearDamping;
+        original.angularDamping = rbInfo.angularDamping;
         original.linearVelocity = velocity;
         original.angularVelocity = angularVelocity;
-        original.mass = rbInfo.Mass;
+        original.mass = rbInfo.mass;
         return original;
     }
 }

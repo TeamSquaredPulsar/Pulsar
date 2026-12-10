@@ -14,13 +14,13 @@ public static class GameSettingsStore
 
     public static event Action<bool, Vector2Int> ScreenChanged;
 
-    private static GameSettings _current;
+    private static GameSettings s_current;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetOnPlay()
     {
         Application.quitting -= Save;
-        _current = null;
+        s_current = null;
         ScreenChanged = null;
     }
 
@@ -35,12 +35,12 @@ public static class GameSettingsStore
     {
         get
         {
-            if (_current == null)
+            if (s_current == null)
             {
                 Load();
             }
 
-            return _current;
+            return s_current;
         }
     }
 
@@ -63,7 +63,7 @@ public static class GameSettingsStore
         }
 
         loaded.Normalize();
-        _current = loaded;
+        s_current = loaded;
         Apply();
         Save();
     }
@@ -78,16 +78,16 @@ public static class GameSettingsStore
 
     public static void Save()
     {
-        if (_current == null)
+        if (s_current == null)
         {
             return;
         }
 
-        _current.Normalize();
+        s_current.Normalize();
         try
         {
             Directory.CreateDirectory(Application.persistentDataPath);
-            File.WriteAllText(FilePath, JsonUtility.ToJson(_current, true));
+            File.WriteAllText(FilePath, JsonUtility.ToJson(s_current, true));
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
@@ -97,7 +97,7 @@ public static class GameSettingsStore
 
     public static void Apply()
     {
-        if (_current == null)
+        if (s_current == null)
         {
             Load();
             return;
@@ -107,7 +107,7 @@ public static class GameSettingsStore
         GameSettings settings = Current;
         AudioManager.SetVolume(VolumeChannel.Master, settings.masterVolume);
         AudioManager.SetVolume(VolumeChannel.Music, settings.musicVolume);
-        AudioManager.SetVolume(VolumeChannel.SFX, settings.sfxVolume);
+        AudioManager.SetVolume(VolumeChannel.Sfx, settings.sfxVolume);
     }
 
     private static void ApplyDisplay()
@@ -152,7 +152,7 @@ public static class GameSettingsStore
         GameSettings settings = Current;
         settings.sfxVolume = volume;
         settings.Normalize();
-        AudioManager.SetVolume(VolumeChannel.SFX, volume);
+        AudioManager.SetVolume(VolumeChannel.Sfx, volume);
     }
 }
 }

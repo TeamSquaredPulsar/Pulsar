@@ -14,7 +14,7 @@ namespace Pulsar.Stations
 [RequireComponent(typeof(SpriteRenderer))]
 public class StationTintable : MonoBehaviour
 {
-    private static readonly int StationTintId = Shader.PropertyToID("_StationTint");
+    private static readonly int s_StationTintId = Shader.PropertyToID("_StationTint");
 
     [SerializeField]
     private SpriteRenderer spriteRenderer;
@@ -41,7 +41,7 @@ public class StationTintable : MonoBehaviour
         Tint = tint;
         _block ??= new MaterialPropertyBlock();
         spriteRenderer.GetPropertyBlock(_block);
-        _block.SetColor(StationTintId, tint);
+        _block.SetColor(s_StationTintId, tint);
         spriteRenderer.SetPropertyBlock(_block);
     }
 
