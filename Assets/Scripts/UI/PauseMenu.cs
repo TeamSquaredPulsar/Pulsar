@@ -15,7 +15,7 @@ public class PauseMenu : MonoBehaviour
     [SerializeField]
     private GameObject pausePanel;
 
-    private bool _isPaused;
+    private bool IsPaused => input.IsGameplayPaused;
 
     private void OnEnable()
     {
@@ -38,12 +38,12 @@ public class PauseMenu : MonoBehaviour
         }
 
         // If an object is being placed, Esc cancels that first.
-        if (!_isPaused && input && input.IsPlacementModeActive)
+        if (!IsPaused && input && input.IsPlacementModeActive)
         {
             return;
         }
 
-        SetPaused(!_isPaused);
+        SetPaused(!IsPaused);
     }
 
     // Button hooks
@@ -62,12 +62,9 @@ public class PauseMenu : MonoBehaviour
 
     private void SetPaused(bool paused)
     {
-        _isPaused = paused;
         Time.timeScale = paused ? 0f : 1f;
-        if (input)
-        {
-            input.SetGameplayPaused(paused);
-        }
+
+        input.SetGameplayPaused(paused);
 
         Refresh();
     }
@@ -79,7 +76,7 @@ public class PauseMenu : MonoBehaviour
 
     private void Refresh()
     {
-        pausePanel.SetActive(_isPaused);
+        pausePanel.SetActive(IsPaused);
     }
 }
 }
