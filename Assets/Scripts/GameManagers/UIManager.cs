@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Pulsar
 {
-public class UIManager : Singleton<UIManager>
+public class UIManager: MonoBehaviour
 {
     [SerializeField]
     [field:
@@ -18,11 +18,11 @@ public class UIManager : Singleton<UIManager>
     [SerializeField]
     private Canvas uiCanvas;
 
-    protected override void Awake()
+    protected void Awake()
     {
-        base.Awake();
         CameraData.MainCameraChanged += OnMainCameraChanged;
         StateManager.GameStateChanged += SetUIMode;
+        SetUIMode();
     }
 
     private void OnDestroy()
@@ -34,6 +34,11 @@ public class UIManager : Singleton<UIManager>
     private void OnMainCameraChanged(Camera cam)
     {
         uiCanvas.worldCamera = cam;
+    }
+
+    private void SetUIMode()
+    {
+        SetUIMode(StateManager.CurrentState);
     }
 
     private void SetUIMode(GameState state)
