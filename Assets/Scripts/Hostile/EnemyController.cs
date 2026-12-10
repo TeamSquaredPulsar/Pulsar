@@ -333,7 +333,7 @@ public partial class EnemyController : MonoBehaviour
         StopBleedOut();
 
         //Game manager will use this for score
-        EnemyDefeatedEvent?.Invoke(this, enemyInfo.PressureScore);
+        EnemyDefeatedEvent?.Invoke(this, enemyInfo.pressureScore);
     }
 
     private void GetPlayerDirection(out Vector3 dirToPlayer, out float distance)

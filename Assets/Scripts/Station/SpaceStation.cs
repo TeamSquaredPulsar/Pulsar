@@ -272,11 +272,11 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     // An elite that can ever fit under this station's MaxPressure.
     private bool HasElite =>
         profile.EliteEnemy && profile.EliteEnemy.Info &&
-        profile.EliteEnemy.Info.PressureScore <= profile.MaxPressure;
+        profile.EliteEnemy.Info.pressureScore <= profile.MaxPressure;
 
     // Points kept free for an elite that hasn't arrived yet this wave.
     private int EliteReserve =>
-        HasElite && !_eliteSent ? profile.EliteEnemy.Info.PressureScore : 0;
+        HasElite && !_eliteSent ? profile.EliteEnemy.Info.pressureScore : 0;
 
     // Puts one enemy on the spawn ring at a random angle, nose pointing out.
     // The spot has to be empty (two ships that appear inside each other get
@@ -306,7 +306,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
     }
 
     private static bool Fits(EnemyController prefab, int room) =>
-        prefab && prefab.Info && prefab.Info.PressureScore <= room;
+        prefab && prefab.Info && prefab.Info.pressureScore <= room;
 
     // How many of this enemy type the station has alive. Types are told apart by
     // their stats file (EnemyInfo), so two prefabs sharing one count as one type.
@@ -386,7 +386,7 @@ public class SpaceStation : MonoBehaviour, IWaveEnemySource
         {
             if (enemy.Info)
             {
-                total += enemy.Info.PressureScore;
+                total += enemy.Info.pressureScore;
             }
         }
 
