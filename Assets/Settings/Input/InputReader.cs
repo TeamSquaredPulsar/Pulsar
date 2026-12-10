@@ -140,10 +140,15 @@ public class InputReader : ScriptableObject, IPlayerActions, IInputReader
 
     public void OnMoveCursorGamepad(InputAction.CallbackContext context)
     {
+        Vector2 screenCenter = CameraData.ScreenSize / 2;
         Vector2 input = context.ReadValue<Vector2>();
+        //Input ranges from -1 to 1; we want -0.5 to 0.5
         input /= 2;
+        //Base distance moved off of screen size
         input *= CameraData.ScreenSize;
-        MoveCursorEvent?.Invoke(input);
+        //Add the distance moved from screen center
+        Vector2 pos = screenCenter + input;
+        MoveCursorEvent?.Invoke(pos);
     }
 
     public void OnMoveCursorMouse(InputAction.CallbackContext context)

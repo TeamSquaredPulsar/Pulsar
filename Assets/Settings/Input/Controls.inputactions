@@ -179,7 +179,7 @@
                 {
                     "name": "",
                     "id": "9c093a69-a002-4526-befb-2c27336d41ad",
-                    "path": "<Gamepad>/leftTrigger",
+                    "path": "<Gamepad>/rightTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -267,7 +267,7 @@
                 {
                     "name": "",
                     "id": "4f1fa116-66b3-41ca-8b33-2dbb837a430f",
-                    "path": "<Gamepad>/rightTrigger",
+                    "path": "<Gamepad>/leftTrigger",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -320,6 +320,28 @@
                     "isPartOfComposite": false
                 },
                 {
+                    "name": "1D Axis",
+                    "id": "07dda5a3-4f19-4a0b-b44d-5c91808d1ab0",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CWRotateSelectedTile",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "bff1eae5-4ced-4acb-a8c7-699c1cac3d86",
+                    "path": "<Mouse>/scroll/up",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CWRotateSelectedTile",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
                     "name": "",
                     "id": "6b1c5044-74a1-4770-814c-99e943beee5e",
                     "path": "<Keyboard>/c",
@@ -340,6 +362,28 @@
                     "action": "CCWRotateSelectedTile",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "1D Axis",
+                    "id": "20755665-5976-4c0d-8b84-bdc089546bd6",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CCWRotateSelectedTile",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "positive",
+                    "id": "0fa974c0-b1a2-4c85-95e6-9ab9e847177d",
+                    "path": "<Mouse>/scroll/down",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "CCWRotateSelectedTile",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 }
             ]
         }
