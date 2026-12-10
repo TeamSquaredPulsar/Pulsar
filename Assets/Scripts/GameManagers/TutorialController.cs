@@ -46,18 +46,7 @@ public class TutorialController : MonoBehaviour
     private float childFadeDuration = 0.5f;
 
     [SerializeField]
-    private Color gateCompleteColor = new Color(0.2f, 1f, 0.4f);
-
-    private enum Step
-    {
-        NotStarted = -1,
-        Move = 0,
-        Rotate = 1,
-        AttackEnemy = 2,
-        AttachTile = 3,
-        DetatchTile = 4,
-        Finished = 5,
-    }
+    private Color gateCompleteColor = new (0.2f, 1f, 0.4f);
 
     // private Coroutine _stepFade;
     private readonly List<Tile> _tilesWillBeAttached = new();

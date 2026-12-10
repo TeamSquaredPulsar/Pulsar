@@ -671,10 +671,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 116168343418968963}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 125, y: -56.525}
-  m_SizeDelta: {x: 218, y: 20.11}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2274162563395887164
 CanvasRenderer:
@@ -1776,7 +1776,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &116168343418968963
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1796,7 +1796,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -250, y: 78.58002}
-  m_SizeDelta: {x: 250, y: 78.58}
+  m_SizeDelta: {x: 250, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &9122313004484883993
 CanvasRenderer:
@@ -1860,9 +1860,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 123df4ad03064742b395ed6234649be1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Pulsar.UI::Pulsar.UI.TileStatsPanel
-  _canvasGroup: {fileID: 1489142132129947091}
-  _tileNameText: {fileID: 2965377119045697881}
-  _statsText: {fileID: 439486714237442484}
+  canvasGroup: {fileID: 1489142132129947091}
+  tileNameText: {fileID: 2965377119045697881}
+  statsText: {fileID: 439486714237442484}
   cursorOffset: {x: 24, y: -24}
   visibleAlpha: 0.85
 --- !u!114 &5339529716525453225
@@ -4408,10 +4408,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 116168343418968963}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 125, y: -12}
-  m_SizeDelta: {x: 218, y: 28.47}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &975204028860982317
 CanvasRenderer:

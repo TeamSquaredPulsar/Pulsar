@@ -8,13 +8,15 @@ namespace Pulsar.Audio
 {
 public static class AudioManager
 {
-    public static FmodEvents s_FmodEvents;
+    public static FmodEvents FmodEvents;
 
-    private static readonly List<EventInstance> _eventInstances = new();
+    // ReSharper disable once CollectionNeverQueried.Local
+    private static readonly List<EventInstance> s_EventInstances = new();
 
-    private static readonly List<StudioEventEmitter> _eventEmitters = new();
+    // ReSharper disable once CollectionNeverQueried.Local
+    private static readonly List<StudioEventEmitter> s_EventEmitters = new();
 
-    private static EventInstance _musicEventInstance;
+    private static EventInstance s_musicEventInstance;
 
     public static void PlayOneShot(EventReference sound, Vector3 worldPos)
     {
@@ -23,24 +25,24 @@ public static class AudioManager
 
     public static void StartBGM()
     {
-        if (_musicEventInstance.isValid())
+        if (s_musicEventInstance.isValid())
         {
-            _musicEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
-            _musicEventInstance.release();
+            s_musicEventInstance.stop(STOP_MODE.ALLOWFADEOUT);
+            s_musicEventInstance.release();
         }
 
-        _musicEventInstance = CreateInstance(FmodEvents.Instance.BGM);
-        _musicEventInstance.start();
+        s_musicEventInstance = CreateInstance(FmodEvents.Instance.BGM);
+        s_musicEventInstance.start();
     }
 
     public static void SetVolume(VolumeChannel channel, float volume)
     {
         string channelName = channel switch
         {
-            VolumeChannel.Master    => FmodEventParameterNames.k_MasterVolumeName,
-            VolumeChannel.Music     => FmodEventParameterNames.k_MusicVolumeName,
-            VolumeChannel.SFX       => FmodEventParameterNames.k_SfxVolumeName,
-            _                       => throw new ArgumentOutOfRangeException(nameof(channel), channel, null)
+            VolumeChannel.Master    => FmodEventParameterNames.MasterVolumeName,
+            VolumeChannel.Music     => FmodEventParameterNames.MusicVolumeName,
+            VolumeChannel.Sfx       => FmodEventParameterNames.SfxVolumeName,
+            _                       => throw new ArgumentOutOfRangeException(nameof(channel), channel, null),
         };
         RuntimeManager.StudioSystem.setParameterByName(channelName, volume);
     }
@@ -49,7 +51,7 @@ public static class AudioManager
     {
         EventInstance eventInstance
             = RuntimeManager.CreateInstance(eventReference);
-        _eventInstances.Add(eventInstance);
+        s_EventInstances.Add(eventInstance);
         return eventInstance;
     }
 
@@ -66,7 +68,7 @@ public static class AudioManager
         }
 
         emitter.EventReference = eventReference;
-        _eventEmitters.Add(emitter);
+        s_EventEmitters.Add(emitter);
         return emitter;
     }
 }

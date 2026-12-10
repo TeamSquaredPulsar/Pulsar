@@ -29,13 +29,11 @@ public class GameManager : Singleton<GameManager>
         valueHeader = "Scene")]
     private SerializableDictionary<GameState, SceneReference> scenes = new();
 
-    private int _score;
-
     protected override void Awake()
     {
         base.Awake();
         StateManager.GameStateChanged += OnGameStateChange;
-        AudioManager.s_FmodEvents = fmodEvents;
+        AudioManager.FmodEvents = fmodEvents;
     }
 
     private void Start()

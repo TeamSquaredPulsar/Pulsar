@@ -21,7 +21,7 @@ public class BurstShot : WeaponStrategy
     private int maxBullets = 3;
 
     [SerializeField]
-    private float k_bulletGapTime = 0.1f;
+    private float bulletGapTime = 0.1f;
 
     private const int k_MaxFirePoints = 1;
 
@@ -52,7 +52,7 @@ public class BurstShot : WeaponStrategy
             AudioManager.PlayOneShot(
                 FmodEvents.Instance.ShootLight,
                 firePoints[i % firePoints.Length].position);
-            yield return new WaitForSeconds(k_bulletGapTime);
+            yield return new WaitForSeconds(bulletGapTime);
         }
     }
 }

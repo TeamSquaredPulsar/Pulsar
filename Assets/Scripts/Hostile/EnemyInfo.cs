@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "NewEnemyInfo", menuName = "Pulsar/Enemy Info")]
 public class EnemyInfo : ScriptableObject
@@ -30,15 +29,13 @@ public class EnemyInfo : ScriptableObject
     public float maxAimTrackSpeed = 110f;
 
     [Header("Separation")]
-    public float
-        separationPadding = 1f; // Extra gap kept between the edges of two ships
+    [Tooltip("Extra gap kept between the edges of two ships")]
+    public float separationPadding = 1f;
 
     public float separationStrength = 6f;
 
     [Header("Scoring & Pressure")]
-    [Tooltip(
-        "Points for killing this enemy, and how much pressure it puts on its station's maxPressure.")]
+    [Tooltip("Points for killing this enemy, and how much pressure it puts on its station's maxPressure.")]
     [Min(1)]
-    [FormerlySerializedAs("PointsOnKill")]
-    public int PressureScore = 10;
+    public int pressureScore = 10;
 }

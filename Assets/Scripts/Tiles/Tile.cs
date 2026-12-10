@@ -10,9 +10,9 @@ using UnityEngine;
 [Serializable]
 public struct TileRbInfo
 {
-    public float LinearDamping;
-    public float AngularDamping;
-    public float Mass;
+    public float linearDamping;
+    public float angularDamping;
+    public float mass;
 }
 
 [RequireComponent(typeof(Collider2D),
@@ -54,7 +54,7 @@ public abstract class Tile : MonoBehaviour
 
     [SerializeField]
     [ReadOnly]
-    private TileRbInfo _rbInfo;
+    private TileRbInfo rbInfo;
 
     public Vector2Int Cell { get; private set; }
 
@@ -70,7 +70,7 @@ public abstract class Tile : MonoBehaviour
     public int SortingOrder => spriteRenderer.sortingOrder;
     public SpriteRenderer MainRenderer => spriteRenderer;
 
-    public float Mass => _rbInfo.Mass;
+    public float Mass => rbInfo.mass;
 
     public Color BaseColor => baseColor;
 
@@ -84,11 +84,11 @@ public abstract class Tile : MonoBehaviour
     protected virtual void Awake()
     {
         //Initializing in awake to stop the chance of it being destroyed before caches
-        _rbInfo = new TileRbInfo
+        rbInfo = new TileRbInfo
         {
-            AngularDamping = rigidBody.angularDamping,
-            LinearDamping = rigidBody.linearDamping,
-            Mass = rigidBody.mass,
+            angularDamping = rigidBody.angularDamping,
+            linearDamping = rigidBody.linearDamping,
+            mass = rigidBody.mass,
         };
     }
 
@@ -173,7 +173,7 @@ public abstract class Tile : MonoBehaviour
     {
         Unhighlight();
         spriteRenderer.sortingOrder = k_FloatingSortingOrder;
-        rigidBody.SetFloatRb(Vector2.zero, 0f, _rbInfo);
+        rigidBody.SetFloatRb(Vector2.zero, 0f, rbInfo);
         tileCollider.enabled = true;
         transform.SetParent(null, true);
     }
@@ -208,7 +208,7 @@ public abstract class Tile : MonoBehaviour
             rigidBody = gameObject.AddComponent<Rigidbody2D>();
         }
 
-        rigidBody.SetFloatRb(selectedVel, angularVelocity, _rbInfo);
+        rigidBody.SetFloatRb(selectedVel, angularVelocity, rbInfo);
     }
 
     public void Highlight(Color tint)

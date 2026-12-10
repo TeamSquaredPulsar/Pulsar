@@ -40,7 +40,7 @@ public class OrbitBehavior : EnemyCombatBehavior
     [SerializeField]
     private float leaveRangeFactor = 1.25f;
 
-    private const float MaxArcStepDegrees = 35f;
+    private const float k_MaxArcStepDegrees = 35f;
 
     private State _state = State.Move;
     private float _spotAngle;
@@ -117,8 +117,8 @@ public class OrbitBehavior : EnemyCombatBehavior
                     : _spotAngle;
 
                 float deltaAngle = Mathf.DeltaAngle(currentAngle, _spotAngle);
-                float stepAngle = Mathf.Clamp(deltaAngle, -MaxArcStepDegrees,
-                    MaxArcStepDegrees);
+                float stepAngle = Mathf.Clamp(deltaAngle, -k_MaxArcStepDegrees,
+                    k_MaxArcStepDegrees);
                 float carrotRad = (currentAngle + stepAngle) * Mathf.Deg2Rad;
                 Vector2 carrotPos = target +
                                     new Vector2(Mathf.Cos(carrotRad),

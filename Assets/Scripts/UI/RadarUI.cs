@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Pulsar.Hostile;
 using TMPro;
@@ -461,13 +462,18 @@ public class RadarUI : MonoBehaviour
             _waves = FindAnyObjectByType<WaveManager>();
         }
 
+        if (!_waves)
+        {
+            throw new ArgumentException("Could not find Wave Manager!");
+        }
+
         WaveManager.WavePhase phase = _waves ? _waves.Phase : WaveManager.WavePhase.NotStarted;
         int wave = _waves ? _waves.WaveNumber : 0;
         int number = phase switch
         {
             WaveManager.WavePhase.Waiting or WaveManager.WavePhase.Spawning => _waves.SecondsLeft,
             WaveManager.WavePhase.Clearing => _waves.EnemiesLeft,
-            _ => 0
+            _ => 0,
         };
 
         if (phase == _shownPhase && wave == _shownWave && number == _shownNumber)
@@ -491,7 +497,7 @@ public class RadarUI : MonoBehaviour
             WaveManager.WavePhase.Spawning => ($"{waveTag}<space=10>{waveName}", Clock(number)),
             WaveManager.WavePhase.Clearing => ($"{waveTag}<space=10>CLEAR", $"{number} LEFT"),
             WaveManager.WavePhase.AllCleared => ("ALL WAVES CLEAR", string.Empty),
-            _ => ($"<color=#{dim}>STANDBY</color>", string.Empty)
+            _ => ($"<color=#{dim}>STANDBY</color>", string.Empty),
         };
 
         _readoutLeft.text = left;
@@ -508,7 +514,7 @@ public class RadarUI : MonoBehaviour
             return;
         }
 
-        Vector2[] corners = { new(0f, 1f), new(1f, 1f), new(0f, 0f), new(1f, 0f) };
+        Vector2[] corners = { new(0f, 1f), new(1f, 1f), new(0f, 0f), new(1f, 0f), };
         foreach (Vector2 corner in corners)
         {
             Image bracket = MakeImage("Bracket", _screen, bracketSprite, Color.white);

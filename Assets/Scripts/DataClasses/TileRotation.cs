@@ -13,11 +13,11 @@ public enum TileRotation
 public static class TileRotationExtensions
 {
     private const int k_FullCircleDegrees = 360;
-    private static readonly int CircleSteps = k_FullCircleDegrees / Enum.GetNames(typeof(TileRotation))
+    private static readonly int s_CircleSteps = k_FullCircleDegrees / Enum.GetNames(typeof(TileRotation))
         .Length;
     public static TileRotation ToTileRotation(this float rotDegrees)
     {
-        int steps = Mathf.RoundToInt(rotDegrees / CircleSteps);
+        int steps = Mathf.RoundToInt(rotDegrees / s_CircleSteps);
         return steps.ToTileRotation();
     }
 
