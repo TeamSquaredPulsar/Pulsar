@@ -1,6 +1,6 @@
 using Audune.Utils.Dictionary;
 using Pulsar.DataClasses;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Interfaces;
 using UnityEngine;
 
 public class CoreTile : Tile, IThrustable, IShipCore

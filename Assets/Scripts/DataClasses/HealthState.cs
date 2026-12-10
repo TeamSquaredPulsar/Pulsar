@@ -1,4 +1,4 @@
-namespace Pulsar.Interactions
+namespace Pulsar.DataClasses
 {
 public enum HealthState
 {

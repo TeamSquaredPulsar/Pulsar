@@ -4,7 +4,7 @@ using FMODUnity;
 using Pulsar.Audio;
 using UnityEngine;
 
-namespace Pulsar.Hazards
+namespace Pulsar.Interactions.Hazards
 {
 /// <summary>
 ///     Represents a Projectile

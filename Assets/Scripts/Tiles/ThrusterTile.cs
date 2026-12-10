@@ -5,7 +5,7 @@ using FMOD.Studio;
 using FMODUnity;
 using Pulsar.Audio;
 using Pulsar.DataClasses;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Interfaces;
 using UnityEngine;
 
 [RequireComponent(typeof(StudioEventEmitter))]

@@ -1,7 +1,7 @@
 using System;
 using System.Collections;
 using Pulsar.DataClasses;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Interfaces;
 using Pulsar.Player;
 using Pulsar.Settings.Input;
 using Pulsar.Utilities;

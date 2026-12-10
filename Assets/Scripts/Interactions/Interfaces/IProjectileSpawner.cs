@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Pulsar.Weapons
+namespace Pulsar.Interactions.Interfaces
 {
 public interface IProjectileSpawner
 {

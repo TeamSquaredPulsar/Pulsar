@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Pulsar.Interfaces
+namespace Pulsar.Interactions.Interfaces
 {
 /// <summary>
 /// Interface for any tile that wants to count as a ship core.

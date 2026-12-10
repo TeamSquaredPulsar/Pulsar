@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Pulsar.Interfaces
+namespace Pulsar.Interactions.Interfaces
 {
 public interface IDamageable
 {

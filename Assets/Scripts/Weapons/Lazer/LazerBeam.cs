@@ -1,6 +1,6 @@
 ﻿using System;
-using Pulsar.Hazards;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Hazards;
+using Pulsar.Interactions.Interfaces;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -69,7 +69,7 @@ public class LazerBeam : MonoBehaviour
     [Range(0.05f, 1f)]
     private float sourceCalmFraction = 0.3f;
 
-    // This is for an effect at the firepoint, im using glow
+    // This is for an effect at the firepoint, I'm using glow
     [SerializeField]
     private ParticleSystem sourceEffect;
 

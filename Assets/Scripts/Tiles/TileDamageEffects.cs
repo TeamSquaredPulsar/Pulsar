@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using Pulsar.Interactions;
+using Pulsar.DataClasses;
 using UnityEngine;
 
 namespace Pulsar.Tiles

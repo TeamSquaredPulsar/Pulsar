@@ -1,8 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;
-using Pulsar.Hazards;
-using Pulsar.Interactions;
+using Pulsar.DataClasses;
+using Pulsar.Interactions.Hazards;
+using Pulsar.Interactions.Interfaces;
 using Pulsar.Weapons.Strategies;
 using UnityEngine;
 using UnityEngine.Serialization;

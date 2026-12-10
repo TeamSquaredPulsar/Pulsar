@@ -1,5 +1,5 @@
 using System.Collections;
-using Pulsar.Interactions;
+using Pulsar.DataClasses;
 using UnityEngine;
 
 [RequireComponent(typeof(SpriteRenderer))]

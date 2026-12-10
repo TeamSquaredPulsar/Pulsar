@@ -1,8 +1,8 @@
-﻿using Pulsar.DataClasses;
-using UnityEngine;
+﻿using UnityEngine;
 using Audune.Utils.Dictionary;
+using Pulsar.DataClasses;
 
-namespace Pulsar.Interfaces
+namespace Pulsar.Interactions.Interfaces
 {
 /// <summary>
 /// Interface for any tile that can apply thrust to a rigidbody.
