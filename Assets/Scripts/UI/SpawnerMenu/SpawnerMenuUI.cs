@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Pulsar.Settings.Input;
 using TMPro;
 using UnityEngine;
@@ -8,7 +9,9 @@ using UnityEngine.UI;
 
 namespace Pulsar.UI
 {
-public class SpawnerMenuUI : MonoBehaviour
+public class SpawnerMenuUI : MonoBehaviour,
+    IPointerEnterHandler,
+    IPointerExitHandler
 {
     [Header("Input")]
     [SerializeField]
@@ -47,6 +50,7 @@ public class SpawnerMenuUI : MonoBehaviour
     private Spawner _activeSpawner;
     private GameObject _selectedPrefab;
     private GameObject _previewRoot;
+    private bool _overUI;
 
     private readonly List<SpriteRenderer> _previewRenderers
         = new List<SpriteRenderer>();
@@ -169,9 +173,7 @@ public class SpawnerMenuUI : MonoBehaviour
             );
         }
 
-        bool overUI = EventSystem.current &&
-                      EventSystem.current.IsPointerOverGameObject();
-        _canPlaceCurrent = !overUI &&
+        _canPlaceCurrent = !_overUI &&
                            _activeSpawner.CanSpawnAt(_selectedPrefab,
                                _cursorWorldPos, _previewRotationZ);
 
@@ -303,13 +305,21 @@ public class SpawnerMenuUI : MonoBehaviour
 
     private void UpdatePreviewTint(Color tint)
     {
-        for (int i = 0; i < _previewRenderers.Count; i++)
+        foreach (SpriteRenderer spriteRenderer in
+                 _previewRenderers.Where(spriteRenderer => spriteRenderer))
         {
-            if (_previewRenderers[i])
-            {
-                _previewRenderers[i].color = tint;
-            }
+            spriteRenderer.color = tint;
         }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        _overUI = true;
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        _overUI = false;
     }
 }
 }
