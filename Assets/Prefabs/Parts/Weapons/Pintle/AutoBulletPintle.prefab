@@ -163,7 +163,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -4160512527206970603, guid: 9141fe4656a2ff0468c29dd7d8bb3239, type: 3}
-      propertyPath: 'firePoints.Array.data[0]'
+      propertyPath: firePoints.Array.data[0]
       value: 
       objectReference: {fileID: 5136816856388833768}
     - target: {fileID: -4160512527206970603, guid: 9141fe4656a2ff0468c29dd7d8bb3239, type: 3}
@@ -183,7 +183,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -4160512527206970603, guid: 9141fe4656a2ff0468c29dd7d8bb3239, type: 3}
-      propertyPath: '<FirePoints>k__BackingField.Array.data[0]'
+      propertyPath: <FirePoints>k__BackingField.Array.data[0]
       value: 
       objectReference: {fileID: 5136816856388833768}
     - target: {fileID: 1923082867568248035, guid: 9141fe4656a2ff0468c29dd7d8bb3239, type: 3}
