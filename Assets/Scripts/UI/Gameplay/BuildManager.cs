@@ -4,11 +4,15 @@ using Pulsar.DataClasses;
 using Pulsar.Interactions.Interfaces;
 using Pulsar.Player;
 using Pulsar.Settings.Input;
+using Pulsar.Tiles;
 using Pulsar.Utilities;
 using UnityEngine;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Manages tile selection, rotation, attachment, and timed detachment, along with the radial menu and ghost preview.
+/// </summary>
 public class BuildManager : MonoBehaviour
 {
     [Header("References")]

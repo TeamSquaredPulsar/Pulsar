@@ -4,6 +4,7 @@ using Pulsar.Audio;
 using Pulsar.DataClasses;
 using Pulsar.Settings.Input;
 using Pulsar.Ship;
+using Pulsar.Tiles;
 using UnityEngine;
 
 namespace Pulsar.Player

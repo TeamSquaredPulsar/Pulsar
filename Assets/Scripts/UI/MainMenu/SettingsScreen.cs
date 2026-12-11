@@ -8,17 +8,38 @@ using UnityEngine.UI;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Connects settings controls to resolution, fullscreen, and audio preferences,
+/// and opens the key rebinding screen.
+/// </summary>
 public class SettingsScreen : MonoBehaviour
 {
-    [SerializeField] private MainMenu mainMenu;
-    [SerializeField] private Button backButton;
-    [SerializeField] private Slider volumeSlider;
-    [SerializeField] private Toggle fullscreenToggle;
-    [SerializeField] private TMP_Dropdown resolutionDropdown;
-    [SerializeField] private Slider musicVolumeSlider;
-    [SerializeField] private Slider vfxVolumeSlider;
-    [SerializeField] private Button keybindingButton;
-    [SerializeField] private ControlsScreen controlsScreen;
+    [SerializeField]
+    private MainMenu mainMenu;
+
+    [SerializeField]
+    private Button backButton;
+
+    [SerializeField]
+    private Slider volumeSlider;
+
+    [SerializeField]
+    private Toggle fullscreenToggle;
+
+    [SerializeField]
+    private TMP_Dropdown resolutionDropdown;
+
+    [SerializeField]
+    private Slider musicVolumeSlider;
+
+    [SerializeField]
+    private Slider vfxVolumeSlider;
+
+    [SerializeField]
+    private Button keybindingButton;
+
+    [SerializeField]
+    private ControlsScreen controlsScreen;
 
     private void OnEnable()
     {
@@ -95,13 +116,16 @@ public class SettingsScreen : MonoBehaviour
 
     private void RefreshResolutionDropdown()
     {
-        List<string> options = new List<string>(GameSettings.Resolutions.Length);
-        options.AddRange(GameSettings.Resolutions.Select(resolution => $"{resolution.x} x {resolution.y}"));
+        List<string> options
+            = new List<string>(GameSettings.Resolutions.Length);
+        options.AddRange(GameSettings.Resolutions.Select(resolution =>
+            $"{resolution.x} x {resolution.y}"));
 
         resolutionDropdown.ClearOptions();
         resolutionDropdown.AddOptions(options);
         resolutionDropdown.interactable = options.Count > 0;
-        int index = Array.IndexOf(GameSettings.Resolutions, GameSettingsStore.Current.resolution);
+        int index = Array.IndexOf(GameSettings.Resolutions,
+            GameSettingsStore.Current.resolution);
         resolutionDropdown.SetValueWithoutNotify(Mathf.Max(0, index));
         resolutionDropdown.RefreshShownValue();
     }

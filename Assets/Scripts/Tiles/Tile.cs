@@ -6,6 +6,12 @@ using Pulsar.DataClasses;
 using Pulsar.Tiles.Extensions;
 using UnityEngine;
 
+namespace Pulsar.Tiles
+{
+/// <summary>
+/// Stores the Rigidbody information of the tile when its created so we can
+/// enable/disable or destroy/create the rigidbody as required.
+/// </summary>
 [Serializable]
 public struct TileRbInfo
 {
@@ -14,6 +20,10 @@ public struct TileRbInfo
     public float mass;
 }
 
+/// <summary>
+/// Defines shared tile behaviour, including attachment, release,
+/// connectivity, highlighting, and damage handling.
+/// </summary>
 [RequireComponent(typeof(Collider2D),
     typeof(SpriteRenderer),
     typeof(Health)),]
@@ -239,4 +249,5 @@ public abstract class Tile : MonoBehaviour
         target.color = spriteRenderer.color;
         target.sortingLayerID = spriteRenderer.sortingLayerID;
     }
+}
 }

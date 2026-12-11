@@ -4,11 +4,15 @@ using System.Linq;
 using JetBrains.Annotations;
 using Pulsar.DataClasses;
 using Pulsar.Interactions.Interfaces;
+using Pulsar.Tiles;
 using Pulsar.Utilities;
 using UnityEngine;
 
 namespace Pulsar.Ship.Data
 {
+/// <summary>
+/// Stores ship tiles by grid cell, tracks the core, and finds disconnected tiles when the grid changes.
+/// </summary>
 [Serializable]
 public class ShipGridData
 {

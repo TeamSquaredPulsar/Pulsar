@@ -2,6 +2,9 @@ using UnityEngine;
 
 namespace Pulsar.Utilities
 {
+/// <summary>
+/// Provides helpers for converting grid coordinates and calculating tile rotations and world positions.
+/// </summary>
 public static class ShipUtilities
 {
     //? [CB] Are these just casting Vector2 to Vector3?

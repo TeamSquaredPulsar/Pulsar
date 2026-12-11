@@ -5,6 +5,7 @@ using Pulsar.DataClasses;
 using Pulsar.Interactions.Interfaces;
 using Pulsar.Player;
 using Pulsar.Ship;
+using Pulsar.Tiles;
 using Pulsar.UI;
 using Pulsar.Utilities;
 using TMPro;
@@ -16,9 +17,8 @@ using UnityEngine.UI;
 namespace Pulsar
 {
 /// <summary>
-/// Special controller for the tutorial scene.
-/// Handles detecting the player progressing through the required tutorial
-/// steps and enabling/disabling items in the tutorial based on the state.
+/// Guides the player through tutorial steps, monitors required actions,
+/// and handles tutorial completion and navigation.
 /// </summary>
 public class TutorialController : MonoBehaviour
 {

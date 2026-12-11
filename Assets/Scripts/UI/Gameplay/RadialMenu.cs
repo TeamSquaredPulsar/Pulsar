@@ -2,13 +2,16 @@ using UnityEngine;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Draws the elliptical build scan zone and calculates positions and angles along its outline.
+/// </summary>
 [RequireComponent(typeof(LineRenderer), typeof(SpriteRenderer))]
 public class RadialMenu : MonoBehaviour
 {
     private const int k_Segments = 64;
     private const int k_ScanZoneSortingOrder = -10;
 
-    // cached oval params 
+    // cached oval params
     private Vector3 _center;
     private Vector2 _radius;
     private Quaternion _rotation;
@@ -92,7 +95,7 @@ public class RadialMenu : MonoBehaviour
         // Px = ox + t*dx
         // Py = oy + t*dy
         // Px^2/rx^2 + Py^2/ry^2 = 1
-        // Solve for t (at^2 + bt + c = 0) 
+        // Solve for t (at^2 + bt + c = 0)
 
         Vector2 directionSquared = direction * direction;
         Vector2 radiusSquared = _radius * _radius;

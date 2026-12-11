@@ -1,9 +1,14 @@
 using System.Collections.Generic;
+using Pulsar.Tiles;
 using UnityEngine;
 using UnityEngine.Rendering;
 
 namespace Pulsar.Hostile
 {
+/// <summary>
+/// Implements enemy warp arrival visuals, including sprite stretching,
+/// travel animation, and space distortion.
+/// </summary>
 public partial class EnemyController
 {
     private static readonly int s_WarpStrength
@@ -199,8 +204,10 @@ public partial class EnemyController
         CreateWarpDistortion();
         foreach (SpriteRenderer source in sources)
         {
-            GameObject copy = new("Warp sprite");
-            copy.layer = source.gameObject.layer;
+            GameObject copy = new("Warp sprite")
+            {
+                layer = source.gameObject.layer,
+            };
             copy.transform.SetParent(_warpVisual, false);
             SpriteRenderer visual = copy.AddComponent<SpriteRenderer>();
             visual.sharedMaterials = source.sharedMaterials;
@@ -293,8 +300,10 @@ public partial class EnemyController
             return;
         }
 
-        GameObject ripple = new("Warp space distortion");
-        ripple.layer = gameObject.layer;
+        GameObject ripple = new("Warp space distortion")
+        {
+            layer = gameObject.layer,
+        };
         _warpDistortion = ripple.transform;
         _warpDistortion.SetParent(transform, false);
         _warpDistortionMesh = new Mesh

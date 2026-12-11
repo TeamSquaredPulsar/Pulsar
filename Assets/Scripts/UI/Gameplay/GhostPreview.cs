@@ -2,7 +2,9 @@ using UnityEngine;
 
 namespace Pulsar.UI
 {
-
+/// <summary>
+/// Displays and hides a translucent tile sprite at the proposed attachment position and rotation.
+/// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class GhostPreview : MonoBehaviour
 {

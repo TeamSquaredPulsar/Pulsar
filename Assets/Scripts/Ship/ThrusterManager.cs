@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Pulsar.DataClasses;
 using Pulsar.Interactions.Interfaces;
+using Pulsar.Tiles;
 using UnityEngine;
 
 namespace Pulsar.Ship
@@ -207,7 +208,7 @@ public class ThrusterManager : MonoBehaviour
     }
 
     //Used exclusively by the enemies currently, potentially could be made
-    //local in the controller or a derived thrust manager for jsut enemies
+    //local in the controller or a derived thrust manager for just enemies
     public Vector2 GetMaxLocalAccel(Vector2 localDir)
     {
         if (rb.mass <= k_FloatPointError)

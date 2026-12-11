@@ -5,6 +5,7 @@ using NaughtyAttributes;
 using Pulsar.Hostile.Behaviors;
 using Pulsar.Player;
 using Pulsar.Ship;
+using Pulsar.Tiles;
 using Pulsar.Utilities;
 using UnityEngine;
 using UnityEngine.Serialization;

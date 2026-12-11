@@ -4,6 +4,7 @@ using NaughtyAttributes;
 using Pulsar.DataClasses;
 using Pulsar.Interactions.Hazards;
 using Pulsar.Interactions.Interfaces;
+using Pulsar.Tiles;
 using Pulsar.Weapons.Strategies;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -11,10 +12,10 @@ using UnityEngine.Serialization;
 namespace Pulsar.Weapons
 {
 /// <summary>
-///     Represents a weapon
-///     Reference: https://www.youtube.com/watch?v=2mThTAhD16M
-///     @author Alfredo Luzardo
-///     @version 1.1
+/// Represents a weapon
+/// Reference: https://www.youtube.com/watch?v=2mThTAhD16M
+/// @author Alfredo Luzardo
+/// @version 1.1
 /// </summary>
 public abstract class Weapon : Tile, IProjectileSpawner, IWeapon
 {

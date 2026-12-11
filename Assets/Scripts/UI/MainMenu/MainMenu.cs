@@ -5,6 +5,9 @@ using UnityEngine.UI;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Controls the main menu, settings navigation, high score display, and quitting the game.
+/// </summary>
 public class MainMenu : MonoBehaviour
 {
     [SerializeField] private Button playButton;
