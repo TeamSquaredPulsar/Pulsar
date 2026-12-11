@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using Pulsar.DataClasses;
-using Pulsar.Interactions;
 using Pulsar.Utilities;
 using UnityEngine;
 

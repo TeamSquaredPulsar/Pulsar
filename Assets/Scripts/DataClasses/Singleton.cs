@@ -8,7 +8,6 @@ namespace Pulsar.DataClasses
 /// Because MonoBehaviours can exist in multiple scenes and be loaded at runtime,
 /// this uses Highlander rules, and the newer one will self-destruct.
 /// </summary>
-/// <typeparam name="T"></typeparam>
 public abstract class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 {
     public static T Instance { get; private set; }

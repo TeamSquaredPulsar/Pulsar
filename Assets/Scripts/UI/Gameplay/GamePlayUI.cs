@@ -1,4 +1,5 @@
 using NaughtyAttributes;
+using Pulsar.Hostile;
 using Pulsar.Player;
 using UnityEngine;
 using TMPro;

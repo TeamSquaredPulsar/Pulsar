@@ -1,5 +1,7 @@
 using UnityEngine;
 
+namespace Pulsar.Hostile
+{
 [CreateAssetMenu(fileName = "NewEnemyInfo", menuName = "Pulsar/Enemy Info")]
 public class EnemyInfo : ScriptableObject
 {
@@ -35,7 +37,9 @@ public class EnemyInfo : ScriptableObject
     public float separationStrength = 6f;
 
     [Header("Scoring & Pressure")]
-    [Tooltip("Points for killing this enemy, and how much pressure it puts on its station's maxPressure.")]
+    [Tooltip(
+        "Points for killing this enemy, and how much pressure it puts on its station's maxPressure.")]
     [Min(1)]
     public int pressureScore = 10;
+}
 }

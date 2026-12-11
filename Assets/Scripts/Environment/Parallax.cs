@@ -2,6 +2,9 @@ using NaughtyAttributes;
 using Pulsar.DataClasses;
 using UnityEngine;
 
+/// <summary>
+/// Creates a parallax effect for the background.
+/// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class Parallax : MonoBehaviour
 {
@@ -91,6 +94,8 @@ public class Parallax : MonoBehaviour
         {
             Transform child = transform.GetChild(i);
 #if UNITY_EDITOR
+            //Destruction works differently in editor and out of editor,
+            //so we need this to test that this works properly in the editor.
             DestroyImmediate(child.gameObject);
 #else
             Destroy(child.gameObject);

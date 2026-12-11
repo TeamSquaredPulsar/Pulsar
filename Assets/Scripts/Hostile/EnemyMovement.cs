@@ -5,6 +5,8 @@ using Pulsar.Utilities;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
+namespace Pulsar.Hostile
+{
 public partial class EnemyController
 {
     private class EnemyMovement
@@ -653,4 +655,5 @@ public partial class EnemyController
             }
         }
     }
+}
 }

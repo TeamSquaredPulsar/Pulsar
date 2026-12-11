@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace Pulsar
 {
+/// <summary>
+///
+/// </summary>
 public class UIManager: MonoBehaviour
 {
     [SerializeField]

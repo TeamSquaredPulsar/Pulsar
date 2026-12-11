@@ -10,6 +10,8 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
+namespace Pulsar.Hostile
+{
 [RequireComponent(typeof(ShipManager))]
 public partial class EnemyController : MonoBehaviour
 {
@@ -205,7 +207,8 @@ public partial class EnemyController : MonoBehaviour
         }
 
         _playerTransform = playerObj.transform;
-        Vector2 arrivalDirection = _playerTransform.position - transform.position;
+        Vector2 arrivalDirection
+            = _playerTransform.position - transform.position;
         if (arrivalDirection.sqrMagnitude > k_MinDistance * k_MinDistance)
         {
             float arrivalAngle = Mathf.Atan2(arrivalDirection.y,
@@ -285,7 +288,8 @@ public partial class EnemyController : MonoBehaviour
 
     public void CheckBleedOut()
     {
-        if (_bleedOutCoroutine == null && isActiveAndEnabled && ShouldBleedOut())
+        if (_bleedOutCoroutine == null && isActiveAndEnabled &&
+            ShouldBleedOut())
         {
             _bleedOutCoroutine = StartCoroutine(BleedOutRoutine());
         }
@@ -432,4 +436,5 @@ public partial class EnemyController : MonoBehaviour
     {
         _movement?.OnDrawGizmosSelected();
     }
+}
 }

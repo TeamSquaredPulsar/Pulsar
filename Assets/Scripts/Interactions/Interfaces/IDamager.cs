@@ -2,6 +2,9 @@
 
 namespace Pulsar.Interactions.Interfaces
 {
+/// <summary>
+/// Interface for anything that deals damage to an IDamageable.
+/// </summary>
 public interface IDamager
 {
     // ReSharper disable once InconsistentNaming

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using JetBrains.Annotations;
 using NaughtyAttributes;
 using Pulsar.DataClasses;
-using Pulsar.Interactions;
 using Pulsar.Tiles.Extensions;
 using UnityEngine;
 

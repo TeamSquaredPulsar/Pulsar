@@ -11,9 +11,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+// ReSharper disable AsyncVoidMethod
 
 namespace Pulsar
 {
+/// <summary>
+/// Special controller for the tutorial scene.
+/// Handles detecting the player progressing through the required tutorial
+/// steps and enabling/disabling items in the tutorial based on the state.
+/// </summary>
 public class TutorialController : MonoBehaviour
 {
     [Header("Scene references")]
@@ -46,9 +52,8 @@ public class TutorialController : MonoBehaviour
     private float childFadeDuration = 0.5f;
 
     [SerializeField]
-    private Color gateCompleteColor = new (0.2f, 1f, 0.4f);
+    private Color gateCompleteColor = new(0.2f, 1f, 0.4f);
 
-    // private Coroutine _stepFade;
     private readonly List<Tile> _tilesWillBeAttached = new();
     private readonly Dictionary<TMP_Text, string> _inputPromptTemplates = new();
     private int _step = -1;
