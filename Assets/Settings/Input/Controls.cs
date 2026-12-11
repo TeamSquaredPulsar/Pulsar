@@ -121,6 +121,56 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": true,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""SelectTile"",
+                    ""type"": ""Button"",
+                    ""id"": ""e0487f61-c830-42db-8b26-6b13d2cc4b39"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""MoveCursorGamepad"",
+                    ""type"": ""Value"",
+                    ""id"": ""065c7c4d-a813-4b13-abe3-2750a5fbaa06"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""MoveCursorMouse"",
+                    ""type"": ""Value"",
+                    ""id"": ""ed710a79-81d0-4a79-973a-96fcd3c8d0ef"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""CWRotateSelectedTile"",
+                    ""type"": ""Button"",
+                    ""id"": ""f8651cdb-f623-4db6-b9a1-bcd086e8177e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""CCWRotateSelectedTile"",
+                    ""type"": ""Button"",
+                    ""id"": ""93cd16a7-2046-4e4c-937f-3ed63b440b34"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -184,7 +234,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                     ""id"": ""ca9f579a-6184-41a1-a365-5a28107a1788"",
                     ""path"": ""<Gamepad>/leftStick"",
                     ""interactions"": """",
-                    ""processors"": """",
+                    ""processors"": ""StickDeadzone"",
                     ""groups"": """",
                     ""action"": ""Move"",
                     ""isComposite"": false,
@@ -215,7 +265,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": """",
                     ""id"": ""9c093a69-a002-4526-befb-2c27336d41ad"",
-                    ""path"": ""<Gamepad>/leftTrigger"",
+                    ""path"": ""<Gamepad>/rightTrigger"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -237,10 +287,10 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""negative"",
                     ""id"": ""97613ae8-505b-4c56-9746-98b798e9e4e1"",
-                    ""path"": ""<Keyboard>/q"",
+                    ""path"": ""<Keyboard>/e"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard & Mouse"",
                     ""action"": ""Rotate"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -248,10 +298,10 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""positive"",
                     ""id"": ""07dcce5c-dc17-4ac1-b722-97313f3f67d3"",
-                    ""path"": ""<Keyboard>/e"",
+                    ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Keyboard & Mouse"",
                     ""action"": ""Rotate"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -270,10 +320,10 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""negative"",
                     ""id"": ""2fa7648e-764f-49bb-887e-605b0cb503ef"",
-                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""path"": ""<Gamepad>/rightShoulder"",
                     ""interactions"": """",
                     ""processors"": """",
-                    ""groups"": """",
+                    ""groups"": "";Controller"",
                     ""action"": ""Rotate"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
@@ -281,41 +331,161 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""positive"",
                     ""id"": ""08d5599a-ecf5-4c1f-86b0-8d1f4ed0d15b"",
-                    ""path"": ""<Gamepad>/rightShoulder"",
+                    ""path"": ""<Gamepad>/leftShoulder"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Controller"",
+                    ""action"": ""Rotate"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""d5121413-3f48-4b0e-a5d6-0c3c208bb667"",
+                    ""path"": ""<Mouse>/rightButton"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard & Mouse"",
+                    ""action"": ""SelectTile"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""4f1fa116-66b3-41ca-8b33-2dbb837a430f"",
+                    ""path"": ""<Gamepad>/leftTrigger"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Rotate"",
+                    ""action"": ""SelectTile"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""46ce79a6-a67b-4e33-a7f6-bea5dba28099"",
+                    ""path"": ""<Gamepad>/rightStick"",
+                    ""interactions"": """",
+                    ""processors"": ""StickDeadzone"",
+                    ""groups"": "";Controller"",
+                    ""action"": ""MoveCursorGamepad"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""e19148b7-c8e9-4b25-84a8-1958a39d424a"",
+                    ""path"": ""<Mouse>/position"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": "";Keyboard & Mouse"",
+                    ""action"": ""MoveCursorMouse"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""763aeb1d-d23b-4b1d-b779-156080836935"",
+                    ""path"": ""<Keyboard>/v"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CWRotateSelectedTile"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c258c59d-32ec-4b89-b256-8c90603a9d3a"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CWRotateSelectedTile"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""1D Axis"",
+                    ""id"": ""07dda5a3-4f19-4a0b-b44d-5c91808d1ab0"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CWRotateSelectedTile"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""negative"",
+                    ""id"": ""bff1eae5-4ced-4acb-a8c7-699c1cac3d86"",
+                    ""path"": ""<Mouse>/scroll/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CWRotateSelectedTile"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": true
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""6b1c5044-74a1-4770-814c-99e943beee5e"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CCWRotateSelectedTile"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""8cfad8f3-4e32-4983-806a-38350a2ac493"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CCWRotateSelectedTile"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""1D Axis"",
+                    ""id"": ""20755665-5976-4c0d-8b84-bdc089546bd6"",
+                    ""path"": ""1DAxis"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CCWRotateSelectedTile"",
+                    ""isComposite"": true,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": ""positive"",
+                    ""id"": ""0fa974c0-b1a2-4c85-95e6-9ab9e847177d"",
+                    ""path"": ""<Mouse>/scroll/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""CCWRotateSelectedTile"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": true
                 }
             ]
         }
     ],
-    ""controlSchemes"": [
-        {
-            ""name"": ""Keyboard & Mouse"",
-            ""bindingGroup"": ""Keyboard & Mouse"",
-            ""devices"": [
-                {
-                    ""devicePath"": ""<Keyboard>"",
-                    ""isOptional"": false,
-                    ""isOR"": false
-                },
-                {
-                    ""devicePath"": ""<Mouse>"",
-                    ""isOptional"": false,
-                    ""isOR"": false
-                }
-            ]
-        }
-    ]
+    ""controlSchemes"": []
 }");
         // Player
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_Move = m_Player.FindAction("Move", throwIfNotFound: true);
         m_Player_Shoot = m_Player.FindAction("Shoot", throwIfNotFound: true);
         m_Player_Rotate = m_Player.FindAction("Rotate", throwIfNotFound: true);
+        m_Player_SelectTile = m_Player.FindAction("SelectTile", throwIfNotFound: true);
+        m_Player_MoveCursorGamepad = m_Player.FindAction("MoveCursorGamepad", throwIfNotFound: true);
+        m_Player_MoveCursorMouse = m_Player.FindAction("MoveCursorMouse", throwIfNotFound: true);
+        m_Player_CWRotateSelectedTile = m_Player.FindAction("CWRotateSelectedTile", throwIfNotFound: true);
+        m_Player_CCWRotateSelectedTile = m_Player.FindAction("CCWRotateSelectedTile", throwIfNotFound: true);
     }
 
     ~@Controls()
@@ -399,6 +569,11 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Player_Move;
     private readonly InputAction m_Player_Shoot;
     private readonly InputAction m_Player_Rotate;
+    private readonly InputAction m_Player_SelectTile;
+    private readonly InputAction m_Player_MoveCursorGamepad;
+    private readonly InputAction m_Player_MoveCursorMouse;
+    private readonly InputAction m_Player_CWRotateSelectedTile;
+    private readonly InputAction m_Player_CCWRotateSelectedTile;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -422,6 +597,26 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/Rotate".
         /// </summary>
         public InputAction @Rotate => m_Wrapper.m_Player_Rotate;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/SelectTile".
+        /// </summary>
+        public InputAction @SelectTile => m_Wrapper.m_Player_SelectTile;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/MoveCursorGamepad".
+        /// </summary>
+        public InputAction @MoveCursorGamepad => m_Wrapper.m_Player_MoveCursorGamepad;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/MoveCursorMouse".
+        /// </summary>
+        public InputAction @MoveCursorMouse => m_Wrapper.m_Player_MoveCursorMouse;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/CWRotateSelectedTile".
+        /// </summary>
+        public InputAction @CWRotateSelectedTile => m_Wrapper.m_Player_CWRotateSelectedTile;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/CCWRotateSelectedTile".
+        /// </summary>
+        public InputAction @CCWRotateSelectedTile => m_Wrapper.m_Player_CCWRotateSelectedTile;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -457,6 +652,21 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Rotate.started += instance.OnRotate;
             @Rotate.performed += instance.OnRotate;
             @Rotate.canceled += instance.OnRotate;
+            @SelectTile.started += instance.OnSelectTile;
+            @SelectTile.performed += instance.OnSelectTile;
+            @SelectTile.canceled += instance.OnSelectTile;
+            @MoveCursorGamepad.started += instance.OnMoveCursorGamepad;
+            @MoveCursorGamepad.performed += instance.OnMoveCursorGamepad;
+            @MoveCursorGamepad.canceled += instance.OnMoveCursorGamepad;
+            @MoveCursorMouse.started += instance.OnMoveCursorMouse;
+            @MoveCursorMouse.performed += instance.OnMoveCursorMouse;
+            @MoveCursorMouse.canceled += instance.OnMoveCursorMouse;
+            @CWRotateSelectedTile.started += instance.OnCWRotateSelectedTile;
+            @CWRotateSelectedTile.performed += instance.OnCWRotateSelectedTile;
+            @CWRotateSelectedTile.canceled += instance.OnCWRotateSelectedTile;
+            @CCWRotateSelectedTile.started += instance.OnCCWRotateSelectedTile;
+            @CCWRotateSelectedTile.performed += instance.OnCCWRotateSelectedTile;
+            @CCWRotateSelectedTile.canceled += instance.OnCCWRotateSelectedTile;
         }
 
         /// <summary>
@@ -477,6 +687,21 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Rotate.started -= instance.OnRotate;
             @Rotate.performed -= instance.OnRotate;
             @Rotate.canceled -= instance.OnRotate;
+            @SelectTile.started -= instance.OnSelectTile;
+            @SelectTile.performed -= instance.OnSelectTile;
+            @SelectTile.canceled -= instance.OnSelectTile;
+            @MoveCursorGamepad.started -= instance.OnMoveCursorGamepad;
+            @MoveCursorGamepad.performed -= instance.OnMoveCursorGamepad;
+            @MoveCursorGamepad.canceled -= instance.OnMoveCursorGamepad;
+            @MoveCursorMouse.started -= instance.OnMoveCursorMouse;
+            @MoveCursorMouse.performed -= instance.OnMoveCursorMouse;
+            @MoveCursorMouse.canceled -= instance.OnMoveCursorMouse;
+            @CWRotateSelectedTile.started -= instance.OnCWRotateSelectedTile;
+            @CWRotateSelectedTile.performed -= instance.OnCWRotateSelectedTile;
+            @CWRotateSelectedTile.canceled -= instance.OnCWRotateSelectedTile;
+            @CCWRotateSelectedTile.started -= instance.OnCCWRotateSelectedTile;
+            @CCWRotateSelectedTile.performed -= instance.OnCCWRotateSelectedTile;
+            @CCWRotateSelectedTile.canceled -= instance.OnCCWRotateSelectedTile;
         }
 
         /// <summary>
@@ -510,19 +735,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     /// Provides a new <see cref="PlayerActions" /> instance referencing this action map.
     /// </summary>
     public PlayerActions @Player => new PlayerActions(this);
-    private int m_KeyboardMouseSchemeIndex = -1;
-    /// <summary>
-    /// Provides access to the input control scheme.
-    /// </summary>
-    /// <seealso cref="UnityEngine.InputSystem.InputControlScheme" />
-    public InputControlScheme KeyboardMouseScheme
-    {
-        get
-        {
-            if (m_KeyboardMouseSchemeIndex == -1) m_KeyboardMouseSchemeIndex = asset.FindControlSchemeIndex("Keyboard & Mouse");
-            return asset.controlSchemes[m_KeyboardMouseSchemeIndex];
-        }
-    }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "Player" which allows adding and removing callbacks.
     /// </summary>
@@ -551,5 +763,40 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnRotate(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "SelectTile" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnSelectTile(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MoveCursorGamepad" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMoveCursorGamepad(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MoveCursorMouse" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMoveCursorMouse(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CWRotateSelectedTile" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCWRotateSelectedTile(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "CCWRotateSelectedTile" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnCCWRotateSelectedTile(InputAction.CallbackContext context);
     }
 }

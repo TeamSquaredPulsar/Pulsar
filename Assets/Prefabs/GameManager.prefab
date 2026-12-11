@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7621465928010011671
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7690346026950655372}
+  - component: {fileID: 3325847302067099263}
+  - component: {fileID: 8931149673129828490}
+  - component: {fileID: 5338616955002886744}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7690346026950655372
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7621465928010011671}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 964.3116, y: 555.80084, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3325847302067099263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7621465928010011671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc531a523d582e642b2639dd44ea8cc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  playerPrefab: {fileID: 1843940356141040302, guid: b8226397bde29ab4abb516fe64e2ab6f, type: 3}
+  fmodEvents: {fileID: 11400000, guid: f9dbdf1e115dd5c4087a04b8e3b63d99, type: 2}
+  scenes:
+    _entries:
+    - key: 0
+      value:
+        m_AssetGUID: 79bc927e6153cea49b1dcbcc44812622
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+        sceneName: MainMenu
+    - key: 2
+      value:
+        m_AssetGUID: 18caf6f054b53be4681f971c4e5a5e4a
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+        sceneName: Sandbox
+    - key: 4
+      value:
+        m_AssetGUID: 8c9cfa26abfee488c85f1582747f6a02
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+        sceneName: GameScene
+    - key: 3
+      value:
+        m_AssetGUID: 466858851be531f45a3902e4934e0209
+        m_SubObjectName: 
+        m_SubObjectType: 
+        m_SubObjectGUID: 
+        m_EditorAssetChanged: 0
+        sceneName: Tutorial
+--- !u!114 &8931149673129828490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7621465928010011671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9468c5f457ace64f8d4df6d642b107f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: FMODUnity::FMODUnity.StudioBankLoader
+  LoadEvent: 1
+  UnloadEvent: 0
+  Banks:
+  - Damage
+  - Input
+  - Music
+  - UI
+  - Weapon
+  CollisionTag: 
+  PreloadSamples: 0
+--- !u!114 &5338616955002886744
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7621465928010011671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e1728f87219b9e4cb103c241b07f403, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Pulsar.Tiles::Pulsar.Tiles.TileDamageEffects
+  effects:
+  - fromState: 2
+    prefab: {fileID: 794490070444376167, guid: 3d1390bda1ef60c49916f522c9826022, type: 3}
+  - fromState: 3
+    prefab: {fileID: 1946850486709201825, guid: 041e12ab9000bc546bd95ea766bdd953, type: 3}
+  - fromState: 4
+    prefab: {fileID: 3889677246531013986, guid: 0e454f1e8fa786146864b0a230ce5bff, type: 3}

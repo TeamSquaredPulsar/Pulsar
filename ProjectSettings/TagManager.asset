@@ -3,7 +3,8 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Enemy
   layers:
   - Default
   - TransparentFX
@@ -11,7 +12,7 @@ TagManager:
   - 
   - Water
   - UI
-  - 
+  - Projectile
   - 
   - 
   - 
@@ -40,6 +41,27 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: 1FarBackground
+    uniqueID: 1866241929
+    locked: 0
+  - name: 2MedBackground
+    uniqueID: 212514763
+    locked: 0
+  - name: 3NearBackground
+    uniqueID: 2651884553
+    locked: 0
+  - name: Tutorial
+    uniqueID: 1791762699
+    locked: 0
+  - name: CoreGame
+    uniqueID: 2695354013
+    locked: 0
+  - name: 4Foreground
+    uniqueID: 3021938687
+    locked: 0
+  - name: UI
+    uniqueID: 638896329
     locked: 0
   m_RenderingLayers:
   - Default
