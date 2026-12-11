@@ -3,6 +3,11 @@ using UnityEngine;
 
 namespace Pulsar.Hostile
 {
+/// <summary>
+/// What a RadarBlip is, which decides how RadarUI draws it. Station: big and
+/// in its own colour while it's sending enemies, a faint dot once it's quiet.
+/// Enemy: a small red dot. Elite: a bigger red dot, so the late elite stands out.
+/// </summary>
 public enum RadarBlipKind
 {
     Station,

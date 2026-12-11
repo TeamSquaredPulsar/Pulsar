@@ -9,7 +9,11 @@ using Random = UnityEngine.Random;
 
 namespace Pulsar.Hostile
 {
-// One spot where a wave puts a station.
+/// <summary>
+/// One spot where a wave puts a station: which station prefab, and where.
+/// With no Spawn Point, WaveManager places it at a random spot near the
+/// player (see Random Station Positions).
+/// </summary>
 [Serializable]
 public class StationSpawn
 {
@@ -23,7 +27,11 @@ public class StationSpawn
     public Transform spawnPoint;
 }
 
-// One wave: the stations it brings and how long they send enemies.
+/// <summary>
+/// One wave: the stations it brings and how long they send enemies
+/// (durationSeconds). The wave ends once that time is up, or every one of its
+/// stations is destroyed, and every enemy they sent is dead.
+/// </summary>
 [Serializable]
 public class StationWave
 {
@@ -88,7 +96,13 @@ public class WaveManager : MonoBehaviour
 
     private int _currentWave;
 
-    // What the waves are doing now (the HUD radar's readout shows it).
+    /// <summary>
+    /// What the waves are doing right now; the HUD radar's readout shows it.
+    /// NotStarted: before the first wave. Waiting: the break before the next
+    /// wave. Spawning: the wave's stations are sending enemies. Clearing: they've
+    /// stopped, and the wave waits for their last enemies to die. AllCleared:
+    /// every wave is done.
+    /// </summary>
     public enum WavePhase
     {
         NotStarted,
