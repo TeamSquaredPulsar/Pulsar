@@ -83,10 +83,10 @@ public class Health : MonoBehaviour
 
         return healthPerc switch
         {
-            <= k_TenPercent => HealthState.LessOrEqualTo10Percent,
-            <= k_TwentyFivePercent => HealthState.LessOrEqualTo25Percent,
-            <= k_FiftyPercent => HealthState.LessOrEqualTo50Percent,
-            <= k_SeventyFivePercent => HealthState.LessOrEqualTo75Percent,
+            <= k_TenPercent => HealthState.CriticalHealth,
+            <= k_TwentyFivePercent => HealthState.LowHealth,
+            <= k_FiftyPercent => HealthState.MediumHealth,
+            <= k_SeventyFivePercent => HealthState.HighHealth,
             _ => HealthState.FullHealth,
         };
     }

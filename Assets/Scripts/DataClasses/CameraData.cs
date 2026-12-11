@@ -3,7 +3,11 @@ using UnityEngine;
 
 namespace Pulsar.DataClasses
 {
-
+/// <summary>
+/// Lets us have MonoBehaviors listen for MainCamera changing without needing
+/// to use Camera.Main queries. Also lets us track various status about the
+/// camera and screen.
+/// </summary>
 public static class CameraData
 {
     /*
