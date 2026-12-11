@@ -2,6 +2,9 @@ using UnityEngine;
 
 namespace Pulsar.Audio
 {
+/// <summary>
+/// An abstract Singleton class that is intended to be used by ScriptableObjects.
+/// </summary>
 public abstract class SoSingleton<T> : ScriptableObject
     where T : ScriptableObject
 {

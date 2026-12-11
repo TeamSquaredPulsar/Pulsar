@@ -2,14 +2,18 @@
 
 namespace Pulsar.Utilities
 {
+/// <summary>
+/// Helper class for handling Vector2Int and Vector2 functionality that do not
+/// exist within Unity
+/// </summary>
 public static class Vector2Extensions
 {
-    public static Vector2Int ToVector2Int(this Vector2 vector2) => 
+    public static Vector2Int ToVector2Int(this Vector2 vector2) =>
         new(Mathf.RoundToInt(vector2.x), Mathf.RoundToInt(vector2.y));
-    public static Vector2Int ToVector2Int(this Vector3 vector3) => 
+    public static Vector2Int ToVector2Int(this Vector3 vector3) =>
         new(Mathf.RoundToInt(vector3.x), Mathf.RoundToInt(vector3.y));
 
-    public static Vector2 ToVector2(this Vector2Int vector2) => 
+    public static Vector2 ToVector2(this Vector2Int vector2) =>
         new (vector2.x, vector2.y);
 
     /// <summary>

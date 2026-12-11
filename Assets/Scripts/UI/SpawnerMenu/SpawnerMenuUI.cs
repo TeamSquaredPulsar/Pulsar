@@ -9,6 +9,10 @@ using UnityEngine.UI;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Handles interactions with the SpawnerMenu in the Sandbox.
+/// Processes the requests and passes the data along to the required spawner.
+/// </summary>
 public class SpawnerMenuUI : MonoBehaviour,
     IPointerEnterHandler,
     IPointerExitHandler

@@ -2,6 +2,10 @@ using UnityEngine;
 
 namespace Pulsar.DataClasses
 {
+/// <summary>
+/// Scriptable object to hold data about individual tiles. Lets us reuse common
+/// tile datasets and sprites.
+/// </summary>
 [CreateAssetMenu(fileName = "NewTileInfo", menuName = "Pulsar/Tile Info")]
 public class TileInfo : ScriptableObject
 {

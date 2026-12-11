@@ -4,6 +4,10 @@ using UnityEngine.SceneManagement;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Drifts the camera and background ships together in the main menu and
+/// restores their positions when leaving it.
+/// </summary>
 [RequireComponent(typeof(CinemachineCamera))]
 [DefaultExecutionOrder(-100)]
 public class MenuCameraDrift : MonoBehaviour

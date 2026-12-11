@@ -4,8 +4,18 @@ using FMODUnity;
 using FMOD.Studio;
 using UnityEngine;
 using STOP_MODE = FMOD.Studio.STOP_MODE;
+
 namespace Pulsar.Audio
 {
+/// <summary>
+/// Static class for handling creating and holding references to all of the
+/// FMOD types.
+/// This creates a single place where all audio is created from, which makes
+/// it easier to debug and track for memory purposes.
+/// Also handles processing all of the event arguments.
+/// See <see cref="FmodEvents"/> and <see cref="FmodEventParameterNames"/> for
+/// the various sounds and arguments that can be used.
+/// </summary>
 public static class AudioManager
 {
     public static FmodEvents FmodEvents;
@@ -39,10 +49,11 @@ public static class AudioManager
     {
         string channelName = channel switch
         {
-            VolumeChannel.Master    => FmodEventParameterNames.MasterVolumeName,
-            VolumeChannel.Music     => FmodEventParameterNames.MusicVolumeName,
-            VolumeChannel.Sfx       => FmodEventParameterNames.SfxVolumeName,
-            _                       => throw new ArgumentOutOfRangeException(nameof(channel), channel, null),
+            VolumeChannel.Master => FmodEventParameterNames.MasterVolumeName,
+            VolumeChannel.Music  => FmodEventParameterNames.MusicVolumeName,
+            VolumeChannel.Sfx    => FmodEventParameterNames.SfxVolumeName,
+            _ => throw new ArgumentOutOfRangeException(nameof(channel), channel,
+                null),
         };
         RuntimeManager.StudioSystem.setParameterByName(channelName, volume);
     }

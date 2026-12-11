@@ -1,11 +1,21 @@
 using System.Collections.Generic;
+using Pulsar.Tiles;
 using UnityEngine;
 using UnityEngine.Rendering;
 
+namespace Pulsar.Hostile
+{
+/// <summary>
+/// Implements enemy warp arrival visuals, including sprite stretching,
+/// travel animation, and space distortion.
+/// </summary>
 public partial class EnemyController
 {
-    private static readonly int s_WarpStrength = Shader.PropertyToID("_WarpStrength");
-    private static readonly int s_WarpProgress = Shader.PropertyToID("_WarpProgress");
+    private static readonly int s_WarpStrength
+        = Shader.PropertyToID("_WarpStrength");
+
+    private static readonly int s_WarpProgress
+        = Shader.PropertyToID("_WarpProgress");
 
     [SerializeField]
     private bool warpInEnabled = true;
@@ -88,7 +98,7 @@ public partial class EnemyController
         }
 
         float progress = Mathf.Clamp01(_warpElapsed /
-                                      Mathf.Max(0.01f, warpInDuration));
+                                       Mathf.Max(0.01f, warpInDuration));
         float remaining = 1f - progress;
         float travel = remaining * remaining * remaining;
         float stretch = remaining * remaining;
@@ -108,6 +118,7 @@ public partial class EnemyController
                 {
                     sprite.Visual.enabled = false;
                 }
+
                 continue;
             }
 
@@ -121,8 +132,9 @@ public partial class EnemyController
                 continue;
             }
 
-            visual.enabled = source.enabled && source.gameObject.activeInHierarchy
-                             && !sprite.WasHidden;
+            visual.enabled
+                = source.enabled && source.gameObject.activeInHierarchy
+                                 && !sprite.WasHidden;
             visual.sprite = source.sprite;
             visual.color = source.color;
             visual.flipX = source.flipX;
@@ -134,9 +146,10 @@ public partial class EnemyController
             // rigidbodies, joints and colliders retain their original geometry.
             Transform visualTransform = visual.transform;
             visualTransform.localPosition = Quaternion.Inverse(_warpRotation) *
-                (source.transform.position - transform.position);
+                                            (source.transform.position -
+                                             transform.position);
             visualTransform.localRotation = Quaternion.Inverse(_warpRotation) *
-                source.transform.rotation;
+                                            source.transform.rotation;
             visualTransform.localScale = source.transform.lossyScale;
         }
 
@@ -153,6 +166,7 @@ public partial class EnemyController
         {
             _warpCamera = Camera.main;
         }
+
         if (!_warpCamera)
         {
             return false;
@@ -179,17 +193,21 @@ public partial class EnemyController
             ? direction.normalized
             : transform.up;
         _warpRotation = Quaternion.Euler(0f, 0f,
-            Mathf.Atan2(_warpDirection.y, _warpDirection.x) * Mathf.Rad2Deg - 90f);
+            Mathf.Atan2(_warpDirection.y, _warpDirection.x) * Mathf.Rad2Deg -
+            90f);
 
         // Capture the sources before adding copies beneath this ship.
-        SpriteRenderer[] sources = GetComponentsInChildren<SpriteRenderer>(true);
+        SpriteRenderer[]
+            sources = GetComponentsInChildren<SpriteRenderer>(true);
         _warpVisual = new GameObject("Warp arrival visuals").transform;
         _warpVisual.SetParent(transform, false);
         CreateWarpDistortion();
         foreach (SpriteRenderer source in sources)
         {
-            GameObject copy = new("Warp sprite");
-            copy.layer = source.gameObject.layer;
+            GameObject copy = new("Warp sprite")
+            {
+                layer = source.gameObject.layer,
+            };
             copy.transform.SetParent(_warpVisual, false);
             SpriteRenderer visual = copy.AddComponent<SpriteRenderer>();
             visual.sharedMaterials = source.sharedMaterials;
@@ -212,10 +230,12 @@ public partial class EnemyController
     {
         // Hide from Awake, including the wait offscreen: thrust can already
         // be active before the sprite's visual arrival begins.
-        foreach (ThrusterTile thruster in GetComponentsInChildren<ThrusterTile>(true))
+        foreach (ThrusterTile thruster in
+                 GetComponentsInChildren<ThrusterTile>(true))
         {
             foreach (ParticleSystemRenderer particleRenderer in
-                     thruster.GetComponentsInChildren<ParticleSystemRenderer>(true))
+                     thruster.GetComponentsInChildren<ParticleSystemRenderer>(
+                         true))
             {
                 _warpThrusters.Add(new WarpThruster
                 {
@@ -239,11 +259,13 @@ public partial class EnemyController
             {
                 thruster.Particles.Clear(false);
             }
+
             if (thruster.Renderer)
             {
                 thruster.Renderer.forceRenderingOff = thruster.WasHidden;
             }
         }
+
         _warpThrusters.Clear();
 
         foreach (WarpSprite sprite in _warpSprites)
@@ -253,6 +275,7 @@ public partial class EnemyController
                 sprite.Source.forceRenderingOff = sprite.WasHidden;
             }
         }
+
         _warpSprites.Clear();
         if (_warpVisual)
         {
@@ -277,8 +300,10 @@ public partial class EnemyController
             return;
         }
 
-        GameObject ripple = new("Warp space distortion");
-        ripple.layer = gameObject.layer;
+        GameObject ripple = new("Warp space distortion")
+        {
+            layer = gameObject.layer,
+        };
         _warpDistortion = ripple.transform;
         _warpDistortion.SetParent(transform, false);
         _warpDistortionMesh = new Mesh
@@ -289,7 +314,8 @@ public partial class EnemyController
                 new Vector3(-0.5f, -0.5f), new Vector3(0.5f, -0.5f),
                 new Vector3(-0.5f, 0.5f), new Vector3(0.5f, 0.5f),
             },
-            uv = new[] { Vector2.zero, Vector2.right, Vector2.up, Vector2.one, },
+            uv = new[]
+                { Vector2.zero, Vector2.right, Vector2.up, Vector2.one, },
             triangles = new[] { 0, 2, 1, 2, 3, 1, },
         };
         _warpDistortionMesh.RecalculateBounds();
@@ -312,15 +338,19 @@ public partial class EnemyController
         {
             return;
         }
+
         _warpDistortionRenderer.enabled = warpDistortionEnabled;
-        _warpDistortion.SetPositionAndRotation(_warpVisual.position, _warpRotation);
+        _warpDistortion.SetPositionAndRotation(_warpVisual.position,
+            _warpRotation);
         float diameter = Mathf.Max(1f, Radius) * 2f * warpDistortionSize;
         float length = Mathf.Lerp(1f, 1.8f, 1f - progress);
         Vector3 parentScale = transform.lossyScale;
         _warpDistortion.localScale = new Vector3(
             diameter / Mathf.Max(0.001f, Mathf.Abs(parentScale.x)),
-            diameter * length / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)), 1f);
-        _warpDistortionProperties.SetFloat(s_WarpStrength, warpDistortionStrength);
+            diameter * length / Mathf.Max(0.001f, Mathf.Abs(parentScale.y)),
+            1f);
+        _warpDistortionProperties.SetFloat(s_WarpStrength,
+            warpDistortionStrength);
         _warpDistortionProperties.SetFloat(s_WarpProgress, progress);
         _warpDistortionRenderer.SetPropertyBlock(_warpDistortionProperties);
     }
@@ -333,10 +363,12 @@ public partial class EnemyController
             Destroy(_warpDistortion.gameObject);
             _warpDistortion = null;
         }
+
         if (_warpDistortionMesh)
         {
             Destroy(_warpDistortionMesh);
             _warpDistortionMesh = null;
         }
     }
+}
 }

@@ -1,12 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using Pulsar.DataClasses;
-using Pulsar.Interactions;
 using Pulsar.Utilities;
 using UnityEngine;
 
 namespace Pulsar.Weapons
 {
+/// <summary>
+/// Default implementation of a weapon that fires on its own.
+/// </summary>
 public class AutoWeapon : Weapon
 {
     [Header("Pintle Information")]

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Audune.Utils.Dictionary;
 using Pulsar.DataClasses;
-using Pulsar.Interfaces;
 using Pulsar.Audio;
+using Pulsar.Interactions.Interfaces;
 using Pulsar.Weapons.Strategies;
 using UnityEngine;
 

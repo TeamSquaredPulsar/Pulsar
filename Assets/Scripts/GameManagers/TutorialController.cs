@@ -2,18 +2,24 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Pulsar.DataClasses;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Interfaces;
 using Pulsar.Player;
 using Pulsar.Ship;
+using Pulsar.Tiles;
 using Pulsar.UI;
 using Pulsar.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+// ReSharper disable AsyncVoidMethod
 
 namespace Pulsar
 {
+/// <summary>
+/// Guides the player through tutorial steps, monitors required actions,
+/// and handles tutorial completion and navigation.
+/// </summary>
 public class TutorialController : MonoBehaviour
 {
     [Header("Scene references")]
@@ -46,9 +52,8 @@ public class TutorialController : MonoBehaviour
     private float childFadeDuration = 0.5f;
 
     [SerializeField]
-    private Color gateCompleteColor = new (0.2f, 1f, 0.4f);
+    private Color gateCompleteColor = new(0.2f, 1f, 0.4f);
 
-    // private Coroutine _stepFade;
     private readonly List<Tile> _tilesWillBeAttached = new();
     private readonly Dictionary<TMP_Text, string> _inputPromptTemplates = new();
     private int _step = -1;

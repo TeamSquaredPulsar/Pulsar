@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using NaughtyAttributes;
 using Pulsar.DataClasses;
-using Pulsar.Hazards;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Hazards;
+using Pulsar.Interactions.Interfaces;
 using Pulsar.Ship.Data;
+using Pulsar.Tiles;
 using Pulsar.Utilities;
 using Pulsar.Weapons;
 using UnityEngine;
@@ -13,6 +14,10 @@ using Random = UnityEngine.Random;
 
 namespace Pulsar.Ship
 {
+/// <summary>
+/// Manages the ship grid, tile attachment and detachment, ship physics,
+/// weapons, collision damage, and destruction.
+/// </summary>
 [RequireComponent(typeof(CompositeCollider2D), typeof(Rigidbody2D))]
 public class ShipManager : MonoBehaviour, IDamageable
 {

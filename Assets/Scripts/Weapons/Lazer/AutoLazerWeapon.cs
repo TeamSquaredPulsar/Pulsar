@@ -2,6 +2,12 @@
 
 namespace Pulsar.Weapons.Strategies
 {
+/// <summary>
+/// An automatic version of LazerWeapon which automatically shoots a lazer beam
+/// to the closest enemy.
+/// @author Alfredo Luzardo
+/// @version 1.0
+/// </summary>
 [RequireComponent(typeof(LazerBeam))]
 public class AutoLazerWeapon : AutoWeapon
 {

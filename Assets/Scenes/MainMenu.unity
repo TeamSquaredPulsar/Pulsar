@@ -455,7 +455,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.EventSystem
-  m_FirstSelected: {fileID: 0}
+  m_FirstSelected: {fileID: 1880070095}
   m_sendNavigationEvents: 1
   m_DragThreshold: 10
 --- !u!4 &1023672083
@@ -840,6 +840,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8980317795236290852, guid: 50e6449a2b964d0caeada879ad16d0b7, type: 3}
   m_PrefabInstance: {fileID: 1494433381}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1880070095 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6214561979436755264, guid: d5227e024d2f8b641832ebb8c0c5b82b, type: 3}
+  m_PrefabInstance: {fileID: 316524137}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

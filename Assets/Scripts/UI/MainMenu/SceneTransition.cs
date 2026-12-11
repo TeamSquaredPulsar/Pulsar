@@ -4,6 +4,9 @@ using UnityEngine;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Runs scene loading behind a persistent fade overlay and blocks UI interaction during transitions.
+/// </summary>
 public class SceneTransition : MonoBehaviour
 {
     [SerializeField][Min(0f)] private float fadeDuration = 0.35f;

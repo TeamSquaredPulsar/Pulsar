@@ -5,11 +5,19 @@ using NaughtyAttributes;
 using Pulsar.Hostile.Behaviors;
 using Pulsar.Player;
 using Pulsar.Ship;
+using Pulsar.Tiles;
 using Pulsar.Utilities;
 using UnityEngine;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
+namespace Pulsar.Hostile
+{
+/// <summary>
+/// Handles calculations and decision-making for the enemy AI.
+/// Tells the attached ShipManager to execute actions based
+/// on the choices made within this class.
+/// </summary>
 [RequireComponent(typeof(ShipManager))]
 public partial class EnemyController : MonoBehaviour
 {
@@ -205,7 +213,8 @@ public partial class EnemyController : MonoBehaviour
         }
 
         _playerTransform = playerObj.transform;
-        Vector2 arrivalDirection = _playerTransform.position - transform.position;
+        Vector2 arrivalDirection
+            = _playerTransform.position - transform.position;
         if (arrivalDirection.sqrMagnitude > k_MinDistance * k_MinDistance)
         {
             float arrivalAngle = Mathf.Atan2(arrivalDirection.y,
@@ -285,7 +294,8 @@ public partial class EnemyController : MonoBehaviour
 
     public void CheckBleedOut()
     {
-        if (_bleedOutCoroutine == null && isActiveAndEnabled && ShouldBleedOut())
+        if (_bleedOutCoroutine == null && isActiveAndEnabled &&
+            ShouldBleedOut())
         {
             _bleedOutCoroutine = StartCoroutine(BleedOutRoutine());
         }
@@ -432,4 +442,5 @@ public partial class EnemyController : MonoBehaviour
     {
         _movement?.OnDrawGizmosSelected();
     }
+}
 }

@@ -2,6 +2,12 @@ using UnityEngine;
 
 namespace Pulsar.DataClasses
 {
+/// <summary>
+/// Creates a Singleton from a MonoBehaviour.
+///
+/// Because MonoBehaviours can exist in multiple scenes and be loaded at runtime,
+/// this uses Highlander rules, and the newer one will self-destruct.
+/// </summary>
 public abstract class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 {
     public static T Instance { get; private set; }
