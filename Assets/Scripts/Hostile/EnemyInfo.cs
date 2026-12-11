@@ -1,5 +1,12 @@
 using UnityEngine;
 
+/// <summary>
+/// One enemy type's stats, shared by every ship of that type: how close it
+/// gets and when it backs off, how it drifts, its shooting range and aim, how
+/// much space it keeps from other ships, and its PressureScore (the points for
+/// killing it, and how much of its station's MaxPressure it takes up).
+/// SpaceStation counts two prefabs that share one EnemyInfo as the same type.
+/// </summary>
 [CreateAssetMenu(fileName = "NewEnemyInfo", menuName = "Pulsar/Enemy Info")]
 public class EnemyInfo : ScriptableObject
 {
