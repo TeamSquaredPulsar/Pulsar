@@ -231,6 +231,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1639991655727879402}
     - target: {fileID: -4160512527206970603, guid: 9141fe4656a2ff0468c29dd7d8bb3239, type: 3}
+      propertyPath: <Strategy>k__BackingField
+      value: 
+      objectReference: {fileID: 11400000, guid: 6a35fe4f4ecf23b4c90a479c6a027d0b, type: 2}
+    - target: {fileID: -4160512527206970603, guid: 9141fe4656a2ff0468c29dd7d8bb3239, type: 3}
       propertyPath: <ProjectilePrefab>k__BackingField
       value: 
       objectReference: {fileID: 1682859016921356063, guid: a133161848d51234b97f8554a243a1ab, type: 3}
