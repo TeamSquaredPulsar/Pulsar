@@ -6,6 +6,12 @@ using UnityEngine;
 
 namespace Pulsar.UI
 {
+/// <summary>
+///     A panel that activates and shows the stats of a loose tile when you hover
+///     your cursor over it.
+///     @author Alfredo Luzardo
+///     @version 1.0
+/// </summary>
 [RequireComponent(typeof(CanvasGroup))]
 public class TileStatsPanel : MonoBehaviour
 {
