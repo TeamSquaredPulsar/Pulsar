@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Data class for handling the spawner logic used in the Sandbox.
+/// </summary>
 public class Spawner : MonoBehaviour
 {
     [SerializeField]
@@ -75,17 +78,14 @@ public class Spawner : MonoBehaviour
             }
         }
 
-        if (!checkedAnyCollider)
+        if (checkedAnyCollider)
         {
-            _overlapResults.Clear();
-            if (Physics2D.OverlapCircle(position, 0.25f, filter,
-                    _overlapResults) > 0)
-            {
-                return false;
-            }
+            return true;
         }
 
-        return true;
+        _overlapResults.Clear();
+        return Physics2D.OverlapCircle(position, 0.25f, filter,
+            _overlapResults) <= 0;
     }
 
     public bool TrySpawnObject(
@@ -154,11 +154,13 @@ public class Spawner : MonoBehaviour
                                     new Vector2(Mathf.Cos(angle),
                                         Mathf.Sin(angle)) * radius;
 
-                if (CanSpawnAt(prefab, candidate))
+                if (!CanSpawnAt(prefab, candidate))
                 {
-                    freePosition = candidate;
-                    return true;
+                    continue;
                 }
+
+                freePosition = candidate;
+                return true;
             }
         }
 

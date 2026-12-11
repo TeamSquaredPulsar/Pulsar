@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 /// <summary>
 /// Saves and loads input binding overrides through PlayerPrefs and notifies listeners when bindings are saved.
 /// </summary>

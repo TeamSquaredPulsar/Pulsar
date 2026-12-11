@@ -3,12 +3,14 @@ using UnityEngine;
 
 namespace Pulsar.Utilities
 {
-//Tuning values
+/// <summary>
+/// Tunable variables for the PID Controller.
+/// </summary>
 [Serializable]
 public struct PIDParams
 {
     /*
-     * Proportional output of the current error, AKA where its going,
+     * Proportional output of the current error, AKA where it's going,
      * higher means faster response time
      * Expected range, 0.1 to 100
      * too low it doesn't reach its point, too passes the point and oscillates
@@ -54,6 +56,12 @@ public struct PIDParams
     }
 }
 
+/// <summary>
+/// A Proportional–Integral–Derivative(PID) Controller.
+/// It's a feedback loop that allows for clamping and smoothing of motion/forces
+/// over distance so the enemies don't constantly over/undershoot
+/// and also don't always blast at full power towards their targets.
+/// </summary>
 public class PIDController
 {
     private float _integral;

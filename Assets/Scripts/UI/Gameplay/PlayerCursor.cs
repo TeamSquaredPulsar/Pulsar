@@ -8,6 +8,10 @@ using UnityEngine;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Code for our custom cursor.
+/// Allows us to move it with a controller for building/selecting tiles.
+/// </summary>
 [RequireComponent(typeof(SpriteRenderer), typeof(CircleCollider2D))]
 public class PlayerCursor : MonoBehaviour
 {

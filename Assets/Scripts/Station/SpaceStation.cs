@@ -9,18 +9,20 @@ using Random = UnityEngine.Random;
 namespace Pulsar.Stations
 {
 /// <summary>
+/// <para>
 /// One script for every station. The station's StationProfile says what's
 /// different.
-///
+/// </para><para>
 /// While WaveManager has it switched on (StartSpawning / StopSpawning), it
 /// also sends enemies at the player, topping them up under the profile's
 /// MaxPressure: each living enemy counts its PressureScore, and the station
 /// only spawns one whose score fits the room left. The list of living enemies
 /// is the truth; the current pressure is always added up from it.
-///
+///</para><para>
 /// It doesn't follow the game's state: OnEnable gets it ready, and OnDisable
 /// (which runs when its scene unloads) clears its enemies. So it works the
 /// same in test scenes and in the real game.
+/// </para>
 /// </summary>
 public class SpaceStation : MonoBehaviour, IWaveEnemySource
 {

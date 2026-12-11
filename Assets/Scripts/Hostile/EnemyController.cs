@@ -13,6 +13,11 @@ using Random = UnityEngine.Random;
 
 namespace Pulsar.Hostile
 {
+/// <summary>
+/// Handles calculations and decision-making for the enemy AI.
+/// Tells the attached ShipManager to execute actions based
+/// on the choices made within this class.
+/// </summary>
 [RequireComponent(typeof(ShipManager))]
 public partial class EnemyController : MonoBehaviour
 {

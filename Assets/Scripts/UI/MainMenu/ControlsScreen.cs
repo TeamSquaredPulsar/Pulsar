@@ -81,7 +81,7 @@ public class ControlsScreen : MonoBehaviour
 
             if (bindingIndex < 0)
             {
-                throw new System.InvalidOperationException(
+                throw new InvalidOperationException(
                     $"Missing binding {row.bindingId} for {row.actionName}");
             }
 

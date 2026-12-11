@@ -8,6 +8,11 @@ using UnityEngine;
 
 namespace Pulsar.Ship
 {
+/// <summary>
+/// Data class for calculating thrust of a ship in a particular direction.
+/// This allows us to cache which thrusters are used for what directions,
+/// which saves a TON of processing time.
+/// </summary>
 public class ThrustAtRotation
 {
     public float Thrust;
@@ -20,6 +25,10 @@ public class ThrustAtRotation
     }
 }
 
+/// <summary>
+/// Handles managing all the thrusters attached to the ship and the
+/// various calculations needed to make them work.
+/// </summary>
 public class ThrusterManager : MonoBehaviour
 {
     [SerializeField]

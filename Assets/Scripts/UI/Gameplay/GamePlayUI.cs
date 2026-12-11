@@ -6,6 +6,10 @@ using TMPro;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// UI Class for displaying gameplay UI. Handles toggling child objects
+/// based on player state.
+/// </summary>
 public class GamePlayUI : MonoBehaviour
 {
     [Header("Gameplay")]

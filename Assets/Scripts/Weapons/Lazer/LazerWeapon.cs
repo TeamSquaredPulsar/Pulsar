@@ -1,9 +1,9 @@
 ﻿namespace Pulsar.Weapons.Strategies
 {
 /// <summary>
-///     Represents a LazerWeapon which shoots a LazerBeam.
-///     @author Alfredo Luzardo
-///     @version 1.0
+/// Represents a LazerWeapon which shoots a LazerBeam.
+/// @author Alfredo Luzardo
+/// @version 1.0
 /// </summary>
 public class LazerWeapon : ManualWeapon
 {

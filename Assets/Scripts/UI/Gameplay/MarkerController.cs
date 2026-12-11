@@ -10,6 +10,11 @@ public enum MarkerType
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Represents a directional marker for the player on the screen.
+/// Allows us to show what direction important things are from the players
+/// current position.
+/// </summary>
 public class MarkerController : MonoBehaviour
 {
     [SerializeField]
@@ -121,9 +126,9 @@ public class MarkerController : MonoBehaviour
         return markerType switch
         {
             MarkerType.Objective => Color.lightBlue,
-            MarkerType.Enemy => Color.red,
-            MarkerType.Guide => Color.limeGreen,
-            _ => Color.white,
+            MarkerType.Enemy     => Color.red,
+            MarkerType.Guide     => Color.limeGreen,
+            _                    => Color.white,
         };
     }
 }

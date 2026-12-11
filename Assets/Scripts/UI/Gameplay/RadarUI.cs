@@ -11,10 +11,24 @@ namespace Pulsar.UI
 /// The HUD radar: a see-through screen in a slate outline with a RADAR tab, north
 /// up, the player in the middle and thin rings rippling out from them, plus a
 /// readout of the current wave underneath. Shows every RadarBlip around the player:
-/// - the active station (the one sending enemies) big, in its own colour,
-///   pinned to the screen's edge when it's out of range so it always points the way;
-/// - enemies as small red dots, only while they're in range (no clutter);
-/// - quiet stations from earlier waves as faint dots, only in range.
+/// <list type="bullet">
+/// <item>
+///     <description>
+///         the active station (the one sending enemies) big, in its own colour,
+///         pinned to the screen's edge when it's out of range so it always points the way;
+///     </description>
+/// </item>
+/// <item>
+///     <description>
+///         enemies as small red dots, only while they're in range (no clutter);
+///     </description>
+/// </item>
+/// <item>
+///     <description>
+///         quiet stations from earlier waves as faint dots, only in range.
+///     </description>
+/// </item>
+/// </list>
 /// It builds its own pictures and text when the game starts; this object only
 /// needs a RectTransform (the radar's size and place), the sprites and the font.
 /// Any detail sprite left empty is just left out.
@@ -51,7 +65,8 @@ public class RadarUI : MonoBehaviour
     [SerializeField]
     private Sprite rulerTile;
 
-    [Tooltip("One corner bracket, top-left way round (flipped for the others).")]
+    [Tooltip(
+        "One corner bracket, top-left way round (flipped for the others).")]
     [SerializeField]
     private Sprite bracketSprite;
 
@@ -78,8 +93,9 @@ public class RadarUI : MonoBehaviour
     [SerializeField]
     private Color dimTextColour = new(0.41f, 0.38f, 0.33f, 1f);
 
-    [Tooltip("The RADAR tab's place, from the radar's top-left corner: x, y = " +
-             "offset right and down, z, w = width and height.")]
+    [Tooltip(
+        "The RADAR tab's place, from the radar's top-left corner: x, y = " +
+        "offset right and down, z, w = width and height.")]
     [SerializeField]
     private Vector4 labelArea = new(8f, 2f, 84f, 22f);
 
@@ -94,7 +110,8 @@ public class RadarUI : MonoBehaviour
     [SerializeField]
     private float readoutRightWidth = 64f;
 
-    [Tooltip("Largest readout text size; it shrinks to fit, never grows past this.")]
+    [Tooltip(
+        "Largest readout text size; it shrinks to fit, never grows past this.")]
     [Min(1f)]
     [SerializeField]
     private float readoutMaxFontSize = 18f;
@@ -104,19 +121,22 @@ public class RadarUI : MonoBehaviour
     private float readoutLetterSpacing = 4f;
 
     [Header("Screen")]
-    [Tooltip("Where the screen sits inside the tablet, in UI pixels from each " +
-             "edge: x = left, y = top, z = right, w = bottom. Blips and ripples " +
-             "stay inside it.")]
+    [Tooltip(
+        "Where the screen sits inside the tablet, in UI pixels from each " +
+        "edge: x = left, y = top, z = right, w = bottom. Blips and ripples " +
+        "stay inside it.")]
     [SerializeField]
     private Vector4 screenPadding = new(16f, 34f, 10f, 40f);
 
-    [Tooltip("World units from the player to the screen's nearer edges (top and " +
-             "bottom on a wide screen; you see a bit further sideways).")]
+    [Tooltip(
+        "World units from the player to the screen's nearer edges (top and " +
+        "bottom on a wide screen; you see a bit further sideways).")]
     [Min(1f)]
     [SerializeField]
     private float range = 80f;
 
-    [Tooltip("UI pixels between the screen's edge and the furthest a blip goes.")]
+    [Tooltip(
+        "UI pixels between the screen's edge and the furthest a blip goes.")]
     [Min(0f)]
     [SerializeField]
     private float edgeInset = 6f;
@@ -162,12 +182,14 @@ public class RadarUI : MonoBehaviour
     [SerializeField]
     private float rippleInterval = 1.4f;
 
-    [Tooltip("Seconds a ring takes to grow to the screen's far edge and fade out.")]
+    [Tooltip(
+        "Seconds a ring takes to grow to the screen's far edge and fade out.")]
     [Min(0.1f)]
     [SerializeField]
     private float rippleLifetime = 2.8f;
 
-    [Tooltip("Ring colour when it leaves the player; it fades to clear as it grows.")]
+    [Tooltip(
+        "Ring colour when it leaves the player; it fades to clear as it grows.")]
     [SerializeField]
     private Color rippleColour = new(0.73f, 0.68f, 0.6f, 0.55f);
 
@@ -219,8 +241,10 @@ public class RadarUI : MonoBehaviour
         _rippleLayer = MakeLayer("Ripples", _screen);
         MakeTiled("Scanlines", _screen, scanlineTile);
         MakeBrackets();
-        MakeSmall("North", _screen, northSprite, new Vector2(0.5f, 1f), new Vector2(0f, -4f));
-        MakeSmall("Crosshair", _screen, crosshairSprite, new Vector2(0.5f, 0.5f), Vector2.zero);
+        MakeSmall("North", _screen, northSprite, new Vector2(0.5f, 1f),
+            new Vector2(0f, -4f));
+        MakeSmall("Crosshair", _screen, crosshairSprite,
+            new Vector2(0.5f, 0.5f), Vector2.zero);
         _blipLayer = MakeLayer("Blips", _screen);
 
         Image player = MakeImage("Player", _screen, playerSprite, playerColour);
@@ -237,12 +261,15 @@ public class RadarUI : MonoBehaviour
             rect.anchorMax = new Vector2(0f, 1f);
             rect.pivot = new Vector2(0f, 0.5f);
             rect.offsetMin = new Vector2(4f, screenPadding.w);
-            rect.offsetMax = new Vector2(4f + rulerTile.rect.width, -screenPadding.y);
+            rect.offsetMax
+                = new Vector2(4f + rulerTile.rect.width, -screenPadding.y);
         }
 
-        MakeSmall("Signal", box, signalSprite, new Vector2(1f, 1f), new Vector2(-8f, -5f));
+        MakeSmall("Signal", box, signalSprite, new Vector2(1f, 1f),
+            new Vector2(-8f, -5f));
 
-        TMP_Text label = MakeText("Label", box, TextAlignmentOptions.MidlineLeft);
+        TMP_Text label
+            = MakeText("Label", box, TextAlignmentOptions.MidlineLeft);
         label.text = "RADAR";
         label.color = textColour;
         RectTransform labelRect = label.rectTransform;
@@ -255,12 +282,17 @@ public class RadarUI : MonoBehaviour
         const float gap = 8f;
         const float leftEdge = 12f;
         const float rightEdge = 16f;
-        _readoutRight = MakeReadout("ReadoutRight", box, TextAlignmentOptions.MidlineRight,
+        _readoutRight = MakeReadout("ReadoutRight", box,
+            TextAlignmentOptions.MidlineRight,
             new Vector2(1f, 0f), new Vector2(1f, 0f),
-            new Vector2(-rightEdge - readoutRightWidth, 2f), new Vector2(-rightEdge, readoutHeight - 2f));
-        _readoutLeft = MakeReadout("ReadoutLeft", box, TextAlignmentOptions.MidlineLeft,
+            new Vector2(-rightEdge - readoutRightWidth, 2f),
+            new Vector2(-rightEdge, readoutHeight - 2f));
+        _readoutLeft = MakeReadout("ReadoutLeft", box,
+            TextAlignmentOptions.MidlineLeft,
             new Vector2(0f, 0f), new Vector2(1f, 0f),
-            new Vector2(leftEdge, 2f), new Vector2(-rightEdge - readoutRightWidth - gap, readoutHeight - 2f));
+            new Vector2(leftEdge, 2f),
+            new Vector2(-rightEdge - readoutRightWidth - gap,
+                readoutHeight - 2f));
     }
 
     private void LateUpdate()
@@ -275,13 +307,15 @@ public class RadarUI : MonoBehaviour
         }
 
         Vector2 centre = _player.position;
-        Vector2 half = _screen.rect.size / 2f - new Vector2(edgeInset, edgeInset);
+        Vector2 half = _screen.rect.size / 2f -
+                       new Vector2(edgeInset, edgeInset);
 
         // The same scale both ways, so distances aren't squashed on a wide screen.
         float pixelsPerUnit = Mathf.Min(half.x, half.y) / range;
 
         _playerIcon.anchoredPosition = Vector2.zero;
-        _playerIcon.localRotation = Quaternion.Euler(0f, 0f, _player.eulerAngles.z);
+        _playerIcon.localRotation
+            = Quaternion.Euler(0f, 0f, _player.eulerAngles.z);
 
         UpdateRipples(Mathf.Max(half.x, half.y) + edgeInset);
 
@@ -291,18 +325,25 @@ public class RadarUI : MonoBehaviour
         HideUnusedIcons();
     }
 
-    private void DrawBlips(Vector2 centre, Vector2 half, float pixelsPerUnit, bool activeStations)
+    private void DrawBlips(
+        Vector2 centre,
+        Vector2 half,
+        float pixelsPerUnit,
+        bool activeStations)
     {
         foreach (RadarBlip blip in RadarBlip.All)
         {
-            bool isActiveStation = blip.Kind == RadarBlipKind.Station && blip.Active;
+            bool isActiveStation
+                = blip.Kind == RadarBlipKind.Station && blip.Active;
             if (isActiveStation != activeStations)
             {
                 continue;
             }
 
-            Vector2 offset = ((Vector2)blip.transform.position - centre) * pixelsPerUnit;
-            bool inRange = Mathf.Abs(offset.x) <= half.x && Mathf.Abs(offset.y) <= half.y;
+            Vector2 offset = ((Vector2)blip.transform.position - centre) *
+                             pixelsPerUnit;
+            bool inRange = Mathf.Abs(offset.x) <= half.x &&
+                           Mathf.Abs(offset.y) <= half.y;
             if (!inRange)
             {
                 if (!isActiveStation)
@@ -311,7 +352,8 @@ public class RadarUI : MonoBehaviour
                 }
 
                 // Out of range: slide it back along its direction to the edge.
-                offset *= Mathf.Min(half.x / Mathf.Abs(offset.x), half.y / Mathf.Abs(offset.y));
+                offset *= Mathf.Min(half.x / Mathf.Abs(offset.x),
+                    half.y / Mathf.Abs(offset.y));
             }
 
             Image icon = NextIcon();
@@ -395,7 +437,8 @@ public class RadarUI : MonoBehaviour
         int free = _rings.FindIndex(ring => !ring.gameObject.activeSelf);
         if (free < 0)
         {
-            GameObject go = new("Ring", typeof(RectTransform), typeof(CanvasRenderer), typeof(RadarRing));
+            GameObject go = new("Ring", typeof(RectTransform),
+                typeof(CanvasRenderer), typeof(RadarRing));
             go.transform.SetParent(_rippleLayer, false);
             RadarRing ring = go.GetComponent<RadarRing>();
             ring.raycastTarget = false;
@@ -467,16 +510,19 @@ public class RadarUI : MonoBehaviour
             throw new ArgumentException("Could not find Wave Manager!");
         }
 
-        WaveManager.WavePhase phase = _waves ? _waves.Phase : WaveManager.WavePhase.NotStarted;
+        WaveManager.WavePhase phase
+            = _waves ? _waves.Phase : WaveManager.WavePhase.NotStarted;
         int wave = _waves ? _waves.WaveNumber : 0;
         int number = phase switch
         {
-            WaveManager.WavePhase.Waiting or WaveManager.WavePhase.Spawning => _waves.SecondsLeft,
+            WaveManager.WavePhase.Waiting or WaveManager.WavePhase.Spawning =>
+                _waves.SecondsLeft,
             WaveManager.WavePhase.Clearing => _waves.EnemiesLeft,
-            _ => 0,
+            _                              => 0,
         };
 
-        if (phase == _shownPhase && wave == _shownWave && number == _shownNumber)
+        if (phase == _shownPhase && wave == _shownWave &&
+            number == _shownNumber)
         {
             return;
         }
@@ -493,10 +539,14 @@ public class RadarUI : MonoBehaviour
 
         (string left, string right) = phase switch
         {
-            WaveManager.WavePhase.Waiting => ($"<color=#{dim}>NEXT WAVE</color>", Clock(number)),
-            WaveManager.WavePhase.Spawning => ($"{waveTag}<space=10>{waveName}", Clock(number)),
-            WaveManager.WavePhase.Clearing => ($"{waveTag}<space=10>CLEAR", $"{number} LEFT"),
-            WaveManager.WavePhase.AllCleared => ("ALL WAVES CLEAR", string.Empty),
+            WaveManager.WavePhase.Waiting => (
+                $"<color=#{dim}>NEXT WAVE</color>", Clock(number)),
+            WaveManager.WavePhase.Spawning => ($"{waveTag}<space=10>{waveName}",
+                Clock(number)),
+            WaveManager.WavePhase.Clearing => ($"{waveTag}<space=10>CLEAR",
+                $"{number} LEFT"),
+            WaveManager.WavePhase.AllCleared => ("ALL WAVES CLEAR",
+                string.Empty),
             _ => ($"<color=#{dim}>STANDBY</color>", string.Empty),
         };
 
@@ -504,7 +554,8 @@ public class RadarUI : MonoBehaviour
         _readoutRight.text = right;
     }
 
-    private static string Clock(int seconds) => $"{seconds / 60}:{seconds % 60:00}";
+    private static string Clock(int seconds) =>
+        $"{seconds / 60}:{seconds % 60:00}";
 
     // The four corner brackets just inside the screen.
     private void MakeBrackets()
@@ -514,21 +565,31 @@ public class RadarUI : MonoBehaviour
             return;
         }
 
-        Vector2[] corners = { new(0f, 1f), new(1f, 1f), new(0f, 0f), new(1f, 0f), };
+        Vector2[] corners =
+            { new(0f, 1f), new(1f, 1f), new(0f, 0f), new(1f, 0f), };
         foreach (Vector2 corner in corners)
         {
-            Image bracket = MakeImage("Bracket", _screen, bracketSprite, Color.white);
+            Image bracket = MakeImage("Bracket", _screen, bracketSprite,
+                Color.white);
             RectTransform rect = bracket.rectTransform;
             rect.anchorMin = rect.anchorMax = rect.pivot = corner;
             rect.sizeDelta = bracketSprite.rect.size;
-            rect.anchoredPosition = new Vector2(corner.x < 0.5f ? 3f : -3f, corner.y > 0.5f ? -3f : 3f);
+            rect.anchoredPosition = new Vector2(corner.x < 0.5f ? 3f : -3f,
+                corner.y > 0.5f ? -3f : 3f);
             // The sprite is the top-left one: mirror it for the other corners.
-            rect.localScale = new Vector3(corner.x < 0.5f ? 1f : -1f, corner.y > 0.5f ? 1f : -1f, 1f);
+            rect.localScale = new Vector3(corner.x < 0.5f ? 1f : -1f,
+                corner.y > 0.5f ? 1f : -1f, 1f);
         }
     }
 
-    private TMP_Text MakeReadout(string objectName, RectTransform box, TextAlignmentOptions alignment,
-        Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
+    private TMP_Text MakeReadout(
+        string objectName,
+        RectTransform box,
+        TextAlignmentOptions alignment,
+        Vector2 anchorMin,
+        Vector2 anchorMax,
+        Vector2 offsetMin,
+        Vector2 offsetMax)
     {
         TMP_Text text = MakeText(objectName, box, alignment);
         text.color = textColour;
@@ -543,7 +604,10 @@ public class RadarUI : MonoBehaviour
         return text;
     }
 
-    private TMP_Text MakeText(string objectName, Transform parent, TextAlignmentOptions alignment)
+    private TMP_Text MakeText(
+        string objectName,
+        Transform parent,
+        TextAlignmentOptions alignment)
     {
         GameObject go = new(objectName, typeof(RectTransform));
         go.transform.SetParent(parent, false);
@@ -563,7 +627,10 @@ public class RadarUI : MonoBehaviour
         return text;
     }
 
-    private static void MakeTiled(string objectName, RectTransform parent, Sprite tile)
+    private static void MakeTiled(
+        string objectName,
+        RectTransform parent,
+        Sprite tile)
     {
         if (!tile)
         {
@@ -575,8 +642,12 @@ public class RadarUI : MonoBehaviour
         Stretch(image.rectTransform);
     }
 
-    private static void MakeSmall(string objectName, RectTransform parent, Sprite sprite,
-        Vector2 anchor, Vector2 position)
+    private static void MakeSmall(
+        string objectName,
+        RectTransform parent,
+        Sprite sprite,
+        Vector2 anchor,
+        Vector2 position)
     {
         if (!sprite)
         {
@@ -592,15 +663,21 @@ public class RadarUI : MonoBehaviour
 
     private static RectTransform MakeLayer(string objectName, Transform parent)
     {
-        RectTransform layer = new GameObject(objectName, typeof(RectTransform)).GetComponent<RectTransform>();
+        RectTransform layer = new GameObject(objectName, typeof(RectTransform))
+            .GetComponent<RectTransform>();
         layer.SetParent(parent, false);
         Stretch(layer);
         return layer;
     }
 
-    private static Image MakeImage(string objectName, Transform parent, Sprite sprite, Color colour)
+    private static Image MakeImage(
+        string objectName,
+        Transform parent,
+        Sprite sprite,
+        Color colour)
     {
-        GameObject go = new(objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        GameObject go = new(objectName, typeof(RectTransform),
+            typeof(CanvasRenderer), typeof(Image));
         go.transform.SetParent(parent, false);
         Image image = go.GetComponent<Image>();
         image.sprite = sprite;

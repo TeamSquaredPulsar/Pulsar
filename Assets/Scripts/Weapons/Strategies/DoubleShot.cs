@@ -5,9 +5,9 @@ using UnityEngine;
 namespace Pulsar.Weapons.Strategies
 {
 /// <summary>
-///     Shoots two bullets at a time
-///     @author Alfredo Luzardo
-///     @version 1.0
+/// Shoots two bullets at a time
+/// @author Alfredo Luzardo
+/// @version 1.0
 /// </summary>
 [CreateAssetMenu(fileName = "DoubleShot",
     menuName = "Scriptable Objects/DoubleShot")]

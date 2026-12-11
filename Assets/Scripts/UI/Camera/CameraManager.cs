@@ -8,9 +8,13 @@ using UnityEngine;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Manages the camera setup and state between scenes.
+/// Does not get destroyed between scenes, which ensures we always have a
+/// main camera that is active when we load in to new scenes.
+/// </summary>
 public class CameraManager : Singleton<CameraManager>
 {
-
     [SerializeField]
     private Camera mainCamera;
 
