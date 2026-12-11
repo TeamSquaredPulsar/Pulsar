@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 /// <summary>
@@ -20,16 +19,18 @@ public class TripleShot : WeaponStrategy
     [SerializeField]
     private float k_RightAngle = 45f;
 
+    [SerializeField]
+    private float k_DefaultRotation = 0f;
 
-    /// <inheritdoc/>
-    public override void Fire(
-        Transform firePoint,
-        Weapon weapon,
-        Func<Transform, GameObject> spawnProjectile)
+    /// <summary>
+    /// Shoots three times at different angles
+    /// </summary>
+    /// <param name="firePoint"></param>
+    public override void Fire(Transform firePoint, Weapon weapon)
     {
-        Shoot(firePoint, k_LeftAngle, spawnProjectile);
-        Shoot(firePoint, k_DefaultRotation, spawnProjectile);
-        Shoot(firePoint, k_RightAngle, spawnProjectile);
+        Shoot(firePoint, k_LeftAngle);
+        Shoot(firePoint, k_MiddleAngle);
+        Shoot(firePoint, k_RightAngle);
     }
 
     /// <summary>
@@ -38,13 +39,18 @@ public class TripleShot : WeaponStrategy
     /// </summary>
     /// <param name="firePoint"></param>
     /// <param name="angle"></param>
-    private void Shoot(
-        Transform firePoint,
-        float angle,
-        Func<Transform, GameObject> SpawnProjectile)
+    private void Shoot(Transform firePoint, float angle)
     {
-        Transform newPoint = firePoint;
-        newPoint.Rotate(new Vector3(0, 0, angle));
-        SpawnProjectile(newPoint);
+        GameObject projectile = Instantiate(
+            projectilePrefab,
+            firePoint.position,
+            firePoint.rotation * Quaternion.Euler(
+                k_DefaultRotation,
+                k_DefaultRotation,
+                angle)
+        );
+
+        Projectile projectileComponent = projectile.GetComponent<Projectile>();
+        projectileComponent.SetSpeed(projectileSpeed);
     }
 }

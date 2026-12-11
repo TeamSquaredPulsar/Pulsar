@@ -1,3 +1,7 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
 /// <summary>
 /// Represents a single player weapon
 /// - each of the players weapon tiles will likely have this
@@ -9,13 +13,29 @@
 /// </summary>
 public class PlayerWeapon : Weapon
 {
-    public override void Fire()
+    private float fireTimer;
+
+    // TODO: Refactor into coroutine/async func
+    //   - In order to not need to do this every frame
+    //   - Can set bool, run coroutine for n seconds,
+    //     then reset the bool
+    /// <summary>
+    /// Trigger the weapon fire if the button is clicked
+    /// </summary>
+    private void Update()
     {
-        if (!isActiveAndEnabled || !CanFire)
+        fireTimer += Time.deltaTime;
+    }
+
+    public void Fire()
+    {
+        if (!isActiveAndEnabled ||
+            fireTimer < weaponStrategy.fireRate)
         {
             return;
         }
 
-        base.Fire();
+        weaponStrategy.Fire(firePoint, this);
+        fireTimer = 0f;
     }
 }

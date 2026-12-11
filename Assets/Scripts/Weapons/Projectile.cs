@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// <summary>
@@ -8,29 +9,42 @@ using UnityEngine;
 /// @author Alfredo Luzardo
 /// @version 1.1
 /// </summary>
-[RequireComponent(typeof(Rigidbody2D))]
 public class Projectile : MonoBehaviour
 {
-    [field: SerializeField]
-    public int Damage { get; protected set; } = 10;
-
     [SerializeField]
-    protected float damageRadius = 1f;
-
-    [SerializeField]
-    protected float speed = 10f;
+    private float speed;
 
     [SerializeField]
     private float lifeTime;
 
     [SerializeField]
+    private GameObject launchEffectPrefab;
+
+    [SerializeField]
     private GameObject hitEffectPrefab;
+
+    // Some useful setters
+    public void SetSpeed(float input) => speed = input;
 
     /// <summary>
     /// Start method.
     /// </summary>
     private void Start()
     {
+        transform.SetParent(null);
+        // launch effect
+        if (launchEffectPrefab != null)
+        {
+            Debug.Log("launch Effect");
+        }
+    }
+
+    /// <summary>
+    /// Move the projectile
+    /// </summary>
+    private void Update()
+    {
+        transform.position += transform.up * (speed * Time.deltaTime);
         Destroy(gameObject, lifeTime);
     }
 
@@ -42,7 +56,7 @@ public class Projectile : MonoBehaviour
     private void OnCollisionEnter2D(Collision2D collision)
     {
         // Bullets cant collide
-        if (collision.gameObject.GetComponent<Projectile>())
+        if (collision.gameObject.GetComponent<Projectile>() != null)
         {
             return;
         }
@@ -53,27 +67,8 @@ public class Projectile : MonoBehaviour
             Debug.Log("Hit Effect");
         }
 
-        // [AL] TODO: Will need to deal damage here?
+        // Will need to deal damage here?
 
         Destroy(gameObject);
-    }
-
-    public GameObject SpawnProjectile(
-        Transform spawnTransform,
-        Collider2D parentCollider)
-    {
-        GameObject projectile = Instantiate(gameObject,
-            spawnTransform.position, Quaternion.identity);
-        projectile.transform.up = spawnTransform.up;
-
-        Physics2D.IgnoreCollision(projectile.GetComponent<Collider2D>(),
-            parentCollider);
-
-        if (projectile.TryGetComponent(out Rigidbody2D rb))
-        {
-            rb.linearVelocity = rb.transform.up * speed;
-        }
-
-        return projectile;
     }
 }
