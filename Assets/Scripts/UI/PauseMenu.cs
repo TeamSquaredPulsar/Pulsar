@@ -5,7 +5,9 @@ using UnityEngine.InputSystem;
 
 namespace Pulsar.UI
 {
-/// In-game pause menu.
+/// <summary>
+/// The in-game pause menu.
+/// </summary>
 [DefaultExecutionOrder(-1)]
 public class PauseMenu : MonoBehaviour
 {

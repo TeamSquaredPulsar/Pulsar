@@ -1,8 +1,13 @@
 using Audune.Utils.Dictionary;
 using Pulsar.DataClasses;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Interfaces;
 using UnityEngine;
 
+namespace Pulsar.Tiles
+{
+/// <summary>
+/// Defines the ship core and exposes its directional thrust, rotation, and death explosion configuration.
+/// </summary>
 public class CoreTile : Tile, IThrustable, IShipCore
 {
     [field: SerializeField]
@@ -42,4 +47,5 @@ public class CoreTile : Tile, IThrustable, IShipCore
     public void DeactivateRotation()
     {
     }
+}
 }

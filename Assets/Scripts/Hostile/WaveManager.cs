@@ -13,12 +13,13 @@ namespace Pulsar.Hostile
 [Serializable]
 public class StationSpawn
 {
-    [Tooltip(
-        "A station prefab with a SpaceStation (anything that is an IWaveEnemySource).")]
+    [Tooltip("A station prefab with a SpaceStation " +
+             "(anything that is an IWaveEnemySource).")]
     public GameObject stationPrefab;
 
-    [Tooltip("Optional. Leave empty for a random spot near the player (see " +
-             "WaveManager's Random Station Positions). Set it to place the station here.")]
+    [Tooltip("Optional. Leave empty for a random spot near the player " +
+             "(see WaveManager's Random Station Positions)." +
+             " Set it to place the station here.")]
     public Transform spawnPoint;
 }
 

@@ -5,9 +5,14 @@ using FMOD.Studio;
 using FMODUnity;
 using Pulsar.Audio;
 using Pulsar.DataClasses;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Interfaces;
 using UnityEngine;
 
+namespace Pulsar.Tiles
+{
+/// <summary>
+/// Defines a thruster tile and manages its thrust state, particle effects, and audio.
+/// </summary>
 [RequireComponent(typeof(StudioEventEmitter))]
 public class ThrusterTile : Tile, IThrustable
 {
@@ -122,4 +127,5 @@ public class ThrusterTile : Tile, IThrustable
         yield return ("Thrust", $"{DirectionalThrust.Values.Max():0.#}");
         yield return ("Rotation", $"{RotationForce:0.##}");
     }
+}
 }

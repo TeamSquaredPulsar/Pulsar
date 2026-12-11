@@ -641,10 +641,7 @@ PrefabInstance:
     - {fileID: 4533177236349318532, guid: 18460059864b61d48bdd8fec899c6b82, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 7621465928010011671, guid: 18460059864b61d48bdd8fec899c6b82, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2136651666}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18460059864b61d48bdd8fec899c6b82, type: 3}
 --- !u!1 &1840257808
 GameObject:
@@ -769,30 +766,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &2136651661 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7621465928010011671, guid: 18460059864b61d48bdd8fec899c6b82, type: 3}
-  m_PrefabInstance: {fileID: 1738454277}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2136651666
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2136651661}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e1728f87219b9e4cb103c241b07f403, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Pulsar.Tiles::Pulsar.Tiles.TileDamageEffects
-  effects:
-  - fromState: 2
-    prefab: {fileID: 794490070444376167, guid: 3d1390bda1ef60c49916f522c9826022, type: 3}
-  - fromState: 3
-    prefab: {fileID: 1946850486709201825, guid: 041e12ab9000bc546bd95ea766bdd953, type: 3}
-  - fromState: 4
-    prefab: {fileID: 3889677246531013986, guid: 0e454f1e8fa786146864b0a230ce5bff, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -13,6 +13,11 @@ using UnityEngine.ResourceManagement.ResourceProviders;
 
 namespace Pulsar
 {
+/// <summary>
+/// Used to control data flow between game elements and scenes.
+/// Handles loading of scenes, adjusting the game state, and initializing
+/// the audio.
+/// </summary>
 public class GameManager : Singleton<GameManager>
 {
     [BoxGroup("References")]
@@ -70,7 +75,7 @@ public class GameManager : Singleton<GameManager>
         Instantiate(playerPrefab, Vector3.zero, Quaternion.identity);
     }
 
-    public Task LoadLevel(GameState levelState)
+    public async Task LoadLevel(GameState levelState)
     {
         if (!scenes.TryGetValue(levelState, out SceneReference scene))
         {
@@ -78,7 +83,7 @@ public class GameManager : Singleton<GameManager>
                 $"No scene found for state {levelState}!");
         }
 
-        return SceneTransition.Run(() => LoadLevelScene(levelState, scene));
+        await SceneTransition.Run(() => LoadLevelScene(levelState, scene));
     }
 
     private async Task LoadLevelScene(

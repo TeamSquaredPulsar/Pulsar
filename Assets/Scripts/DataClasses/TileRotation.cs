@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Pulsar.DataClasses
 {
+/// <summary>
+/// Tracks the relative facing of the tile; "Up" is roughly equivalent to "Forward"
+/// </summary>
 public enum TileRotation
 {
     Up = 0,
@@ -10,6 +13,12 @@ public enum TileRotation
     Down = 2,
     Right = 3,
 }
+
+/// <summary>
+/// Methods that are useful for manipulating <see cref="TileRotation"/>s to work
+/// with other systems, such as Vector2Int and Floats. Also allows for common
+/// "math" operations, such as addition and subtraction.
+/// </summary>
 public static class TileRotationExtensions
 {
     private const int k_FullCircleDegrees = 360;

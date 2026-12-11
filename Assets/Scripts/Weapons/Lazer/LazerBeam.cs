@@ -1,11 +1,17 @@
 ﻿using System;
-using Pulsar.Hazards;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Hazards;
+using Pulsar.Interactions.Interfaces;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 namespace Pulsar.Weapons
 {
+/// <summary>
+/// A continuous beam that is used in LazerWeapon. It damages the first solid
+/// thing in its path at a fixed tick rate.
+/// @author Alfredo Luzardo
+/// @version 1.0
+/// </summary>
 [RequireComponent(typeof(Weapon))]
 public class LazerBeam : MonoBehaviour
 {
@@ -69,7 +75,7 @@ public class LazerBeam : MonoBehaviour
     [Range(0.05f, 1f)]
     private float sourceCalmFraction = 0.3f;
 
-    // This is for an effect at the firepoint, im using glow
+    // This is for an effect at the firepoint, I'm using glow
     [SerializeField]
     private ParticleSystem sourceEffect;
 

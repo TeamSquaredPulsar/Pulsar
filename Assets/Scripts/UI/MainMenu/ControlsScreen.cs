@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -7,9 +8,12 @@ using UnityEngine.UI;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Builds the controls screen, performs interactive key rebinding, and saves or resets binding overrides.
+/// </summary>
 public class ControlsScreen : MonoBehaviour
 {
-    [System.Serializable]
+    [Serializable]
     private class BindingRow
     {
         public string actionName;
@@ -77,7 +81,7 @@ public class ControlsScreen : MonoBehaviour
 
             if (bindingIndex < 0)
             {
-                throw new System.InvalidOperationException(
+                throw new InvalidOperationException(
                     $"Missing binding {row.bindingId} for {row.actionName}");
             }
 

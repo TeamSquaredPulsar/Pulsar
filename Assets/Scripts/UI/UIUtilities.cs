@@ -4,6 +4,9 @@ using UnityEngine.UI;
 
 namespace Pulsar.UI
 {
+/// <summary>
+/// Provides reusable UI fade coroutines and the shared high score storage key.
+/// </summary>
 public static class UIUtilities
 {
     public const string HighScoreKey = "HighScore";

@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace Pulsar.Settings
 {
+/// <summary>
+///  Defines display and audio preferences, supported resolutions, default values, and settings validation.
+/// </summary>
 [Serializable]
 public class GameSettings
 {

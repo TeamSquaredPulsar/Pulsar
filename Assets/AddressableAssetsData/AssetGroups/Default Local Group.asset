@@ -18,8 +18,7 @@ MonoBehaviour:
   - m_GUID: 18caf6f054b53be4681f971c4e5a5e4a
     m_Address: Assets/Scenes/Sandbox.unity
     m_ReadOnly: 0
-    m_SerializedLabels:
-    - scene
+    m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 466858851be531f45a3902e4934e0209
     m_Address: Assets/Scenes/Tutorial.unity

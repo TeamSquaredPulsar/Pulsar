@@ -2,10 +2,12 @@ using System;
 using System.IO;
 using Pulsar.Audio;
 using UnityEngine;
-// using Pulsar.Audio;
 
 namespace Pulsar.Settings
 {
+/// <summary>
+/// Loads and saves game preferences as JSON and applies display and audio settings at runtime.
+/// </summary>
 public static class GameSettingsStore
 {
     private const string k_FileName = "gamecof.data";

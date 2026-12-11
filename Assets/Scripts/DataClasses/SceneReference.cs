@@ -8,6 +8,11 @@ using UnityEditor;
 
 namespace Pulsar.DataClasses
 {
+/// <summary>
+/// Allows for using a SerializeReference for Scenes in the editor.
+/// This means we can avoid using string references to load scenes, and we can
+/// do asynchronous scene loading via Streamable Assets.
+/// </summary>
 [Serializable]
 public class SceneReference : AssetReference
 {

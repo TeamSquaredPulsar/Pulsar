@@ -4,10 +4,17 @@ using Pulsar.Audio;
 using Pulsar.DataClasses;
 using Pulsar.Settings.Input;
 using Pulsar.Ship;
+using Pulsar.Tiles;
 using UnityEngine;
 
 namespace Pulsar.Player
 {
+/// <summary>
+/// Class that handles converting player input into actions on the player ship.
+/// Allows various UI elements and stateful objects to listen for events
+/// and access player ship data without having to access or
+/// know about what a "ship" is.
+/// </summary>
 [RequireComponent(typeof(ShipManager))]
 public class PlayerController : MonoBehaviour
 {

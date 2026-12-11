@@ -2,11 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Pulsar.DataClasses;
-using Pulsar.Interfaces;
+using Pulsar.Interactions.Interfaces;
+using Pulsar.Tiles;
 using UnityEngine;
 
 namespace Pulsar.Ship
 {
+/// <summary>
+/// Data class for calculating thrust of a ship in a particular direction.
+/// This allows us to cache which thrusters are used for what directions,
+/// which saves a TON of processing time.
+/// </summary>
 public class ThrustAtRotation
 {
     public float Thrust;
@@ -19,6 +25,10 @@ public class ThrustAtRotation
     }
 }
 
+/// <summary>
+/// Handles managing all the thrusters attached to the ship and the
+/// various calculations needed to make them work.
+/// </summary>
 public class ThrusterManager : MonoBehaviour
 {
     [SerializeField]
@@ -207,7 +217,7 @@ public class ThrusterManager : MonoBehaviour
     }
 
     //Used exclusively by the enemies currently, potentially could be made
-    //local in the controller or a derived thrust manager for jsut enemies
+    //local in the controller or a derived thrust manager for just enemies
     public Vector2 GetMaxLocalAccel(Vector2 localDir)
     {
         if (rb.mass <= k_FloatPointError)

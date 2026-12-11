@@ -1,7 +1,14 @@
 using System.Collections;
-using Pulsar.Interactions;
+using Pulsar.DataClasses;
 using UnityEngine;
 
+namespace Pulsar.Tiles
+{
+/// <summary>
+/// Blinks a status light over a tile whenever the health state changes.
+/// @author Alfredo Luzardo
+/// @version 1.0
+/// </summary>
 [RequireComponent(typeof(SpriteRenderer))]
 public class TileStatusLight : MonoBehaviour
 {
@@ -76,4 +83,5 @@ public class TileStatusLight : MonoBehaviour
 
         _blinkRoutine = null;
     }
+}
 }

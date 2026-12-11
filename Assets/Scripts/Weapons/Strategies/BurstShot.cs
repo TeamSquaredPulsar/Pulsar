@@ -6,10 +6,7 @@ using UnityEngine;
 namespace Pulsar.Weapons.Strategies
 {
 /// <summary>
-/// Represents a BurstShot
-///
 /// Shoots bullets in a burst
-///
 /// @author Alfredo Luzardo
 /// @version 1.0
 /// </summary>
