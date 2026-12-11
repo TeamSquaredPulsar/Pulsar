@@ -1,12 +1,18 @@
-﻿// ReSharper disable once RedundantUsingDirective
+﻿using Pulsar.Interactions;
+using UnityEngine;
+// ReSharper disable once RedundantUsingDirective
 using System.Linq;
-using Pulsar.Interactions;
 // ReSharper disable once RedundantUsingDirective
 using UnityEditor;
-using UnityEngine;
 
 namespace Pulsar.DataClasses
 {
+/// <summary>
+///     A set of sprites for a tile, one for each health state. This is so we can
+///     make tiles look more damaged
+///     @author Alfredo Luzardo
+///     @version 1.1
+/// </summary>
 [CreateAssetMenu(fileName = "NewSprites", menuName = "Pulsar/Tile Sprites")]
 public class TileSprites : ScriptableObject
 {
@@ -22,28 +28,6 @@ public class TileSprites : ScriptableObject
 
     [SerializeField]
     private Sprite[] frames = new Sprite[k_Length];
-
-    public Sprite Get(HealthState state)
-    {
-        if (frames == null || frames.Length == 0)
-        {
-            return null;
-        }
-
-        int index = state switch
-        {
-            HealthState.FullHealth             => k_FirstSprite,
-            HealthState.LessOrEqualTo75Percent => k_SecondSprite,
-            HealthState.LessOrEqualTo50Percent => k_ThirdSprite,
-            HealthState.LessOrEqualTo25Percent => k_FourthSprite,
-            HealthState.LessOrEqualTo10Percent => k_FifthSprite,
-            _                                  => k_FirstSprite,
-        };
-
-        // safety clamp in case there aren't enough sprites in the sheet
-        index = Mathf.Min(index, frames.Length - 1);
-        return frames[index] ? frames[index] : frames[k_FirstSprite];
-    }
 
     // This auto gets the sliced frames and puts them in order in the list
 #if UNITY_EDITOR
@@ -72,5 +56,27 @@ public class TileSprites : ScriptableObject
         }
     }
 #endif
+
+    public Sprite Get(HealthState state)
+    {
+        if (frames == null || frames.Length == 0)
+        {
+            return null;
+        }
+
+        int index = state switch
+        {
+            HealthState.FullHealth => k_FirstSprite,
+            HealthState.LessOrEqualTo75Percent => k_SecondSprite,
+            HealthState.LessOrEqualTo50Percent => k_ThirdSprite,
+            HealthState.LessOrEqualTo25Percent => k_FourthSprite,
+            HealthState.LessOrEqualTo10Percent => k_FifthSprite,
+            _ => k_FirstSprite,
+        };
+
+        // safety clamp in case there aren't enough sprites in the sheet
+        index = Mathf.Min(index, frames.Length - 1);
+        return frames[index] ? frames[index] : frames[k_FirstSprite];
+    }
 }
 }

@@ -4,6 +4,8 @@ namespace Pulsar.UI
 {
 /// <summary>
 ///     Outlines the player ship tile under the cursor.
+///     @author Alfredo Luzardo
+///     @version 1.0
 /// </summary>
 public class ShipTileHoverHighlight : MonoBehaviour
 {

@@ -5,6 +5,14 @@ using UnityEngine;
 
 namespace Pulsar.Tiles
 {
+/// <summary>
+///     Spawns different damage effects depending on the health state of the tile. So
+///     as its health drops, more and more dmg effects will spawn. At the lowest
+///     health state all the effects will be active, and as the tile heals, the
+///     effects will slowly be removed.
+///     @author Alfredo Luzardo
+///     @version 1.0
+/// </summary>
 public class TileDamageEffects : MonoBehaviour
 {
     [SerializeField]

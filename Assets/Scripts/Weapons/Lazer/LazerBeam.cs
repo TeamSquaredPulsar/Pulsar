@@ -6,6 +6,12 @@ using Random = UnityEngine.Random;
 
 namespace Pulsar.Weapons
 {
+/// <summary>
+///     A continuous beam that is used in LazerWeapon. It damages the first solid
+///     thing in its path at a fixed tick rate.
+///     @author Alfredo Luzardo
+///     @version 1.0
+/// </summary>
 [RequireComponent(typeof(Weapon))]
 public class LazerBeam : MonoBehaviour
 {

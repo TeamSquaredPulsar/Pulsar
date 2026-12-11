@@ -17,9 +17,6 @@ public class Projectile : MonoBehaviour
     public float Damage { get; protected set; } = 10f;
 
     [SerializeField]
-    protected float damageRadius = 1f;
-
-    [SerializeField]
     protected float speed = 10f;
 
     [SerializeField]
