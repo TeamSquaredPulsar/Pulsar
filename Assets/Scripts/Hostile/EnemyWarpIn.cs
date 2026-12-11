@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Implements enemy warp arrival visuals, including sprite stretching, travel animation, and space distortion.
+
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;

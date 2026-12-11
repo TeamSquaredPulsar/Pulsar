@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Provides helpers for converting grid coordinates and calculating tile rotations and world positions.
+
 using UnityEngine;
 
 namespace Pulsar.Utilities

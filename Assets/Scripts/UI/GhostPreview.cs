@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Displays and hides a translucent tile sprite at the proposed attachment position and rotation.
+
 using UnityEngine;
 
 namespace Pulsar.UI

@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Draws the elliptical build scan zone and calculates positions and angles along its outline.
+
 using UnityEngine;
 
 namespace Pulsar.UI

@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Defines display and audio preferences, supported resolutions, default values, and settings validation.
+
 using System;
 using UnityEngine;
 

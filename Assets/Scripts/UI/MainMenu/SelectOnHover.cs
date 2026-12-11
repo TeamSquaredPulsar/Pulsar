@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Selects an interactable UI element when the pointer enters it to keep UI navigation synchronized.
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;

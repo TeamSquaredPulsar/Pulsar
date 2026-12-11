@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Guides the player through tutorial steps, monitors required actions, and handles tutorial completion and navigation.
+
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Defines the ship core and exposes its directional thrust, rotation, and death explosion configuration.
+
 using Audune.Utils.Dictionary;
 using Pulsar.DataClasses;
 using Pulsar.Interfaces;

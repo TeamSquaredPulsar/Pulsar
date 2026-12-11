@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Runs scene loading behind a persistent fade overlay and blocks UI interaction during transitions.
+
 using System;
 using System.Threading.Tasks;
 using UnityEngine;

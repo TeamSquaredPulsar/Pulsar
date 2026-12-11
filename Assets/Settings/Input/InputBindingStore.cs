@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Saves and loads input binding overrides through PlayerPrefs and notifies listeners when bindings are saved.
+
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;

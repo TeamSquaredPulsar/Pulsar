@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Connects settings controls to resolution, fullscreen, and audio preferences, and opens the key rebinding screen.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

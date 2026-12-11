@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Provides reusable UI fade coroutines and the shared high score storage key.
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;

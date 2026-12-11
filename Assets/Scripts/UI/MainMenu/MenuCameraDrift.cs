@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Drifts the camera and background ships together in the main menu and restores their positions when leaving it.
+
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;

@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Stores ship tiles by grid cell, tracks the core, and finds disconnected tiles when the grid changes.
+
 using System;
 using System.Collections.Generic;
 using System.Linq;

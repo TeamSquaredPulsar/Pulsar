@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Loads and saves game preferences as JSON and applies display and audio settings at runtime.
+
 using System;
 using System.IO;
 using Pulsar.Audio;

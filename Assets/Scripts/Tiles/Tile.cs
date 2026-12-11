@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Defines shared tile behavior, including attachment, release, connectivity, highlighting, and damage handling.
+
 using System;
 using System.Collections.Generic;
 using JetBrains.Annotations;

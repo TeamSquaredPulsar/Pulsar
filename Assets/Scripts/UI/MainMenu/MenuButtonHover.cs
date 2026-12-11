@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Plays and reverses menu button hover animations as the pointer enters or leaves an interactable button.
+
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;

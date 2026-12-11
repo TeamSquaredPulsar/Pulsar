@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Controls the main menu, settings navigation, high score display, and quitting the game.
+
 using System;
 using TMPro;
 using UnityEngine;

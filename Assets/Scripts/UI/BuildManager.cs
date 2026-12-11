@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Manages tile selection, rotation, attachment, and timed detachment, along with the radial menu and ghost preview.
+
 using System;
 using System.Collections;
 using Pulsar.DataClasses;

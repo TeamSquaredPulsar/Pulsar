@@ -1,4 +1,7 @@
-﻿using System;
+﻿// Author: Tuan
+// Summary: Manages the ship grid, tile attachment and detachment, ship physics, weapons, collision damage, and destruction.
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using NaughtyAttributes;

@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Defines a thruster tile and manages its thrust state, particle effects, and audio.
+
 using System.Collections.Generic;
 using System.Linq;
 using Audune.Utils.Dictionary;

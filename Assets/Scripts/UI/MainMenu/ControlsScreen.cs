@@ -1,3 +1,6 @@
+// Author: Tuan
+// Summary: Builds the controls screen, performs interactive key rebinding, and saves or resets binding overrides.
+
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
