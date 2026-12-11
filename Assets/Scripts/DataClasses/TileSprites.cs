@@ -1,6 +1,5 @@
 // ReSharper disable once RedundantUsingDirective
 using System.Linq;
-using Pulsar.Interactions;
 // ReSharper disable once RedundantUsingDirective
 using UnityEditor;
 using UnityEngine;
@@ -33,10 +32,10 @@ public class TileSprites : ScriptableObject
         int index = state switch
         {
             HealthState.FullHealth             => k_FirstSprite,
-            HealthState.LessOrEqualTo75Percent => k_SecondSprite,
-            HealthState.LessOrEqualTo50Percent => k_ThirdSprite,
-            HealthState.LessOrEqualTo25Percent => k_FourthSprite,
-            HealthState.LessOrEqualTo10Percent => k_FifthSprite,
+            HealthState.HighHealth => k_SecondSprite,
+            HealthState.MediumHealth => k_ThirdSprite,
+            HealthState.LowHealth => k_FourthSprite,
+            HealthState.CriticalHealth => k_FifthSprite,
             _                                  => k_FirstSprite,
         };
 
