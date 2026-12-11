@@ -8,9 +8,11 @@ using UnityEngine;
 namespace Pulsar
 {
 /// <summary>
-///
+/// Core manager for the UI Handles establishing which of the child UI elements
+/// to show based on the current game state when woken up, as well as requesting
+/// scene changes from the GameManger.
 /// </summary>
-public class UIManager: MonoBehaviour
+public class UIManager : MonoBehaviour
 {
     [SerializeField]
     [field:
@@ -55,7 +57,8 @@ public class UIManager: MonoBehaviour
             {
                 if (element && updatedElements.Add(element))
                 {
-                    element.SetActive(activeElements?.Contains(element) == true);
+                    element.SetActive(activeElements?.Contains(element) ==
+                                      true);
                 }
             }
         }

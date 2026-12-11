@@ -1,6 +1,3 @@
-// Author: Tuan
-// Summary: Stores shared tile configuration, including its name, health, connectable edges, and health sprites.
-
 using UnityEngine;
 
 namespace Pulsar.DataClasses
