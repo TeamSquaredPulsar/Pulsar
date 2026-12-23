@@ -357,6 +357,14 @@ public class BuildManager : MonoBehaviour
                                  _attachRotation.ToInt()));
     }
 
+    private static readonly Vector2Int[] CardinalDirections =
+    {
+        Vector2Int.right,
+        Vector2Int.left,
+        Vector2Int.up,
+        Vector2Int.down,
+    };
+
     private Result<Vector2Int> FindRayAttachment()
     {
         Vector2 origin = _player.transform.InverseTransformPoint(
@@ -370,55 +378,109 @@ public class BuildManager : MonoBehaviour
             return Result<Vector2Int>.Fail();
         }
 
-        // Walk the grid along the ray, stopping at the first occupied cell.
-        // Its entry face determines the empty attachment cell immediately before it.
-        Vector2 direction = toCore / length;
-        Vector2Int cell = new(Mathf.FloorToInt(origin.x + 0.5f),
+        Vector2Int originCell = new(
+            Mathf.FloorToInt(origin.x + 0.5f),
             Mathf.FloorToInt(origin.y + 0.5f));
-        if (_player.TryGetTile(cell, out _))
+
+        if (_player.TryGetTile(originCell, out _))
         {
             return Result<Vector2Int>.Fail();
         }
 
-        int stepX = direction.x > 0f ? 1 : -1;
-        int stepY = direction.y > 0f ? 1 : -1;
-        float deltaX = direction.x == 0f
-            ? float.PositiveInfinity
-            : Mathf.Abs(1f / direction.x);
-        float deltaY = direction.y == 0f
-            ? float.PositiveInfinity
-            : Mathf.Abs(1f / direction.y);
-        float nextX = direction.x == 0f
-            ? float.PositiveInfinity
-            : (cell.x + stepX * 0.5f - origin.x) / direction.x;
-        float nextY = direction.y == 0f
-            ? float.PositiveInfinity
-            : (cell.y + stepY * 0.5f - origin.y) / direction.y;
+        Vector2 shipSize = _player.GetShipBounds().size;
+        int maxStepsX = Mathf.CeilToInt(Mathf.Abs(toCore.x) + shipSize.x) + 1;
+        int maxStepsY = Mathf.CeilToInt(Mathf.Abs(toCore.y) + shipSize.y) + 1;
 
-        while (Mathf.Min(nextX, nextY) <= length)
+        bool found = false;
+        Vector2Int bestCandidate = default;
+        float bestSqrDist = float.PositiveInfinity;
+
+        //Check the cardinal directions for where to attach
+        foreach (Vector2Int dir in CardinalDirections)
         {
-            Vector2Int candidate = cell;
-            if (nextX <= nextY)
-            {
-                cell.x += stepX;
-                nextX += deltaX;
-            }
-            else
-            {
-                cell.y += stepY;
-                nextY += deltaY;
-            }
+            int maxSteps = dir.x != 0 ? maxStepsX : maxStepsY;
+            Vector2Int candidate = originCell;
 
-            if (_player.TryGetTile(cell, out _))
+            for (int step = 1; step <= maxSteps; step++)
             {
-                return _player.CanAttach(candidate, _selectedTile.TileInfo,
-                    _attachRotation)
-                    ? Result<Vector2Int>.Pass(candidate)
-                    : Result<Vector2Int>.Fail();
+                float minPossibleDist = step - 0.5f;
+                if (found && minPossibleDist * minPossibleDist >= bestSqrDist)
+                {
+                    break;
+                }
+
+                Vector2Int cell = originCell + dir * step;
+                if (_player.TryGetTile(cell, out _))
+                {
+                    if (_player.CanAttach(
+                            candidate,
+                            _selectedTile.TileInfo,
+                            _attachRotation))
+                    {
+                        float sqrDist = (cell - origin).sqrMagnitude;
+                        if (sqrDist < bestSqrDist)
+                        {
+                            bestSqrDist = sqrDist;
+                            bestCandidate = candidate;
+                            found = true;
+                        }
+                    }
+                    break;
+                }
+
+                candidate = cell;
             }
         }
 
-        return Result<Vector2Int>.Fail();
+        //if at a corner, run the old diagonal check
+        if (!found)
+        {
+            Vector2 direction = toCore / length;
+            Vector2Int cell = originCell;
+            int stepX = direction.x > 0f ? 1 : -1;
+            int stepY = direction.y > 0f ? 1 : -1;
+            float deltaX = direction.x == 0f
+                ? float.PositiveInfinity
+                : Mathf.Abs(1f / direction.x);
+            float deltaY = direction.y == 0f
+                ? float.PositiveInfinity
+                : Mathf.Abs(1f / direction.y);
+            float nextX = direction.x == 0f
+                ? float.PositiveInfinity
+                : (cell.x + stepX * 0.5f - origin.x) / direction.x;
+            float nextY = direction.y == 0f
+                ? float.PositiveInfinity
+                : (cell.y + stepY * 0.5f - origin.y) / direction.y;
+
+            while (Mathf.Min(nextX, nextY) <= length)
+            {
+                Vector2Int candidate = cell;
+                if (nextX <= nextY)
+                {
+                    cell.x += stepX;
+                    nextX += deltaX;
+                }
+                else
+                {
+                    cell.y += stepY;
+                    nextY += deltaY;
+                }
+
+                if (_player.TryGetTile(cell, out _))
+                {
+                    return _player.CanAttach(
+                        candidate,
+                        _selectedTile.TileInfo,
+                        _attachRotation)
+                        ? Result<Vector2Int>.Pass(candidate)
+                        : Result<Vector2Int>.Fail();
+                }
+            }
+        }
+
+        return found
+            ? Result<Vector2Int>.Pass(bestCandidate)
+            : Result<Vector2Int>.Fail();
     }
 }
 }
